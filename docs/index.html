@@ -2,30 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Training Hub · Hitbullseye × Chitkara University 2027</title>
 <meta name="description" content="Course plans, schedules, capstones, certification tracks and coordination for the Hitbullseye × Chitkara University technical training program, January–May 2027.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4fb0'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3ETH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ETH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<script>
+  // Apply the saved or system theme before first paint.
+  (function () { try { var t = JSON.parse(localStorage.getItem('hub.theme')); } catch (e) {} if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" data-icon="menu"></button>
   <a class="brand" href="#/"><span class="logo">TH</span><span><b>Training Hub</b><small>Hitbullseye × Chitkara · Jan–May 2027</small></span></a>
-  <form class="search" id="searchForm" role="search"><input id="searchInput" type="search" placeholder="Search lectures, topics, projects…" aria-label="Search"></form>
-  <label class="rolepick"><span>View as</span>
-    <select id="roleSelect" aria-label="View as">
-      <option value="all">Everyone</option>
-      <option value="trainer">Trainer</option>
-      <option value="ops">Operations manager</option>
-      <option value="tpo">TPO</option>
-    </select>
-  </label>
+  <button class="searchbtn" id="searchBtn" aria-label="Search (Ctrl K)"><span data-icon="search"></span><span>Search lectures, topics, projects…</span><kbd id="kbdHint">Ctrl K</kbd></button>
+  <div class="top-actions">
+    <label class="rolepick" title="View as">
+      <span data-icon="user"></span>
+      <select id="roleSelect" aria-label="View as">
+        <option value="all">Everyone</option>
+        <option value="trainer">Trainer</option>
+        <option value="ops">Operations manager</option>
+        <option value="tpo">TPO</option>
+      </select>
+      <span data-icon="chevDown"></span>
+    </label>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch between light and dark theme"></button>
+  </div>
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
-  <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+  <div class="backdrop" id="backdrop"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="palette-input"><span data-icon="search"></span><input id="palQ" type="text" placeholder="Search lectures, weeks, projects and pages…" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="palette-results" id="palRes" role="listbox"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
 </div>
 <script src="data/plan.js"></script>
 <script src="assets/app.js"></script>
