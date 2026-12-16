@@ -1,0 +1,80 @@
+{
+  "_readme": "Coordination content for the Training Hub. Operations can edit this file on GitHub (pencil icon); the site updates within a minute or two of the commit. Dates are YYYY-MM-DD. Audience values: all, trainer, ops, tpo.",
+  "repo": "evolvian2026/Chitkara2027",
+  "branch": "claude/pensive-brahmagupta-o9udtz",
+  "semesterStart": "2027-01-18",
+  "semesterStartNote": "Assumed first Monday of the semester (the schedule says mid-January). Change it here once the university confirms; every week date on the site moves with it.",
+  "announcements": [
+    {
+      "date": "2026-12-16",
+      "title": "Training Hub is live",
+      "body": "This hub is the single place for course plans, schedules, capstones, certification tracks and coordination for the January–May 2027 semester. Raise every request through the Coordination desk so that it is tracked, has an owner and is visible to everyone involved.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Confirm the semester start date",
+      "body": "Week dates assume the semester starts on Monday 18 January 2027. TPOs: please confirm the university calendar, including holidays and exam weeks, so that operations can update the schedule.",
+      "audience": ["ops", "tpo"],
+      "pinned": false
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Capstone catalogue released",
+      "body": "25 capstone projects per course are in the Capstones section. Teams choose projects in week 4; trainers record allocations in the capstone tracker workbook.",
+      "audience": ["trainer", "tpo"],
+      "pinned": false
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Certification tracks",
+      "body": "CSE 6th Cloud Computing prepares for AWS Solutions Architect – Associate (SAA-C03), with mocks in weeks 13–14. CSE 4th and CSE AIML 4th Linux offers an optional RHCSA (EX200) track, with mock practicals in weeks 14 and 16.",
+      "audience": ["all"],
+      "pinned": false
+    }
+  ],
+  "events": [
+    { "date": "2027-01-26", "title": "Republic Day (national holiday): reschedule any lecture that falls on this day", "type": "holiday", "programs": ["cse4", "aiml4", "cse6"] }
+  ],
+  "contacts": [
+    { "role": "Program director", "org": "Hitbullseye", "name": "To be confirmed", "contact": "", "owns": "Overall delivery, escalations, steering reviews with the university" },
+    { "role": "Operations manager", "org": "Hitbullseye", "name": "To be confirmed", "contact": "", "owns": "Timetable, trainer allocation, substitutions, labs, weekly delivery status" },
+    { "role": "Academic lead: DSA and Advanced DSA", "org": "Hitbullseye", "name": "To be confirmed", "contact": "", "owns": "Content quality, contests, mock OAs" },
+    { "role": "Academic lead: Development and Cloud", "org": "Hitbullseye", "name": "To be confirmed", "contact": "", "owns": "Backend, MERN, Cloud and Linux content; capstone reviews; certification readiness" },
+    { "role": "Academic lead: Machine Learning and AI Literacy", "org": "Hitbullseye", "name": "To be confirmed", "contact": "", "owns": "ML and AI Literacy content and assessments" },
+    { "role": "Training and Placement Officer", "org": "Chitkara University", "name": "To be confirmed", "contact": "", "owns": "University calendar, attendance policy, placement drives, student communication" },
+    { "role": "Department coordinator (CSE)", "org": "Chitkara University", "name": "To be confirmed", "contact": "", "owns": "Rooms, labs, timetable slots, student lists by section" }
+  ],
+  "raci": {
+    "roles": ["Trainer", "Operations manager", "Academic lead", "TPO"],
+    "rows": [
+      ["Deliver lectures to plan", "R", "A", "C", "I"],
+      ["Weekly delivery report", "R", "A", "I", "I"],
+      ["Reschedule or swap a session", "R", "A", "I", "C"],
+      ["Trainer leave and substitution", "R", "A", "C", "I"],
+      ["Lab, cloud account and infrastructure issues", "R", "A", "I", "C"],
+      ["Content change to a lecture", "C", "I", "A", "I"],
+      ["Contests, mock OAs and end-term tests", "R", "C", "A", "I"],
+      ["Capstone allocation and reviews", "R", "I", "A", "C"],
+      ["Certification readiness gates and vouchers", "R", "C", "A", "C"],
+      ["Placement drive scheduling", "I", "C", "I", "A"],
+      ["Student escalations", "C", "R", "C", "A"]
+    ]
+  },
+  "sla": [
+    { "type": "Schedule change", "notice": "48 hours before the session", "response": "Same working day", "owner": "Operations manager" },
+    { "type": "Trainer substitution", "notice": "48 hours planned; 2 hours emergency", "response": "Within 2 hours", "owner": "Operations manager" },
+    { "type": "Lab or infrastructure issue", "notice": "As soon as found", "response": "Within 4 working hours", "owner": "Operations manager with department coordinator" },
+    { "type": "Placement drive", "notice": "10 days before the drive", "response": "Within 2 working days", "owner": "TPO with operations manager" },
+    { "type": "Content change", "notice": "1 week before the lecture", "response": "Within 3 working days", "owner": "Academic lead" },
+    { "type": "Escalation", "notice": "As soon as possible", "response": "Within 1 working day", "owner": "Program director" }
+  ],
+  "cadence": [
+    { "when": "Every teaching day", "what": "Trainers update lecture status in the delivery tracker", "who": "Trainers" },
+    { "when": "Friday", "what": "Weekly delivery report submitted for every course and batch", "who": "Trainers" },
+    { "when": "Monday", "what": "Operations review of delivery status, open requests and the coming week", "who": "Operations manager, academic leads" },
+    { "when": "Every 2 weeks", "what": "Review with TPO: attendance, test results, placement calendar", "who": "Operations manager, TPO" },
+    { "when": "Weeks 8 and 16", "what": "Steering review: mid-semester and end-term results, certification readiness", "who": "Program director, TPO, department" }
+  ]
+}

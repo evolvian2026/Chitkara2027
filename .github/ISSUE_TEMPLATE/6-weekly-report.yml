@@ -1,0 +1,48 @@
+name: Weekly delivery report
+description: Trainer's weekly report for one course and batch. The Training Hub fills this in from your delivery tracker.
+title: "[Weekly report] "
+labels: ["weekly-report"]
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Do not include student names, roll numbers, phone numbers or other personal data. Refer to students by section or count, and share personal details with the operations manager directly."
+  - type: input
+    id: course
+    attributes:
+      label: Course
+    validations: { required: true }
+  - type: input
+    id: batch
+    attributes:
+      label: Batch or section
+    validations: { required: true }
+  - type: input
+    id: week
+    attributes:
+      label: Week
+      placeholder: e.g. 5
+    validations: { required: true }
+  - type: input
+    id: delivered
+    attributes:
+      label: Lectures delivered (cumulative)
+      placeholder: e.g. 14 of 48
+    validations: { required: true }
+  - type: input
+    id: planned
+    attributes:
+      label: Planned by end of this week
+      placeholder: e.g. 15
+    validations: { required: true }
+  - type: textarea
+    id: thisweek
+    attributes:
+      label: Delivered this week
+  - type: input
+    id: attendance
+    attributes:
+      label: Average attendance this week (%)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Tests, risks and support needed

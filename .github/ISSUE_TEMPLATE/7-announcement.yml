@@ -1,0 +1,16 @@
+name: Announcement
+description: Operations or TPO notice for the Training Hub. Shown on the hub only when posted by a repository collaborator.
+title: "[Announcement] "
+labels: ["announcement"]
+body:
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience
+      options: ["Everyone", "Trainers", "Operations", "TPOs"]
+    validations: { required: true }
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+    validations: { required: true }

@@ -1,0 +1,36 @@
+name: Lab or infrastructure issue
+description: Labs, VMs, AWS Learner Lab, internet, software, projectors or accounts.
+title: "[Lab] "
+labels: ["lab-issue"]
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Do not include student names, roll numbers, phone numbers or other personal data. Refer to students by section or count, and share personal details with the operations manager directly."
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options: ["CSE 4th", "CSE AIML 4th", "CSE 6th", "More than one"]
+    validations: { required: true }
+  - type: input
+    id: course
+    attributes:
+      label: Course
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["Lab machines or VMs", "AWS Learner Lab or cloud accounts", "Network or internet", "Software or licences", "Room, projector or audio", "Student platform accounts", "Other"]
+    validations: { required: true }
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options: ["Blocking a session today", "Needed this week", "Can wait"]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong
+      description: Room or lab, number of machines or students affected, error messages.
+    validations: { required: true }

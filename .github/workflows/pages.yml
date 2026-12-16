@@ -1,0 +1,49 @@
+# Publishes the Training Hub (docs/) to GitHub Pages, with a fresh snapshot of the coordination issues.
+# Runs on every push to the default branch, whenever an issue or comment changes, and every 15 minutes.
+name: Publish Training Hub
+
+on:
+  push:
+    paths: ['docs/**', 'src/**', '*.pdf', '*.xlsx', '.github/workflows/pages.yml']
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, assigned, unassigned, deleted]
+  issue_comment:
+    types: [created, deleted]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build plan data
+        run: node src/build-site.js
+      - name: Snapshot coordination issues
+        run: node src/snapshot-issues.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

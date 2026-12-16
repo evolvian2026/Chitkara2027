@@ -1,0 +1,26 @@
+name: Content feedback or change
+description: Propose a change to a lecture, practice set, test or capstone.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: input
+    id: course
+    attributes:
+      label: Course
+    validations: { required: true }
+  - type: input
+    id: lecture
+    attributes:
+      label: Lecture, week or project
+      placeholder: e.g. L22 · W8·1, or FS-03
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: ["Error or outdated content", "Pacing: too much or too little", "Better practice material", "Placement relevance", "Other"]
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change and why
+    validations: { required: true }

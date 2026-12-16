@@ -1,0 +1,30 @@
+name: Escalation
+description: "A concern that needs the program director: delivery quality, repeated issues or risks to outcomes."
+title: "[Escalation] "
+labels: ["escalation"]
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Do not include student names, roll numbers, phone numbers or other personal data. Refer to students by section or count, and share personal details with the operations manager directly."
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options: ["CSE 4th", "CSE AIML 4th", "CSE 6th", "More than one"]
+    validations: { required: true }
+  - type: dropdown
+    id: raisedby
+    attributes:
+      label: Raised by
+      options: ["Trainer", "Operations manager", "TPO", "Department", "Other"]
+    validations: { required: true }
+  - type: textarea
+    id: issue
+    attributes:
+      label: Concern and impact
+    validations: { required: true }
+  - type: textarea
+    id: ask
+    attributes:
+      label: Decision or help needed
+    validations: { required: true }

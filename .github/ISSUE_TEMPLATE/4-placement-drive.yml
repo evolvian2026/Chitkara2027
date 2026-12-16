@@ -1,0 +1,38 @@
+name: Placement drive or company visit
+description: TPO request to align training with a drive, test or company visit.
+title: "[Placement] "
+labels: ["placement"]
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Do not include student names, roll numbers, phone numbers or other personal data. Refer to students by section or count, and share personal details with the operations manager directly."
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options: ["CSE 4th", "CSE AIML 4th", "CSE 6th", "More than one"]
+    validations: { required: true }
+  - type: input
+    id: company
+    attributes:
+      label: Company or drive
+      placeholder: e.g. Product company OA, campus drive
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes:
+      label: Date of the drive or test
+    validations: { required: true }
+  - type: textarea
+    id: format
+    attributes:
+      label: Selection process
+      description: OA platform, topics, interview rounds, roles offered, eligibility.
+    validations: { required: true }
+  - type: dropdown
+    id: support
+    attributes:
+      label: Support requested from training
+      multiple: true
+      options: ["Mock OA in the drive format", "Topic revision before the drive", "Mock interviews", "Resume and profile review", "Reschedule sessions that clash", "Other"]
+    validations: { required: true }

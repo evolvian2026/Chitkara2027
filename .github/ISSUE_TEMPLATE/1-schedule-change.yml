@@ -1,0 +1,49 @@
+name: Schedule change
+description: Reschedule, swap or cancel a session (48 hours' notice).
+title: "[Schedule] "
+labels: ["schedule-change"]
+body:
+  - type: markdown
+    attributes:
+      value: "This repository is public. Do not include student names, roll numbers, phone numbers or other personal data. Refer to students by section or count, and share personal details with the operations manager directly."
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options: ["CSE 4th", "CSE AIML 4th", "CSE 6th", "More than one"]
+    validations: { required: true }
+  - type: input
+    id: course
+    attributes:
+      label: Course
+      placeholder: e.g. Linux
+    validations: { required: true }
+  - type: input
+    id: batch
+    attributes:
+      label: Batch or section
+      placeholder: e.g. G1
+  - type: input
+    id: lecture
+    attributes:
+      label: Lecture affected
+      placeholder: e.g. L14 · W5·2 · Storage with LVM
+    validations: { required: true }
+  - type: dropdown
+    id: change
+    attributes:
+      label: Change requested
+      options: ["Reschedule", "Swap with another session", "Cancel and make up later", "Change room or mode"]
+    validations: { required: true }
+  - type: input
+    id: when
+    attributes:
+      label: Current and proposed date and time
+      placeholder: e.g. Tue 9 Feb 10:00 → Thu 11 Feb 14:00
+    validations: { required: true }
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason and impact
+      description: What happens to the plan, tests or other courses?
+    validations: { required: true }
