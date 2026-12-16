@@ -458,13 +458,12 @@ const cloud6 = [
 ];
 
 
-// CSE AIML 4th extra practice. DSA, Backend and Linux have identical lectures in CSE 4th and CSE AIML 4th;
-// CSE AIML 4th lectures run longer, and that extra time goes to the extension practice below.
-const AIML_EXTRA_MIN = 20;
+// Stretch tasks. DSA, Backend and Linux have identical 2-hour lectures in CSE 4th and CSE AIML 4th.
+// Each lecture carries one optional stretch task for students who finish the core practice early (same in both programs).
 
-const dsaExtra = topic => {
-  if (topic.startsWith('Contest')) return 'Upsolve the hardest contest problem with the trainer';
-  if (/^(Diagnostic test|Mid-semester re-test|End-term OA|Mock OA \d$)/.test(topic)) return 'Same test; extra time for detailed discussion of solutions';
+const dsaStretch = topic => {
+  if (topic.startsWith('Contest')) return 'Upsolve the hardest contest problem';
+  if (/^(Diagnostic test|Mid-semester re-test|End-term OA|Mock OA \d$)/.test(topic)) return 'After the test: re-solve the hardest question untimed';
   if (/review|revision/i.test(topic)) return 'Extra re-attempts on weak areas';
   const setup = {
     'Language setup and fast I/O': '5 extra input/output drills under time limits',
@@ -475,7 +474,7 @@ const dsaExtra = topic => {
   return setup[topic] || '2 extra medium problems: ' + topic;
 };
 
-const backendExtra = [
+const backendStretch = [
   ['Extra environment checks and Git practice', '5 extra ES6 refactoring exercises', 'Convert a callback-based function to async/await'],
   ['Predict-the-output event-loop puzzles', 'Add a word-count command to the CLI tool', 'Add npm scripts for lint and start'],
   ['Trace one request end to end with curl -v', 'Add a 404 handler to the raw server', 'Write request and response examples for each resource'],
@@ -491,10 +490,10 @@ const backendExtra = [
   ['Add a health-check endpoint', 'Enable gzip compression in Nginx', 'Write a smoke-test script'],
   ['Broadcast events to a room', 'Add a timeout fallback for the external API', 'Tests for the new feature'],
   ['Review a second repository', 'Close extra open issues', 'Add an architecture diagram to the README'],
-  ['Mock viva in pairs', 'Extended Q&A for each team', 'Extended review of the end-term'],
+  ['Mock viva in pairs', 'Prepare answers to likely viva questions', 'Re-solve one end-term question you missed'],
 ];
 
-const linuxExtra = [
+const linuxStretch = [
   ['Explore man pages for 5 more commands', 'Customise the terminal prompt', '10 extra command drills'],
   ['Find where five config files live', 'Timed file-operation challenge', 'Create, break and repair a symlink'],
   ['Set up a shared group folder', 'Five extra permission scenarios', 'Configure a limited sudo rule'],
@@ -502,7 +501,7 @@ const linuxExtra = [
   ['Five extra regex patterns', 'Bulk-edit lines with sed', 'awk report with totals'],
   ['Find the top memory consumer', 'Handle SIGTERM in a script', 'Write a custom systemd unit'],
   ['Hold a package at a fixed version', 'Add aliases and functions to .bashrc', 'Create a PostgreSQL user and database'],
-  ['Two extra scripts', 'Menu-driven script with case', 'Extended review of the practical'],
+  ['Two extra scripts', 'Menu-driven script with case', 'Redo one practical task you missed'],
   ['Script that takes flags', 'Add logging to a script', 'Schedule a cleanup job'],
   ['Trace a DNS lookup with dig', 'Call the project API with headers and JSON', 'Set up an SSH config alias'],
   ['Amend and revert commits', 'Resolve a three-way conflict', 'Review a teammate\'s pull request'],
@@ -510,30 +509,30 @@ const linuxExtra = [
   ['Disable password login over SSH', 'Add a second proxied route', 'Start PM2 on reboot'],
   ['Filter logs by time and service', 'Find the largest directories', 'Second broken-server scenario'],
   ['Inspect image layers', 'Shrink the image with a slimmer base', 'Add the database to docker-compose'],
-  ['Extra revision drill', 'Second mock task', 'Extended review of the practical'],
+  ['Extra revision drill', 'Second mock task', 'Redo one practical task you missed'],
 ];
 
-const aimlExtra = {
-  dsa4: dsa4.map(week => week.map(l => dsaExtra(l[0]))),
-  backend4: backendExtra,
-  linux4: linuxExtra,
+const stretch = {
+  dsa4: dsa4.map(week => week.map(l => dsaStretch(l[0]))),
+  backend4: backendStretch,
+  linux4: linuxStretch,
 };
 
-// AI Literacy sessions. CSE AIML 4th and CSE 6th: 10 x 2 h (one a week, weeks 3-12).
-// CSE 4th: 12 x 100 min (two sessions in weeks 3 and 4, then one a week).
+// AI Literacy sessions: 10 x 2 h in every program (one a week, weeks 3-12).
+// Sessions 1 and 2 (weeks 3 and 4) each cover two topics.
 const aiLit = [
-  { w: 3, s2h: 'S1', s100: 'S1', topic: 'How LLMs work', cov: 'Tokens, context windows, how models predict text; what assistants can and cannot do.', prac: 'Same question to two assistants; compare' },
-  { w: 3, s2h: 'S1', s100: 'S2', topic: 'Where LLMs fail; the rules', cov: 'Hallucination and confident errors; data privacy; academic integrity rules for AI use.', prac: 'Error log submitted' },
-  { w: 4, s2h: 'S2', s100: 'S3', topic: 'Prompt anatomy', cov: 'Role, context, task, constraints and examples in a prompt.', prac: 'Rewrite five weak prompts' },
-  { w: 4, s2h: 'S2', s100: 'S4', topic: 'Zero-shot and few-shot prompting', cov: 'Prompting with and without examples; comparing results.', prac: 'Prompt rewrite exercise' },
-  { w: 5, s2h: 'S3', s100: 'S5', topic: 'Prompt engineering II', cov: 'Step-by-step prompting; structured output (JSON, tables); iterating on and testing prompts; templates.', prac: 'Reusable prompt template' },
-  { w: 6, s2h: 'S4', s100: 'S6', topic: 'AI-assisted coding I', cov: 'Setting up coding assistants (GitHub Copilot, ChatGPT, Claude, Cursor); generating code from a clear spec, in small steps.', prac: 'Generate a module, review it line by line' },
-  { w: 7, s2h: 'S5', s100: 'S7', topic: 'AI-assisted coding II', cov: 'Explaining unfamiliar code; finding bugs; refactoring; reading error messages with AI help.', prac: 'Debug a seeded-bug codebase; prompt log' },
-  { w: 8, s2h: 'S6', s100: 'S8', topic: 'AI-assisted coding III', cov: 'Writing unit tests, edge cases and documentation with AI.', prac: 'Tests and README for the project' },
-  { w: 9, s2h: 'S7', s100: 'S9', topic: 'Checking AI output I', cov: 'Reviewing generated code for correctness and complexity; spotting made-up APIs; testing before trusting.', prac: 'Find flaws in five AI solutions' },
-  { w: 10, s2h: 'S8', s100: 'S10', topic: 'Checking AI output II', cov: 'Secrets in prompts, injection, insecure defaults, code licences; start of program application.', prac: 'Security checklist on project code' },
-  { w: 11, s2h: 'S9', s100: 'S11', topic: 'Program application', cov: 'CSE 4th: Express routes and shell scripts. CSE AIML 4th: data cleaning and ML notebooks. CSE 6th: MERN components and AWS configuration.', prac: 'Program-specific lab' },
-  { w: 12, s2h: 'S10', s100: 'S12', topic: 'Assessed task', cov: 'Build one project feature with AI help; submit code and prompt log; short viva on what the AI got wrong.', prac: 'Graded task' },
+  { w: 3, s2h: 'S1', topic: 'How LLMs work', cov: 'Tokens, context windows, how models predict text; what assistants can and cannot do.', prac: 'Same question to two assistants; compare' },
+  { w: 3, s2h: 'S1', topic: 'Where LLMs fail; the rules', cov: 'Hallucination and confident errors; data privacy; academic integrity rules for AI use.', prac: 'Error log submitted' },
+  { w: 4, s2h: 'S2', topic: 'Prompt anatomy', cov: 'Role, context, task, constraints and examples in a prompt.', prac: 'Rewrite five weak prompts' },
+  { w: 4, s2h: 'S2', topic: 'Zero-shot and few-shot prompting', cov: 'Prompting with and without examples; comparing results.', prac: 'Prompt rewrite exercise' },
+  { w: 5, s2h: 'S3', topic: 'Prompt engineering II', cov: 'Step-by-step prompting; structured output (JSON, tables); iterating on and testing prompts; templates.', prac: 'Reusable prompt template' },
+  { w: 6, s2h: 'S4', topic: 'AI-assisted coding I', cov: 'Setting up coding assistants (GitHub Copilot, ChatGPT, Claude, Cursor); generating code from a clear spec, in small steps.', prac: 'Generate a module, review it line by line' },
+  { w: 7, s2h: 'S5', topic: 'AI-assisted coding II', cov: 'Explaining unfamiliar code; finding bugs; refactoring; reading error messages with AI help.', prac: 'Debug a seeded-bug codebase; prompt log' },
+  { w: 8, s2h: 'S6', topic: 'AI-assisted coding III', cov: 'Writing unit tests, edge cases and documentation with AI.', prac: 'Tests and README for the project' },
+  { w: 9, s2h: 'S7', topic: 'Checking AI output I', cov: 'Reviewing generated code for correctness and complexity; spotting made-up APIs; testing before trusting.', prac: 'Find flaws in five AI solutions' },
+  { w: 10, s2h: 'S8', topic: 'Checking AI output II', cov: 'Secrets in prompts, injection, insecure defaults, code licences; start of program application.', prac: 'Security checklist on project code' },
+  { w: 11, s2h: 'S9', topic: 'Program application', cov: 'CSE 4th: Express routes and shell scripts. CSE AIML 4th: data cleaning and ML notebooks. CSE 6th: MERN components and AWS configuration.', prac: 'Program-specific lab' },
+  { w: 12, s2h: 'S10', topic: 'Assessed task', cov: 'Build one project feature with AI help; submit code and prompt log; short viva on what the AI got wrong.', prac: 'Graded task' },
 ];
 
-module.exports = { lectures: { dsa4, backend4, linux4, ml4, advdsa6, mern6, cloud6 }, aiLitSessions: aiLit, aimlExtra, AIML_EXTRA_MIN };
+module.exports = { lectures: { dsa4, backend4, linux4, ml4, advdsa6, mern6, cloud6 }, aiLitSessions: aiLit, stretch };

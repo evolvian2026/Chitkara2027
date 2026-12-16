@@ -4,13 +4,13 @@
 const dsa4 = {
   id: 'dsa4',
   name: 'Data Structures and Algorithms',
-  programs: 'CSE 4th (5 × 100 min a week, 133 h) and CSE AIML 4th (5 × 2 h a week, 160 h)',
+  programs: 'CSE 4th and CSE AIML 4th (5 × 2 h a week, 160 h in each program)',
   outcome: 'Solve easy and medium problems on every core data structure inside recruiter time limits, in one OA language.',
   rhythm: [
     'Identical lectures in both programs: same 80 lectures, same daily topics, same tests (one OA language, C++ or Java).',
     'Lectures 1–4: concept, worked problems, guided practice. Lecture 5: 60-minute timed contest and editorial.',
-    'CSE AIML 4th lectures run 20 minutes longer; that time goes to extra practice (about 8 more problems a week).',
-    'Weekly target: 15 problems in both programs, plus the CSE AIML 4th extras. Contests and mock OAs are AI-free.',
+    'Each lecture ends with an optional stretch task for fast finishers, the same in both programs.',
+    'Weekly target: 15 problems in both programs, plus the optional stretch tasks. Contests and mock OAs are AI-free.',
   ],
   weeks: [
     { t: 'Diagnostic; complexity', topics: 'Course diagnostic (lecture 1). Language setup and core library tour. Time and space complexity, Big-O, analysing loops and recursion.', practice: 'Platform accounts; 10 warm-up problems.', check: 'Diagnostic score recorded; track assigned' },
@@ -35,12 +35,12 @@ const dsa4 = {
 const backend4 = {
   id: 'backend4',
   name: 'Backend Engineering (Node.js and Express)',
-  programs: 'CSE 4th (3 × 100 min a week, 80 h) and CSE AIML 4th (3 × 2 h a week, 96 h)',
+  programs: 'CSE 4th and CSE AIML 4th (3 × 2 h a week, 96 h in each program)',
   outcome: 'Build, test, secure and deploy a REST API backed by MongoDB and PostgreSQL, published on GitHub.',
   rhythm: [
     'Semester project from week 2: a REST API for a real use case (for example events, library or job-board service), built one milestone at a time.',
     'Lecture 1: concept and demo. Lectures 2–3: build the week’s piece of the project.',
-    'Identical lectures in both programs. CSE AIML 4th uses its extra 20 minutes per lecture for extension tasks. Week 13 hosts the API on the Linux VM (with Linux).',
+    'Identical lectures in both programs, each with an optional stretch task for fast finishers. Week 13 hosts the API on the Linux VM (with Linux).',
   ],
   weeks: [
     { t: 'Diagnostic; modern JavaScript', topics: 'Diagnostic. ES6+ syntax, modules, callbacks, promises, async/await.', practice: 'Async exercises; Git repository created.', check: 'Diagnostic recorded' },
@@ -65,10 +65,10 @@ const backend4 = {
 const linux4 = {
   id: 'linux4',
   name: 'Linux',
-  programs: 'CSE 4th (3 × 100 min a week, 80 h) and CSE AIML 4th (3 × 2 h a week, 96 h)',
+  programs: 'CSE 4th and CSE AIML 4th (3 × 2 h a week, 96 h in each program)',
   outcome: 'Work fluently at the command line, automate tasks with shell scripts, explain core OS concepts and host the backend project on a Linux server.',
   rhythm: [
-    'Identical lectures in both programs; CSE AIML 4th uses its extra 20 minutes per lecture for extension tasks. Every lecture is hands-on in a terminal.',
+    'Identical lectures in both programs, each with an optional stretch task for fast finishers. Every lecture is hands-on in a terminal.',
     'OS concepts asked in interviews (processes, threads, memory, scheduling) are taught in week 12.',
     'Joint weeks with Backend: week 13 (hosting the API) and week 15 (containerising it).',
   ],
@@ -216,10 +216,10 @@ const cloud6 = {
 const aiLit = {
   id: 'ailit',
   name: 'AI Literacy: AI-assisted coding and prompt engineering',
-  programs: 'All three programs, 20 h each. CSE AIML 4th and CSE 6th: 10 sessions of 2 h. CSE 4th: 12 sessions of 100 min (double sessions in weeks 3 and 4).',
+  programs: 'All three programs, 20 h each: 10 sessions of 2 h.',
   outcome: 'Use AI assistants to write, explain, debug and test code faster, while checking every output and knowing when not to use AI.',
   rhythm: [
-    'Runs in weeks 3–12, one session a week (CSE 4th: two sessions in weeks 3 and 4).',
+    'Runs in weeks 3–12, one 2-hour session a week.',
     'Every session is hands-on with the student’s own semester project, so practice adds to real work.',
     'AI tools are not allowed in DSA contests, mock OAs or the diagnostic. The module teaches when not to use AI as clearly as how to use it.',
   ],
@@ -239,7 +239,7 @@ const aiLit = {
 
 const programs = [
   {
-    id: 'cse4', name: 'CSE 4th semester', lecture: '100-minute lectures', perWeek: '11 lectures, 18.3 h a week', total: '313 h including AI Literacy',
+    id: 'cse4', name: 'CSE 4th semester', lecture: '2-hour lectures', perWeek: '11 lectures, 22 h a week', total: '372 h including AI Literacy',
     courses: [dsa4, backend4, linux4], cols: ['DSA (5)', 'Backend (3)', 'Linux (3)'],
     phases: ['Diagnose and set up', 'Core build', 'Consolidate'],
     checks: ['Diagnostic; tracks assigned', 'Contest 1; project idea approved', 'AI Literacy starts', 'Linux lab test; Express mini-task', 'Postman collection', 'MongoDB quiz', 'SQL query test', 'Mid-sem re-test; project milestone 1', 'Automation script due', 'Feature demo', 'Test coverage report', 'Milestone 2; AI Literacy assessed task', 'API live on the Linux VM', 'Troubleshooting lab', 'API containerised; repository review', 'End-term; project demo and viva'],

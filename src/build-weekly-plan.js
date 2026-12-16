@@ -80,7 +80,7 @@ function cover() {
       <div class="sub">CSE 4th, CSE AIML 4th and CSE 6th semester · 16 teaching weeks · prepared 16 December 2026</div>
     </div>
     <div class="facts">
-      <div class="card"><div class="lbl">CSE 4th semester</div><div class="big">313 h</div><div class="muted">DSA, Backend Engineering, Linux, AI Literacy · 100-minute lectures</div></div>
+      <div class="card"><div class="lbl">CSE 4th semester</div><div class="big">372 h</div><div class="muted">DSA, Backend Engineering, Linux, AI Literacy · 2-hour lectures</div></div>
       <div class="card"><div class="lbl">CSE AIML 4th semester</div><div class="big">468 h</div><div class="muted">DSA, Backend Engineering, Linux, Machine Learning, AI Literacy · 2-hour lectures</div></div>
       <div class="card"><div class="lbl">CSE 6th semester</div><div class="big">372 h</div><div class="muted">Advanced DSA, Advanced Full Stack (MERN), Cloud Computing (AWS), AI Literacy · 2-hour lectures</div></div>
     </div>
@@ -93,7 +93,7 @@ function cover() {
 
 function howItWorks() {
   const hours = [
-    ['CSE 4th', '100 min', 'DSA 5 · Backend 3 · Linux 3', '11', '18.3', '293', '20 (12 × 100 min)', '313'],
+    ['CSE 4th', '2 h', 'DSA 5 · Backend 3 · Linux 3', '11', '22', '352', '20 (10 × 2 h)', '372'],
     ['CSE AIML 4th', '2 h', 'DSA 5 · Backend 3 · Linux 3 · ML 3', '14', '28', '448', '20 (10 × 2 h)', '468'],
     ['CSE 6th', '2 h', 'Adv. DSA 5 · MERN 3 · Cloud 3', '11', '22', '352', '20 (10 × 2 h)', '372'],
   ];
@@ -132,7 +132,7 @@ function glance(p) {
       rows += `<tr class="phase"><td colspan="${head.length}">${phaseWeeks[ph]} · ${esc(p.phases[ph])}</td></tr>`;
     }
     const ai = aiByWeek(w);
-    const aiCell = ai ? (p.id === 'cse4' && (w === 3 || w === 4) ? `${esc(ai.t)} <span class="muted">(2 sessions)</span>` : esc(ai.t)) : '—';
+    const aiCell = ai ? esc(ai.t) : '—';
     rows += `<tr><td class="wk">${w}</td>${p.courses.map(c => `<td>${esc(c.weeks[w - 1].t)}</td>`).join('')}<td class="${ai ? 'ai' : 'none'}">${aiCell}</td><td class="chk">${esc(p.checks[w - 1])}</td></tr>`;
   }
   return `<section class="page">

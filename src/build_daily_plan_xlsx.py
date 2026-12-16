@@ -23,13 +23,12 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Chitkara detailed dail
 
 data = json.loads(subprocess.check_output(
     ["node", "-e", "const d=require('./src/daily-plan-data');const w=require('./src/weekly-plan-data');"
-     "console.log(JSON.stringify({lectures:d.lectures,ai:d.aiLitSessions,extra:d.aimlExtra,extraMin:d.AIML_EXTRA_MIN,"
+     "console.log(JSON.stringify({lectures:d.lectures,ai:d.aiLitSessions,stretch:d.stretch,"
      "weekly:[...w.courses4,...w.courses6]}))"],
     cwd=ROOT))
 LECT = data["lectures"]
 AI = data["ai"]
-EXTRA = data["extra"]
-EXTRA_MIN = data["extraMin"]
+STRETCH = data["stretch"]
 SHARED = {"dsa4", "backend4", "linux4"}
 WEEKLY = {c["id"]: c for c in data["weekly"]}
 
@@ -64,7 +63,7 @@ COURSE_NAMES = {
 }
 PROGRAMS = [
     # program key, label, minutes per lecture, courses
-    ("CSE4", "CSE 4th semester", 100, ["dsa4", "backend4", "linux4"]),
+    ("CSE4", "CSE 4th semester", 120, ["dsa4", "backend4", "linux4"]),
     ("AIML4", "CSE AIML 4th semester", 120, ["dsa4", "backend4", "linux4", "ml4"]),
     ("CSE6", "CSE 6th semester", 120, ["advdsa6", "mern6", "cloud6"]),
 ]
@@ -99,28 +98,17 @@ def classify(cid, topic):
 
 FLOWS = {
     "Teach + practice": {120: [("Recap and warm-up problem", 10), ("Concept and worked examples", 35), ("Guided problem solving", 40),
-                               ("Independent practice", 25), ("Wrap-up and practice set", 10)],
-                         100: [("Recap and warm-up problem", 5), ("Concept and worked examples", 30), ("Guided problem solving", 35),
-                               ("Independent practice", 20), ("Wrap-up and practice set", 10)]},
-    "Concept + lab": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 60), ("Q&A and wrap-up", 15)],
-                      100: [("Recap", 10), ("Concept and live demo", 30), ("Hands-on lab", 45), ("Q&A and wrap-up", 15)]},
-    "Contest": {120: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 45), ("Upsolve plan", 10)],
-                100: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 35)]},
-    "Test": {120: [("Instructions", 10), ("Test (AI-free)", 90), ("Discussion", 20)],
-             100: [("Instructions", 10), ("Test (AI-free)", 75), ("Discussion", 15)]},
-    "Diagnostic + teaching": {120: [("Diagnostic test (AI-free)", 60), ("Introductory topic", 50), ("Wrap-up", 10)],
-                              100: [("Diagnostic test (AI-free)", 50), ("Introductory topic", 40), ("Wrap-up", 10)]},
-    "Test review": {120: [("Score walkthrough", 20), ("Error analysis", 60), ("Re-attempt", 30), ("Action plan", 10)],
-                    100: [("Score walkthrough", 15), ("Error analysis", 50), ("Re-attempt", 25), ("Action plan", 10)]},
-    "Project review or demo": {120: [("Set-up", 10), ("Team reviews or demos", 90), ("Feedback and next steps", 20)],
-                               100: [("Set-up", 10), ("Team reviews or demos", 75), ("Feedback and next steps", 15)]},
+                               ("Independent practice", 25), ("Wrap-up and practice set", 10)]},
+    "Concept + lab": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 60), ("Q&A and wrap-up", 15)]},
+    "Contest": {120: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 45), ("Upsolve plan", 10)]},
+    "Test": {120: [("Instructions", 10), ("Test (AI-free)", 90), ("Discussion", 20)]},
+    "Diagnostic + teaching": {120: [("Diagnostic test (AI-free)", 60), ("Introductory topic", 50), ("Wrap-up", 10)]},
+    "Test review": {120: [("Score walkthrough", 20), ("Error analysis", 60), ("Re-attempt", 30), ("Action plan", 10)]},
+    "Project review or demo": {120: [("Set-up", 10), ("Team reviews or demos", 90), ("Feedback and next steps", 20)]},
     "Mock interviews": {120: [("Briefing", 10), ("Interviews in rotation", 95), ("Feedback", 15)]},
-    "Revision": {120: [("Pattern recap", 30), ("Mixed drill", 75), ("Wrap-up", 15)],
-                 100: [("Pattern recap", 25), ("Mixed drill", 65), ("Wrap-up", 10)]},
-    "AI Literacy session": {120: [("Concept", 30), ("Live demo", 30), ("Hands-on with own project", 45), ("Debrief", 15)],
-                            100: [("Concept", 25), ("Live demo", 25), ("Hands-on with own project", 40), ("Debrief", 10)]},
-    "AI Literacy assessed task": {120: [("Brief", 10), ("Build with AI help", 80), ("Viva", 30)],
-                                  100: [("Brief", 10), ("Build with AI help", 65), ("Viva", 25)]},
+    "Revision": {120: [("Pattern recap", 30), ("Mixed drill", 75), ("Wrap-up", 15)]},
+    "AI Literacy session": {120: [("Concept", 30), ("Live demo", 30), ("Hands-on with own project", 45), ("Debrief", 15)]},
+    "AI Literacy assessed task": {120: [("Brief", 10), ("Build with AI help", 80), ("Viva", 30)]},
 }
 ASSESSMENT_TYPES = {"Contest", "Test", "Diagnostic + teaching", "Mock interviews", "Project review or demo", "AI Literacy assessed task"}
 for t, by_len in FLOWS.items():
@@ -128,11 +116,9 @@ for t, by_len in FLOWS.items():
         assert sum(m for _, m in steps) == mins, (t, mins)
 
 
-def flow_text(ltype, mins, extra=None):
-    """Session flow. extra=(minutes, task) appends the CSE AIML 4th extension block to the 100-minute flow."""
-    steps = list(FLOWS[ltype][mins])
-    if extra:
-        steps.append((f"Extra practice (CSE AIML 4th): {extra[1]}", extra[0]))
+def flow_text(ltype, mins):
+    """Session flow, one line per step with start and end minute."""
+    steps = FLOWS[ltype][mins]
     out, t = [], 0
     for name, m in steps:
         out.append(f"{t}–{t + m}: {name}")
@@ -157,7 +143,7 @@ COLS = [  # header, width, input?
     ("Week checkpoint", 24, False), ("Assessment", 10, False), ("Joint with", 9, False), ("Notes", 22, False),
     ("Status", 12, True), ("Delivered on", 12, True), ("Trainer", 14, True), ("Remarks", 28, True),
 ]
-EXTRA_COL = ("Extra practice (CSE AIML 4th, +%d min)" % EXTRA_MIN, 30, False)
+EXTRA_COL = ("Stretch task (optional, both programs)", 30, False)
 
 
 def cols_for(prog, cid):
@@ -244,8 +230,8 @@ def course_sheet(prog, plabel, mins, cid):
     cols = cols_for(prog, cid)
     shared_note = ""
     if cid in SHARED:
-        shared_note = (" · identical lectures to CSE AIML 4th; the purple column is optional homework for CSE 4th" if prog == "CSE4"
-                       else f" · identical lectures to CSE 4th; the last {EXTRA_MIN} minutes of each lecture are the extra practice in the purple column")
+        other = "CSE AIML 4th" if prog == "CSE4" else "CSE 4th"
+        shared_note = f" · identical lectures to {other}; the purple column is an optional stretch task for fast finishers"
     setup_sheet(ws, f"{COURSE_NAMES[cid]} — {plabel}",
                 f"Daily lecture plan, Jan–May 2027 · {n_lect} lectures of {mins} min · "
                 f"{len(LECT[cid][0])} lectures a week for 16 weeks{shared_note} · yellow columns are for trainers to fill in", cols)
@@ -259,22 +245,13 @@ def course_sheet(prog, plabel, mins, cid):
             note = ""
             if "(Product)" in topic:
                 note = "Tracks split: Product track and Mass-recruiter track take different content in this slot."
-            extra_task = EXTRA[cid][wi][si] if cid in SHARED else None
-            if cid in SHARED and prog == "AIML4":
-                flow = flow_text(ltype, 100, (mins - 100, extra_task))
-            else:
-                flow = flow_text(ltype, mins)
+            flow = flow_text(ltype, mins)
             values = [
                 f"L{n}", w, f"W{w}·{si + 1}", f"={START_CELL}+(B{r}-1)*7", phases[phase_of(w)],
                 wk["weeks"][wi]["t"], topic, cov, ltype, mins, flow, "" if prac == "-" else prac,
             ]
             if cid in SHARED:
-                if prog == "AIML4":
-                    values.append(extra_task)
-                elif extra_task.startswith(("Same test", "Extended", "Extra environment", "Mock viva")) or "Q&A" in extra_task:
-                    values.append("")  # in-class only; nothing to take home
-                else:
-                    values.append("Optional homework: " + extra_task.replace(" with the trainer", ""))
+                values.append(STRETCH[cid][wi][si])
             values += [wk["weeks"][wi]["check"], "Yes" if ltype in ASSESSMENT_TYPES else "No",
                        joint_with(topic + " " + cov), note, "Planned", None, None, None]
             write_row(ws, r, values, w, ltype, cols)
@@ -289,17 +266,14 @@ def course_sheet(prog, plabel, mins, cid):
 def ai_sheet(prog, plabel, mins):
     name = f"{prog} - AI Literacy"
     ws = wb.create_sheet(name)
-    sessions = []
-    if mins == 100:
-        sessions = [dict(s, label=s["s100"]) for s in AI]
-    else:  # merge the two 100-minute topics of weeks 3 and 4 into one 2-hour session
-        for w in sorted({s["w"] for s in AI}):
-            group = [s for s in AI if s["w"] == w]
-            if len(group) == 1:
-                sessions.append(dict(group[0], label=group[0]["s2h"]))
-            else:
-                sessions.append({"w": w, "label": group[0]["s2h"], "topic": "; ".join(g["topic"] for g in group),
-                                 "cov": " ".join(g["cov"] for g in group), "prac": "; ".join(g["prac"] for g in group)})
+    sessions = []  # weeks 3 and 4 each list two topics; they form one 2-hour session
+    for w in sorted({s["w"] for s in AI}):
+        group = [s for s in AI if s["w"] == w]
+        if len(group) == 1:
+            sessions.append(dict(group[0], label=group[0]["s2h"]))
+        else:
+            sessions.append({"w": w, "label": group[0]["s2h"], "topic": "; ".join(g["topic"] for g in group),
+                             "cov": " ".join(g["cov"] for g in group), "prac": "; ".join(g["prac"] for g in group)})
     setup_sheet(ws, f"AI Literacy: AI-assisted coding and prompt engineering — {plabel}",
                 f"{len(sessions)} sessions of {mins} min = 20 h · weeks 3–12 · yellow columns are for trainers to fill in")
     prog_app = {"CSE4": "Express routes and shell scripts built and reviewed with AI help.",
@@ -411,7 +385,7 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
     c.font = f_head
     c.fill = fill_head
 prog_rows = [
-    ("CSE 4th semester", "100 min", "DSA 5 · Backend Engineering 3 · Linux 3 · AI Literacy (weeks 3–12)", 11, 100),
+    ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 · Linux 3 · AI Literacy (weeks 3–12)", 11, 120),
     ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 · Linux 3 · Machine Learning 3 · AI Literacy", 14, 120),
     ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 · Cloud Computing (AWS) 3 · AI Literacy", 11, 120),
 ]
@@ -487,9 +461,8 @@ notes = [
     "Remarks = Finished worked examples; independent practice moved to homework.",
     "Week starting dates come from the semester start date above.",
     "Joint with: the lecture builds the same project as another course that week; the two trainers plan it together.",
-    "DSA, Backend and Linux are identical in CSE 4th and CSE AIML 4th: same lectures, same daily topics, same tests. "
-    f"CSE AIML 4th lectures run {EXTRA_MIN} minutes longer; that time is the extra practice in the purple column "
-    "(CSE 4th can take it as optional homework).",
+    "DSA, Backend and Linux are identical in CSE 4th and CSE AIML 4th: same 2-hour lectures, same daily topics, same tests. "
+    "The purple column is an optional stretch task for students who finish the core practice early, the same in both programs.",
 ]
 for t in notes:
     row += 1
