@@ -1,0 +1,261 @@
+// Weekly execution plan content for the Chitkara technical training mandate (even semester, Jan–May 2027).
+// Each course: 16 weeks, each week = { t: short title, topics, practice, check }.
+
+const dsa4 = {
+  id: 'dsa4',
+  name: 'Data Structures and Algorithms',
+  programs: 'CSE 4th (5 × 100 min a week, 133 h) and CSE AIML 4th (5 × 2 h a week, 160 h)',
+  outcome: 'Solve easy and medium problems on every core data structure inside recruiter time limits, in one OA language.',
+  rhythm: [
+    'One OA language per cohort (C++ with STL, or Java with Collections) from week 1 to week 16.',
+    'Lectures 1–4: concept, worked problems, guided practice. Lecture 5: timed contest and editorial.',
+    'CSE 4th has 27 fewer hours: its contest runs online at the weekend, and lecture 5 is editorial and practice.',
+    'Weekly target: 15 problems (CSE 4th), 20 (CSE AIML 4th). Contests and mock OAs are AI-free.',
+  ],
+  weeks: [
+    { t: 'Diagnostic; complexity', topics: 'Course diagnostic (lecture 1). Language setup and core library tour. Time and space complexity, Big-O, analysing loops and recursion.', practice: 'Platform accounts; 10 warm-up problems.', check: 'Diagnostic score recorded; track assigned' },
+    { t: 'Arrays', topics: 'In-place updates, prefix sums, Kadane’s algorithm, 2D arrays and matrix traversal.', practice: 'Problem set: arrays, easy to medium.', check: 'Contest 1' },
+    { t: 'Strings and hashing', topics: 'Character frequency, hash maps and sets, anagram and duplicate problems, pattern matching.', practice: 'Problem set: strings and hash maps.', check: 'Contest 2' },
+    { t: 'Two pointers, sliding window', topics: 'Two pointers on sorted data, fixed and variable sliding windows, subarray problems.', practice: 'Problem set: window and pointer patterns.', check: 'Contest 3' },
+    { t: 'Searching and sorting', topics: 'Binary search and search on the answer; merge, quick and counting sort; comparators.', practice: 'Problem set: binary search variants.', check: 'Contest 4' },
+    { t: 'Recursion, backtracking', topics: 'Recursion trees, subsets, permutations, combination sum, N-Queens, maze problems.', practice: 'Problem set: recursion and backtracking.', check: 'Contest 5' },
+    { t: 'Linked lists', topics: 'Singly and doubly linked lists, reversal, cycle detection, merging, fast and slow pointers.', practice: 'Problem set: linked lists.', check: 'Contest 6' },
+    { t: 'Stacks, queues; mid-sem', topics: 'Stack and queue implementations, balanced brackets, next greater element, monotonic stack, deque.', practice: 'Problem set: stacks and queues; revision of weeks 2–7.', check: 'Mid-semester re-test (OA format); tracks reviewed' },
+    { t: 'Binary trees', topics: 'Recursive and iterative traversals, level order, height, diameter, tree views.', practice: 'Problem set: binary trees.', check: 'Contest 7' },
+    { t: 'BST and heaps', topics: 'BST insert, search, delete and validation; heaps and priority queues; top-k; merging k sorted lists.', practice: 'Problem set: BST and heaps.', check: 'Contest 8' },
+    { t: 'Graphs I', topics: 'Adjacency list and matrix, BFS, DFS, connected components, cycle detection, grids.', practice: 'Problem set: graph traversal.', check: 'Contest 9' },
+    { t: 'Graphs II', topics: 'Topological sort, Dijkstra’s algorithm, union-find, minimum spanning tree overview.', practice: 'Problem set: shortest paths and union-find.', check: 'Contest 10' },
+    { t: 'Greedy, bit manipulation', topics: 'Greedy choice on intervals and activity selection; bit operations and bit tricks.', practice: 'Problem set: greedy and bits.', check: 'Contest 11' },
+    { t: 'Dynamic programming I', topics: 'Memoisation and tabulation; 1D DP: climbing stairs, house robber, coin change, longest increasing subsequence.', practice: 'Problem set: 1D DP.', check: 'Contest 12' },
+    { t: 'Dynamic programming II', topics: '2D DP: longest common subsequence, 0/1 knapsack, grid paths, edit distance.', practice: 'Problem set: 2D DP.', check: 'Contest 13' },
+    { t: 'Mock OAs; end-term', topics: 'Mixed-topic timed OAs in recruiter format, error review, revision of weak topics.', practice: 'Two full-length mock OAs.', check: 'End-term OA; individual gap report' },
+  ],
+};
+
+const backend4 = {
+  id: 'backend4',
+  name: 'Backend Engineering (Node.js and Express)',
+  programs: 'CSE 4th (3 × 100 min a week, 80 h) and CSE AIML 4th (3 × 2 h a week, 96 h)',
+  outcome: 'Build, test, secure and deploy a REST API backed by MongoDB and PostgreSQL, published on GitHub.',
+  rhythm: [
+    'Semester project from week 2: a REST API for a real use case (for example events, library or job-board service), built one milestone at a time.',
+    'Lecture 1: concept and demo. Lectures 2–3: build the week’s piece of the project.',
+    'Joint weeks: week 13 hosts the API on the Linux VM (with Linux); CSE AIML 4th adds a model endpoint in week 14 (with Machine Learning).',
+  ],
+  weeks: [
+    { t: 'Diagnostic; modern JavaScript', topics: 'Diagnostic. ES6+ syntax, modules, callbacks, promises, async/await.', practice: 'Async exercises; Git repository created.', check: 'Diagnostic recorded' },
+    { t: 'Node.js runtime', topics: 'Event loop, core modules (fs, path, events), npm and package.json, environment setup.', practice: 'CLI tool that reads and writes files.', check: 'Project idea approved' },
+    { t: 'HTTP and REST', topics: 'HTTP methods, status codes, headers; a raw Node HTTP server; REST principles and resource design.', practice: 'Raw HTTP server with three routes.', check: 'API resource list drafted' },
+    { t: 'Express basics', topics: 'Routing, middleware, request and response objects, error-handling middleware.', practice: 'Express API with in-memory data.', check: 'Mini-task: CRUD API (in-memory)' },
+    { t: 'REST API design', topics: 'CRUD conventions, input validation (Joi or Zod), MVC folder structure, testing with Postman.', practice: 'Validated CRUD endpoints for the project.', check: 'Postman collection submitted' },
+    { t: 'MongoDB and Mongoose', topics: 'Documents and collections, schemas and models, CRUD, references and population.', practice: 'Project data moved to MongoDB.', check: 'Contest-style quiz: MongoDB' },
+    { t: 'SQL with PostgreSQL', topics: 'Tables, keys, joins, indexes, transactions; an ORM (Prisma or Sequelize); when to use SQL vs NoSQL.', practice: 'One project module on PostgreSQL; 20 SQL queries.', check: 'SQL query test' },
+    { t: 'Authentication; mid-sem', topics: 'Password hashing (bcrypt), JWT, cookies and sessions, role-based authorisation.', practice: 'Sign-up, login and protected routes.', check: 'Milestone 1: API with database and auth; code review' },
+    { t: 'API security', topics: 'CORS, Helmet, rate limiting, input sanitisation, secrets in environment variables, OWASP API risks.', practice: 'Security checklist applied to the project.', check: 'Security review' },
+    { t: 'Data features', topics: 'Pagination, filtering, sorting and search; file uploads (Multer).', practice: 'List endpoints with query options; file upload.', check: 'Feature demo' },
+    { t: 'Testing and logging', topics: 'Unit and integration tests (Jest, Supertest), test data, structured logging.', practice: 'Test suite for the main routes.', check: 'Test coverage report' },
+    { t: 'Caching and API docs', topics: 'Caching with Redis (introduction), response times, OpenAPI/Swagger documentation.', practice: 'Swagger docs for every route.', check: 'Milestone 2: tested, documented API' },
+    { t: 'Deployment (joint with Linux)', topics: 'Production config, PM2, Nginx reverse proxy, hosting on the Linux VM.', practice: 'API live on the class Linux VM.', check: 'API reachable on a public URL' },
+    { t: 'Real-time and integrations', topics: 'WebSockets with Socket.io; calling external APIs; CSE AIML 4th: calling the ML model endpoint.', practice: 'One real-time or external-API feature.', check: 'Feature demo' },
+    { t: 'Project hardening', topics: 'Bug fixing, code review, refactoring, README and architecture notes.', practice: 'Peer code review; README complete.', check: 'Repository ready for review' },
+    { t: 'Demo and viva', topics: 'Project demo; interview-style viva on design choices; end-term.', practice: 'Demo rehearsal.', check: 'Project demo, viva and end-term' },
+  ],
+};
+
+const linux4 = {
+  id: 'linux4',
+  name: 'Linux',
+  programs: 'CSE 4th (3 × 100 min a week, 80 h) and CSE AIML 4th (3 × 2 h a week, 96 h)',
+  outcome: 'Work fluently at the command line, automate tasks with shell scripts, explain core OS concepts and host the backend project on a Linux server.',
+  rhythm: [
+    'Every lecture is hands-on in a terminal (VM or WSL); theory is taught through commands.',
+    'OS concepts asked in interviews (processes, threads, memory, scheduling) are taught in week 12.',
+    'Joint weeks with Backend: week 13 (hosting the API) and week 15 (containerising it).',
+  ],
+  weeks: [
+    { t: 'Diagnostic; getting started', topics: 'Diagnostic. Linux distributions, VM or WSL setup, the shell and the terminal.', practice: 'Working Linux environment for every student.', check: 'Environment check' },
+    { t: 'File system', topics: 'File system hierarchy, navigation, creating, copying, moving and deleting files, links.', practice: 'Navigation and file-operation drills.', check: 'Command quiz' },
+    { t: 'Users and permissions', topics: 'Users, groups, sudo, chmod, chown, umask, permission bits.', practice: 'Permission scenarios lab.', check: 'Lab sign-off' },
+    { t: 'Text processing', topics: 'cat, less, head, tail, grep, find, sort, uniq, wc; pipes and redirection.', practice: 'Log-file analysis with pipelines.', check: 'Command-line lab test' },
+    { t: 'sed, awk, regex', topics: 'Regular expressions, sed for edits, awk for columns and reports.', practice: 'Transform a CSV with sed and awk.', check: 'Lab sign-off' },
+    { t: 'Processes and services', topics: 'ps, top, kill, signals, jobs, background processes, systemd services.', practice: 'Manage a long-running process and a service.', check: 'Lab sign-off' },
+    { t: 'Packages and environment', topics: 'apt package management, environment variables, PATH, shell configuration files.', practice: 'Install and configure Node.js and PostgreSQL.', check: 'Lab sign-off' },
+    { t: 'Shell scripting I; mid-sem', topics: 'Variables, input, conditionals, loops, exit codes.', practice: 'Three scripts from a task list.', check: 'Mid-semester practical' },
+    { t: 'Shell scripting II', topics: 'Functions, arguments, error handling, scheduling with cron.', practice: 'Backup or log-rotation script on cron.', check: 'Automation script submitted' },
+    { t: 'Networking and SSH', topics: 'IP addresses, ports, DNS, ping, curl, ss; SSH, key pairs, scp.', practice: 'SSH into a remote VM with keys; test an API with curl.', check: 'Lab sign-off' },
+    { t: 'Git on the command line', topics: 'Commits, branches, merging, resolving conflicts, pull requests, .gitignore.', practice: 'Team branching exercise on the project repository.', check: 'Pull request merged' },
+    { t: 'OS concepts for interviews', topics: 'Processes vs threads, scheduling, memory and virtual memory, deadlocks, file systems.', practice: 'Interview-question drill.', check: 'OS concepts quiz' },
+    { t: 'Server setup (joint with Backend)', topics: 'Nginx as a reverse proxy, firewall (ufw), hosting the Express API.', practice: 'API live on the class Linux VM.', check: 'API reachable on a public URL' },
+    { t: 'Logs and troubleshooting', topics: 'journalctl, log files, disk and memory usage, common server failures.', practice: 'Fix a deliberately broken server.', check: 'Troubleshooting lab' },
+    { t: 'Docker basics', topics: 'Images and containers, Dockerfile, ports and volumes; containerising the Express API.', practice: 'Dockerfile for the project API.', check: 'API containerised' },
+    { t: 'Practical exam', topics: 'Revision and end-term practical exam.', practice: 'Mock practical.', check: 'End-term practical' },
+  ],
+};
+
+const ml4 = {
+  id: 'ml4',
+  name: 'Machine Learning',
+  programs: 'CSE AIML 4th only (3 × 2 h a week, 96 h)',
+  outcome: 'Run a complete ML workflow on a real dataset, explain model choices and metrics, and serve a model through an API.',
+  rhythm: [
+    'Python notebooks throughout (NumPy, pandas, scikit-learn); one real dataset carries through to the portfolio project.',
+    'SQL for data analysis is taught inside week 3, so analytics roles are covered without an extra slot.',
+    'Joint week with Backend: week 14 serves the trained model behind the Express API.',
+  ],
+  weeks: [
+    { t: 'Diagnostic; NumPy', topics: 'Diagnostic. Python for data refresher, NumPy arrays and vectorised operations.', practice: 'NumPy exercises.', check: 'Diagnostic recorded' },
+    { t: 'pandas and EDA', topics: 'Loading, cleaning and reshaping data with pandas; groupby; charts with matplotlib and seaborn.', practice: 'EDA notebook on the chosen dataset.', check: 'EDA notebook submitted' },
+    { t: 'Statistics and SQL for data', topics: 'Descriptive statistics, distributions, probability, hypothesis testing basics; SQL queries for analysis.', practice: 'Answer business questions with SQL and pandas.', check: 'SQL and statistics quiz' },
+    { t: 'ML workflow; linear regression', topics: 'Framing a problem, train/test split, baseline models, linear regression.', practice: 'First regression model.', check: 'Lab sign-off' },
+    { t: 'Regression in depth', topics: 'Multiple regression, regularisation (ridge, lasso), MAE, RMSE, R².', practice: 'Regression mini-project.', check: 'Mini-project 1' },
+    { t: 'Classification', topics: 'Logistic regression; accuracy, precision, recall, F1, ROC-AUC; confusion matrix.', practice: 'Classification lab.', check: 'Lab sign-off' },
+    { t: 'KNN, Naive Bayes, trees', topics: 'k-nearest neighbours, Naive Bayes, decision trees, overfitting.', practice: 'Compare three classifiers.', check: 'Lab sign-off' },
+    { t: 'Ensembles; mid-sem', topics: 'Random forest, gradient boosting (XGBoost or LightGBM).', practice: 'Ensemble lab.', check: 'Mid-semester test' },
+    { t: 'Features and tuning', topics: 'Feature engineering, pipelines, cross-validation, hyperparameter search.', practice: 'Pipeline for the portfolio dataset.', check: 'Lab sign-off' },
+    { t: 'Unsupervised learning', topics: 'k-means, hierarchical clustering, PCA.', practice: 'Customer segmentation lab.', check: 'Lab sign-off' },
+    { t: 'SVM; imbalance; interpretation', topics: 'Support vector machines, class imbalance, feature importance and SHAP basics.', practice: 'Model comparison report.', check: 'Model comparison report' },
+    { t: 'Neural networks intro', topics: 'Perceptron, multilayer networks, training loop, Keras or PyTorch basics.', practice: 'Small neural network on tabular data.', check: 'Lab sign-off' },
+    { t: 'NLP and embeddings', topics: 'Text preprocessing, TF-IDF, embeddings, how LLMs use embeddings (links to AI Literacy).', practice: 'Text classification lab.', check: 'Lab sign-off' },
+    { t: 'Serving a model (joint with Backend)', topics: 'Saving models, a FastAPI or Flask endpoint, calling it from the Express API.', practice: 'Model served behind the project API.', check: 'Model endpoint live' },
+    { t: 'Portfolio project', topics: 'Finishing the end-to-end project on a real dataset; report and README.', practice: 'Project completion.', check: 'Project report submitted' },
+    { t: 'Demo; end-term', topics: 'Project demo, interview-style viva on model choices, end-term.', practice: 'Demo rehearsal.', check: 'Demo, viva and end-term' },
+  ],
+};
+
+const advdsa6 = {
+  id: 'advdsa6',
+  name: 'Advanced DSA',
+  programs: 'CSE 6th (5 × 2 h a week, 160 h)',
+  outcome: 'Clear recruiter OAs and DSA interview rounds: medium problems reliably for the Mass-recruiter track, medium-to-hard for the Product track.',
+  rhythm: [
+    'Lectures 1–4: advanced patterns with company-tagged problems. Lecture 5: timed contest and editorial.',
+    'Two tracks after the week 1 diagnostic. The Product track gets one extra hard problem a week and the advanced topics marked (Product).',
+    'Weekly problem target: 20. Weeks 13–16 switch from new topics to recruiter mocks and interviews. All contests and mocks are AI-free.',
+  ],
+  weeks: [
+    { t: 'Diagnostic OA; tracks', topics: 'Timed diagnostic OA in recruiter format; track split; complexity and pattern review.', practice: 'Revision set from 4th semester topics.', check: 'Diagnostic OA; tracks assigned' },
+    { t: 'Arrays and strings, advanced', topics: 'Prefix sums, difference arrays, Kadane variants, string matching (KMP, Z-algorithm).', practice: 'Company-tagged set: arrays and strings.', check: 'Contest 1' },
+    { t: 'Hashing, pointers, windows', topics: 'Hash-map patterns, two pointers, sliding window on hard variants.', practice: 'Company-tagged set.', check: 'Contest 2' },
+    { t: 'Binary search, intervals', topics: 'Binary search on the answer, sorting-based problems, merge and insert intervals.', practice: 'Company-tagged set.', check: 'Contest 3' },
+    { t: 'Stacks, queues, lists', topics: 'Monotonic stack and queue, expression evaluation, hard linked-list problems, LRU cache.', practice: 'Company-tagged set.', check: 'Contest 4' },
+    { t: 'Trees, advanced', topics: 'Lowest common ancestor, tree views, serialisation, BST problems, tree DP introduction.', practice: 'Company-tagged set.', check: 'Contest 5' },
+    { t: 'Heaps and greedy', topics: 'Top-k, scheduling, two-heap median, greedy proofs by exchange argument.', practice: 'Company-tagged set.', check: 'Contest 6' },
+    { t: 'Graphs I; mid-sem', topics: 'BFS and DFS on grids, multi-source BFS, topological sort, cycle detection.', practice: 'Company-tagged set.', check: 'Mid-semester re-test; tracks reviewed' },
+    { t: 'Graphs II', topics: 'Dijkstra, Bellman-Ford, minimum spanning trees (Kruskal, Prim), union-find.', practice: 'Company-tagged set.', check: 'Contest 7' },
+    { t: 'Dynamic programming I', topics: 'Knapsack family, longest increasing subsequence, partition problems, DP on grids.', practice: 'Company-tagged set.', check: 'Contest 8' },
+    { t: 'Dynamic programming II', topics: 'String DP (LCS, edit distance), DP on trees, bitmask DP (Product).', practice: 'Company-tagged set.', check: 'Contest 9' },
+    { t: 'Tries, range queries', topics: 'Tries, backtracking review; segment tree and Fenwick tree (Product).', practice: 'Company-tagged set.', check: 'Contest 10; Product-track hard set' },
+    { t: 'Services-format OAs', topics: 'Timed sets in TCS NQT, Infosys, Accenture and Cognizant formats; speed and accuracy techniques.', practice: 'Two services-format mock OAs.', check: 'Services mock OA' },
+    { t: 'Product-format OAs', topics: 'Amazon-, Microsoft- and Adobe-style OAs; explaining a solution aloud, as in an interview.', practice: 'Two product-format mock OAs.', check: 'Product mock OA' },
+    { t: 'Mock interviews', topics: 'Live one-to-one DSA interviews with CS fundamentals questions; feedback rubric.', practice: 'At least one mock interview per student.', check: 'Mock interview rating' },
+    { t: 'Final mocks; end-term', topics: 'Full-length mock OAs, error review, personal gap plan for the June–July bootcamp.', practice: 'Full-length mock OAs.', check: 'End-term OA; bootcamp gap plan' },
+  ],
+};
+
+const mern6 = {
+  id: 'mern6',
+  name: 'Advanced Full Stack (MERN)',
+  programs: 'CSE 6th (3 × 2 h a week, 96 h)',
+  outcome: 'Ship a deployed, tested full-stack capstone in TypeScript and explain its architecture in an interview.',
+  rhythm: [
+    'Team capstone from week 1 (teams of 3–4), built together with Cloud Computing, which deploys it.',
+    'Lecture 1: concept and demo. Lectures 2–3: capstone build time with trainer review.',
+    'New content ends in week 12. Weeks 13–16 cover design interviews, hardening, demo day and portfolio.',
+  ],
+  weeks: [
+    { t: 'Diagnostic; capstone kick-off', topics: 'Diagnostic. Capstone teams, problem selection, architecture overview; JavaScript refresher.', practice: 'Capstone proposal.', check: 'Capstone idea approved' },
+    { t: 'TypeScript', topics: 'Types, interfaces, generics, TypeScript in React and Node.', practice: 'Capstone repository set up in TypeScript.', check: 'Repository reviewed' },
+    { t: 'React, advanced', topics: 'Hooks in depth, component patterns, state management (Context, Redux Toolkit or Zustand).', practice: 'Core screens built.', check: 'Lab sign-off' },
+    { t: 'Routing, forms, data fetching', topics: 'React Router, forms and validation, data fetching and caching (TanStack Query).', practice: 'Frontend skeleton with mocked data.', check: 'Frontend skeleton demo' },
+    { t: 'Next.js', topics: 'App router, server and client components, SSR and SSG, route handlers.', practice: 'Key pages moved to Next.js.', check: 'Lab sign-off' },
+    { t: 'Backend and data', topics: 'Express with TypeScript, REST design, MongoDB with Mongoose, PostgreSQL alongside it, schema design.', practice: 'Capstone API connected to the frontend.', check: 'End-to-end flow working' },
+    { t: 'Auth and security', topics: 'JWT and refresh tokens, OAuth login (Google), role-based access, OWASP top risks.', practice: 'Auth added to the capstone.', check: 'Security review' },
+    { t: 'Milestone 1; mid-sem', topics: 'Integration week: core features working end to end.', practice: 'Team integration.', check: 'Capstone milestone 1; mid-semester review' },
+    { t: 'Testing', topics: 'Jest, React Testing Library, Supertest; Playwright end-to-end introduction.', practice: 'Test suite for core flows.', check: 'Tests passing in CI (with Cloud)' },
+    { t: 'Performance and real-time', topics: 'Pagination, lazy loading, caching, Socket.io for real-time features.', practice: 'One performance or real-time feature.', check: 'Feature demo' },
+    { t: 'Integrations', topics: 'File uploads to S3 (with Cloud), payments sandbox; optional AI feature through an LLM API.', practice: 'One integration in the capstone.', check: 'Feature demo' },
+    { t: 'Milestone 2', topics: 'Feature freeze; code review; new content ends.', practice: 'Bug bash.', check: 'Capstone milestone 2: feature complete' },
+    { t: 'Design for interviews', topics: 'Low-level design and web system design basics (URL shortener, chat app); explaining your own architecture.', practice: 'Architecture write-up for the capstone.', check: 'Design presentation' },
+    { t: 'Hardening', topics: 'Accessibility, error handling, documentation, demo video.', practice: 'README and demo video.', check: 'Release candidate' },
+    { t: 'Demo day', topics: 'Capstone demos with interview-style questioning on design choices.', practice: 'Demo rehearsal.', check: 'Demo day' },
+    { t: 'Portfolio; end-term', topics: 'GitHub profile, project write-ups, resume bullets; end-term.', practice: 'Portfolio review.', check: 'Portfolio sign-off; end-term' },
+  ],
+};
+
+const cloud6 = {
+  id: 'cloud6',
+  name: 'Cloud Computing (AWS)',
+  programs: 'CSE 6th (3 × 2 h a week, 96 h)',
+  outcome: 'Deploy and run the MERN capstone on AWS with containers, CI/CD and monitoring, and be ready for the AWS Cloud Practitioner exam.',
+  rhythm: [
+    'Every lecture is hands-on in AWS; the MERN capstone is the workload that gets deployed.',
+    'Billing alerts are set in week 1; free-tier limits apply throughout.',
+    'New content ends in week 12. Weeks 13–16 cover infrastructure as code, certification prep and interview questions.',
+  ],
+  weeks: [
+    { t: 'Diagnostic; cloud basics', topics: 'Diagnostic. IaaS, PaaS, SaaS; regions and availability zones; AWS account, billing alerts.', practice: 'AWS account with billing alarm.', check: 'Account check' },
+    { t: 'IAM', topics: 'Users, groups, roles, policies, MFA, least privilege.', practice: 'Team IAM set up.', check: 'Lab sign-off' },
+    { t: 'EC2', topics: 'Instances, AMIs, security groups, key pairs; hosting a Node app.', practice: 'Node app running on EC2.', check: 'Node app on EC2' },
+    { t: 'VPC networking', topics: 'VPC, subnets, route tables, internet and NAT gateways; networking interview concepts.', practice: 'Custom VPC with public and private subnets.', check: 'Lab sign-off' },
+    { t: 'Storage', topics: 'S3 (static hosting, presigned URLs), EBS, EFS.', practice: 'Static site on S3; upload with presigned URLs.', check: 'Lab sign-off' },
+    { t: 'Databases', topics: 'RDS for PostgreSQL, DynamoDB overview, backups.', practice: 'Capstone database on RDS.', check: 'Capstone DB on RDS' },
+    { t: 'Docker', topics: 'Images, Dockerfiles for the MERN app, docker-compose.', practice: 'Capstone containerised.', check: 'Lab sign-off' },
+    { t: 'Containers on AWS; mid-sem', topics: 'ECR, ECS with Fargate (or Elastic Beanstalk).', practice: 'Capstone container on ECS.', check: 'Mid-semester practical' },
+    { t: 'CI/CD', topics: 'GitHub Actions pipeline: test, build, push, deploy.', practice: 'Pipeline deploying on every merge.', check: 'CI/CD pipeline green' },
+    { t: 'Scaling and delivery', topics: 'Load balancer, auto scaling, Route 53, CloudFront, HTTPS with ACM.', practice: 'Capstone behind a load balancer with HTTPS.', check: 'Lab sign-off' },
+    { t: 'Serverless', topics: 'Lambda, API Gateway, event-driven patterns.', practice: 'One serverless function in the capstone.', check: 'Lab sign-off' },
+    { t: 'Monitoring and cost', topics: 'CloudWatch logs, metrics and alarms; cost review and optimisation.', practice: 'Dashboard and alarms for the capstone.', check: 'Capstone in production' },
+    { t: 'Infrastructure as code', topics: 'CloudFormation or Terraform basics; cloud architecture interview questions.', practice: 'One stack defined as code.', check: 'Lab sign-off' },
+    { t: 'Certification prep', topics: 'AWS Cloud Practitioner domains review; exam technique.', practice: 'Practice test.', check: 'Practice-test score' },
+    { t: 'Architecture review', topics: 'Well-Architected review of each capstone (with MERN demo day).', practice: 'Review notes per team.', check: 'Architecture review' },
+    { t: 'Practice exam; end-term', topics: 'Full practice exam and end-term.', practice: 'Full practice exam.', check: 'End-term' },
+  ],
+};
+
+// AI Literacy: weeks 3–12. Sessions differ by program (see notes).
+const aiLit = {
+  id: 'ailit',
+  name: 'AI Literacy: AI-assisted coding and prompt engineering',
+  programs: 'All three programs, 20 h each. CSE AIML 4th and CSE 6th: 10 sessions of 2 h. CSE 4th: 12 sessions of 100 min (double sessions in weeks 3 and 4).',
+  outcome: 'Use AI assistants to write, explain, debug and test code faster, while checking every output and knowing when not to use AI.',
+  rhythm: [
+    'Runs in weeks 3–12, one session a week (CSE 4th: two sessions in weeks 3 and 4).',
+    'Every session is hands-on with the student’s own semester project, so practice adds to real work.',
+    'AI tools are not allowed in DSA contests, mock OAs or the diagnostic. The module teaches when not to use AI as clearly as how to use it.',
+  ],
+  weeks: [
+    { w: 3, t: 'How LLMs work and fail', block: 'Block 1 (2 h)', topics: 'Tokens, context windows and how models predict text; hallucination; data privacy; academic integrity rules for AI use.', practice: 'Compare two assistants on the same questions and log their errors.', check: 'Error log' },
+    { w: 4, t: 'Prompt engineering I', block: 'Block 2 (4 h)', topics: 'Prompt anatomy: role, context, task, constraints, examples; zero-shot and few-shot prompting.', practice: 'Rewrite five weak prompts and compare results.', check: 'Prompt rewrite exercise' },
+    { w: 5, t: 'Prompt engineering II', block: 'Block 2', topics: 'Step-by-step prompting, structured output (JSON, tables), iterating on and testing prompts, prompt templates.', practice: 'Reusable prompt template for a coding task.', check: 'Template submitted' },
+    { w: 6, t: 'AI-assisted coding I', block: 'Block 3 (6 h)', topics: 'Setting up coding assistants (GitHub Copilot, ChatGPT, Claude, Cursor); generating code from a clear spec in small steps.', practice: 'Generate a module from a spec, then review it line by line.', check: 'Lab sign-off' },
+    { w: 7, t: 'AI-assisted coding II', block: 'Block 3', topics: 'Using AI to explain unfamiliar code, find bugs and refactor; reading error messages with AI help.', practice: 'Debug a seeded-bug codebase; keep a prompt log.', check: 'Prompt log' },
+    { w: 8, t: 'AI-assisted coding III', block: 'Block 3', topics: 'Writing unit tests, edge cases and documentation with AI.', practice: 'Tests and README for the semester project.', check: 'Lab sign-off' },
+    { w: 9, t: 'Checking AI output I', block: 'Block 4 (3 h)', topics: 'Reviewing generated code for correctness and complexity; spotting made-up APIs and libraries; testing before trusting.', practice: 'Find the flaws in five AI-generated solutions.', check: 'Review exercise' },
+    { w: 10, t: 'Checking output II; application', block: 'Blocks 4 and 5', topics: 'Security and licensing pitfalls: secrets in prompts, injection, insecure defaults, code licences. Start of program application.', practice: 'Security checklist applied to project code.', check: 'Checklist submitted' },
+    { w: 11, t: 'Program application', block: 'Block 5 (3 h)', topics: 'CSE 4th: Express routes and shell scripts. CSE AIML 4th: data cleaning and ML notebooks. CSE 6th: MERN components and AWS configuration.', practice: 'Program-specific lab on the semester project.', check: 'Lab sign-off' },
+    { w: 12, t: 'Assessed task', block: 'Block 6 (2 h)', topics: 'Build one project feature with AI help; submit the code with the prompt log; short viva on what the AI got wrong.', practice: 'Assessed task.', check: 'Graded task' },
+  ],
+};
+
+const programs = [
+  {
+    id: 'cse4', name: 'CSE 4th semester', lecture: '100-minute lectures', perWeek: '11 lectures, 18.3 h a week', total: '313 h including AI Literacy',
+    courses: [dsa4, backend4, linux4], cols: ['DSA (5)', 'Backend (3)', 'Linux (3)'],
+    phases: ['Diagnose and set up', 'Core build', 'Consolidate'],
+    checks: ['Diagnostic; tracks assigned', 'Contest 1; project idea approved', 'AI Literacy starts', 'Linux lab test; Express mini-task', 'Postman collection', 'MongoDB quiz', 'SQL query test', 'Mid-sem re-test; project milestone 1', 'Automation script due', 'Feature demo', 'Test coverage report', 'Milestone 2; AI Literacy assessed task', 'API live on the Linux VM', 'Troubleshooting lab', 'API containerised; repository review', 'End-term; project demo and viva'],
+  },
+  {
+    id: 'aiml4', name: 'CSE AIML 4th semester', lecture: '2-hour lectures', perWeek: '14 lectures, 28 h a week', total: '468 h including AI Literacy',
+    courses: [dsa4, backend4, linux4, ml4], cols: ['DSA (5)', 'Backend (3)', 'Linux (3)', 'ML (3)'],
+    phases: ['Diagnose and set up', 'Core build', 'Consolidate'],
+    checks: ['Diagnostic; tracks assigned', 'Contest 1; EDA notebook', 'AI Literacy starts; SQL and statistics quiz', 'Linux lab test; Express mini-task', 'Regression mini-project', 'MongoDB quiz', 'SQL query test', 'Mid-sem re-test and ML test; project milestone 1', 'Automation script due', 'Feature demo', 'Model comparison report', 'Milestone 2; AI Literacy assessed task', 'API live on the Linux VM', 'Model endpoint behind the API', 'API containerised; ML report', 'End-term; project and ML demos'],
+  },
+  {
+    id: 'cse6', name: 'CSE 6th semester', lecture: '2-hour lectures', perWeek: '11 lectures, 22 h a week', total: '372 h including AI Literacy',
+    courses: [advdsa6, mern6, cloud6], cols: ['Advanced DSA (5)', 'Full Stack MERN (3)', 'Cloud AWS (3)'],
+    phases: ['Diagnose and set up', 'Core build', 'Interview sprint'],
+    checks: ['Diagnostic OA; tracks; capstone teams', 'Contest 1; TypeScript repository', 'AI Literacy starts; Node app on EC2', 'Frontend skeleton demo', 'Contest 4', 'End-to-end flow; DB on RDS', 'Security review', 'Mid-sem re-test; capstone milestone 1', 'CI/CD pipeline green', 'Feature demo', 'Integration demo', 'Feature complete; capstone in production; AI Literacy task', 'Services mock OA; design presentation', 'Product mock OA; cert practice test', 'Mock interviews; demo day', 'End-term; portfolio; bootcamp gap plan'],
+  },
+];
+
+module.exports = { programs, aiLit, courses4: [dsa4, backend4, linux4, ml4], courses6: [advdsa6, mern6, cloud6] };
