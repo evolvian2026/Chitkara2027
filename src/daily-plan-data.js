@@ -1,7 +1,7 @@
 // Lecture-by-lecture (daily) plan. Each course: weeks[] of lectures [topic, coverage, practice].
 // Week titles and checkpoints come from weekly-plan-data.js so the two plans stay in step.
 
-const contest4 = n => ['Contest ' + n + ' and editorial', 'CSE AIML 4th: 60-minute timed contest, then editorial. CSE 4th: editorial of the weekend online contest, then extra practice.', 'Upsolve every unsolved contest problem'];
+const contest4 = n => ['Contest ' + n + ' and editorial', '60-minute timed contest in recruiter format (AI-free), then editorial.', 'Upsolve every unsolved contest problem'];
 const contest6 = n => ['Contest ' + n + ' and editorial', '60-minute timed contest in recruiter format, then editorial and pattern summary.', 'Upsolve unsolved problems; log mistakes'];
 
 const dsa4 = [
@@ -160,7 +160,7 @@ const backend4 = [
    ['Nginx reverse proxy (with Linux)', 'Nginx in front of the API on the class Linux VM.', 'Nginx config'],
    ['Deploy and smoke-test', 'Deploy to the VM; test the public URL.', 'API reachable on a public URL']],
   [['WebSockets', 'Socket.io basics; rooms and events.', 'Real-time notification demo'],
-   ['External APIs', 'Calling external APIs with axios; retries and timeouts. CSE AIML 4th: calling the ML model endpoint.', 'One integration'],
+   ['External APIs', 'Calling external APIs with axios; retries and timeouts.', 'One integration'],
    ['Feature build and demo', 'Build and demo one real-time or external-API feature.', 'Feature demo']],
   [['Peer code review', 'Structured peer review of another team\'s repository.', 'Review comments given and received'],
    ['Refactoring and bug fixing', 'Fix review findings; refactor for readability.', 'Issues closed'],
@@ -457,6 +457,68 @@ const cloud6 = [
    ['End-term', 'End-term assessment.', '-']],
 ];
 
+
+// CSE AIML 4th extra practice. DSA, Backend and Linux have identical lectures in CSE 4th and CSE AIML 4th;
+// CSE AIML 4th lectures run longer, and that extra time goes to the extension practice below.
+const AIML_EXTRA_MIN = 20;
+
+const dsaExtra = topic => {
+  if (topic.startsWith('Contest')) return 'Upsolve the hardest contest problem with the trainer';
+  if (/^(Diagnostic test|Mid-semester re-test|End-term OA|Mock OA \d$)/.test(topic)) return 'Same test; extra time for detailed discussion of solutions';
+  if (/review|revision/i.test(topic)) return 'Extra re-attempts on weak areas';
+  const setup = {
+    'Language setup and fast I/O': '5 extra input/output drills under time limits',
+    'Core library tour': '5 extra library exercises (maps, sets, sorting)',
+    'Complexity analysis': 'Analyse 5 more snippets, including recursive ones',
+    'Constraints and recursion cost': '2 extra warm-up problems with tight constraints',
+  };
+  return setup[topic] || '2 extra medium problems: ' + topic;
+};
+
+const backendExtra = [
+  ['Extra environment checks and Git practice', '5 extra ES6 refactoring exercises', 'Convert a callback-based function to async/await'],
+  ['Predict-the-output event-loop puzzles', 'Add a word-count command to the CLI tool', 'Add npm scripts for lint and start'],
+  ['Trace one request end to end with curl -v', 'Add a 404 handler to the raw server', 'Write request and response examples for each resource'],
+  ['Add two filtered routes', 'Write a request-timing middleware', 'Add update and delete to the mini-task'],
+  ['Move business logic into a service layer', 'Validate query parameters as well', 'Add Postman tests for error cases'],
+  ['10 extra shell queries with filters', 'Add schema-level validation rules', 'Model one embedded and one referenced relation'],
+  ['5 extra SQL queries', 'Write a transaction for a two-table update', 'Port a second module to PostgreSQL'],
+  ['Add password-strength rules', 'Add an admin-only route', 'Pair review of another team\'s API'],
+  ['Restrict CORS to known origins', 'Write an injection attempt and block it', 'Scan dependencies with npm audit'],
+  ['Add cursor-based pagination', 'Combine filters with search', 'Validate file type and size'],
+  ['Unit tests for one more service', 'Tests for error paths', 'Raise coverage by 10 points'],
+  ['Invalidate the cache on update', 'Document error responses in Swagger', 'Pair review of another team\'s API'],
+  ['Add a health-check endpoint', 'Enable gzip compression in Nginx', 'Write a smoke-test script'],
+  ['Broadcast events to a room', 'Add a timeout fallback for the external API', 'Tests for the new feature'],
+  ['Review a second repository', 'Close extra open issues', 'Add an architecture diagram to the README'],
+  ['Mock viva in pairs', 'Extended Q&A for each team', 'Extended review of the end-term'],
+];
+
+const linuxExtra = [
+  ['Explore man pages for 5 more commands', 'Customise the terminal prompt', '10 extra command drills'],
+  ['Find where five config files live', 'Timed file-operation challenge', 'Create, break and repair a symlink'],
+  ['Set up a shared group folder', 'Five extra permission scenarios', 'Configure a limited sudo rule'],
+  ['Navigate a large file in less and vim', 'Find files by size and age', 'Build a five-stage pipeline'],
+  ['Five extra regex patterns', 'Bulk-edit lines with sed', 'awk report with totals'],
+  ['Find the top memory consumer', 'Handle SIGTERM in a script', 'Write a custom systemd unit'],
+  ['Hold a package at a fixed version', 'Add aliases and functions to .bashrc', 'Create a PostgreSQL user and database'],
+  ['Two extra scripts', 'Menu-driven script with case', 'Extended review of the practical'],
+  ['Script that takes flags', 'Add logging to a script', 'Schedule a cleanup job'],
+  ['Trace a DNS lookup with dig', 'Call the project API with headers and JSON', 'Set up an SSH config alias'],
+  ['Amend and revert commits', 'Resolve a three-way conflict', 'Review a teammate\'s pull request'],
+  ['Inspect /proc for a running process', 'Work a scheduling example by hand', 'Deadlock scenario worksheet'],
+  ['Disable password login over SSH', 'Add a second proxied route', 'Start PM2 on reboot'],
+  ['Filter logs by time and service', 'Find the largest directories', 'Second broken-server scenario'],
+  ['Inspect image layers', 'Shrink the image with a slimmer base', 'Add the database to docker-compose'],
+  ['Extra revision drill', 'Second mock task', 'Extended review of the practical'],
+];
+
+const aimlExtra = {
+  dsa4: dsa4.map(week => week.map(l => dsaExtra(l[0]))),
+  backend4: backendExtra,
+  linux4: linuxExtra,
+};
+
 // AI Literacy sessions. CSE AIML 4th and CSE 6th: 10 x 2 h (one a week, weeks 3-12).
 // CSE 4th: 12 x 100 min (two sessions in weeks 3 and 4, then one a week).
 const aiLit = [
@@ -474,4 +536,4 @@ const aiLit = [
   { w: 12, s2h: 'S10', s100: 'S12', topic: 'Assessed task', cov: 'Build one project feature with AI help; submit code and prompt log; short viva on what the AI got wrong.', prac: 'Graded task' },
 ];
 
-module.exports = { lectures: { dsa4, backend4, linux4, ml4, advdsa6, mern6, cloud6 }, aiLitSessions: aiLit };
+module.exports = { lectures: { dsa4, backend4, linux4, ml4, advdsa6, mern6, cloud6 }, aiLitSessions: aiLit, aimlExtra, AIML_EXTRA_MIN };

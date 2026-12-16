@@ -7,10 +7,10 @@ const dsa4 = {
   programs: 'CSE 4th (5 × 100 min a week, 133 h) and CSE AIML 4th (5 × 2 h a week, 160 h)',
   outcome: 'Solve easy and medium problems on every core data structure inside recruiter time limits, in one OA language.',
   rhythm: [
-    'One OA language per cohort (C++ with STL, or Java with Collections) from week 1 to week 16.',
-    'Lectures 1–4: concept, worked problems, guided practice. Lecture 5: timed contest and editorial.',
-    'CSE 4th has 27 fewer hours: its contest runs online at the weekend, and lecture 5 is editorial and practice.',
-    'Weekly target: 15 problems (CSE 4th), 20 (CSE AIML 4th). Contests and mock OAs are AI-free.',
+    'Identical lectures in both programs: same 80 lectures, same daily topics, same tests (one OA language, C++ or Java).',
+    'Lectures 1–4: concept, worked problems, guided practice. Lecture 5: 60-minute timed contest and editorial.',
+    'CSE AIML 4th lectures run 20 minutes longer; that time goes to extra practice (about 8 more problems a week).',
+    'Weekly target: 15 problems in both programs, plus the CSE AIML 4th extras. Contests and mock OAs are AI-free.',
   ],
   weeks: [
     { t: 'Diagnostic; complexity', topics: 'Course diagnostic (lecture 1). Language setup and core library tour. Time and space complexity, Big-O, analysing loops and recursion.', practice: 'Platform accounts; 10 warm-up problems.', check: 'Diagnostic score recorded; track assigned' },
@@ -40,7 +40,7 @@ const backend4 = {
   rhythm: [
     'Semester project from week 2: a REST API for a real use case (for example events, library or job-board service), built one milestone at a time.',
     'Lecture 1: concept and demo. Lectures 2–3: build the week’s piece of the project.',
-    'Joint weeks: week 13 hosts the API on the Linux VM (with Linux); CSE AIML 4th adds a model endpoint in week 14 (with Machine Learning).',
+    'Identical lectures in both programs. CSE AIML 4th uses its extra 20 minutes per lecture for extension tasks. Week 13 hosts the API on the Linux VM (with Linux).',
   ],
   weeks: [
     { t: 'Diagnostic; modern JavaScript', topics: 'Diagnostic. ES6+ syntax, modules, callbacks, promises, async/await.', practice: 'Async exercises; Git repository created.', check: 'Diagnostic recorded' },
@@ -56,7 +56,7 @@ const backend4 = {
     { t: 'Testing and logging', topics: 'Unit and integration tests (Jest, Supertest), test data, structured logging.', practice: 'Test suite for the main routes.', check: 'Test coverage report' },
     { t: 'Caching and API docs', topics: 'Caching with Redis (introduction), response times, OpenAPI/Swagger documentation.', practice: 'Swagger docs for every route.', check: 'Milestone 2: tested, documented API' },
     { t: 'Deployment (joint with Linux)', topics: 'Production config, PM2, Nginx reverse proxy, hosting on the Linux VM.', practice: 'API live on the class Linux VM.', check: 'API reachable on a public URL' },
-    { t: 'Real-time and integrations', topics: 'WebSockets with Socket.io; calling external APIs; CSE AIML 4th: calling the ML model endpoint.', practice: 'One real-time or external-API feature.', check: 'Feature demo' },
+    { t: 'Real-time and integrations', topics: 'WebSockets with Socket.io; calling external APIs with retries and timeouts.', practice: 'One real-time or external-API feature.', check: 'Feature demo' },
     { t: 'Project hardening', topics: 'Bug fixing, code review, refactoring, README and architecture notes.', practice: 'Peer code review; README complete.', check: 'Repository ready for review' },
     { t: 'Demo and viva', topics: 'Project demo; interview-style viva on design choices; end-term.', practice: 'Demo rehearsal.', check: 'Project demo, viva and end-term' },
   ],
@@ -68,7 +68,7 @@ const linux4 = {
   programs: 'CSE 4th (3 × 100 min a week, 80 h) and CSE AIML 4th (3 × 2 h a week, 96 h)',
   outcome: 'Work fluently at the command line, automate tasks with shell scripts, explain core OS concepts and host the backend project on a Linux server.',
   rhythm: [
-    'Every lecture is hands-on in a terminal (VM or WSL); theory is taught through commands.',
+    'Identical lectures in both programs; CSE AIML 4th uses its extra 20 minutes per lecture for extension tasks. Every lecture is hands-on in a terminal.',
     'OS concepts asked in interviews (processes, threads, memory, scheduling) are taught in week 12.',
     'Joint weeks with Backend: week 13 (hosting the API) and week 15 (containerising it).',
   ],

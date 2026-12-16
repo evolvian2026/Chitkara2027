@@ -3,7 +3,7 @@
 const path = require('path');
 const { chromium } = require('playwright');
 const weekly = require('./weekly-plan-data');
-const { lectures, aiLitSessions } = require('./daily-plan-data');
+const { lectures, aiLitSessions, aimlExtra, AIML_EXTRA_MIN } = require('./daily-plan-data');
 
 const out = process.argv[2] || path.join(__dirname, '..', 'Chitkara daily lecture plan Jan-May 2027.pdf');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -12,9 +12,9 @@ const byId = {};
 [...weekly.courses4, ...weekly.courses6].forEach(c => { byId[c.id] = c; });
 
 const courses = [
-  { id: 'dsa4', sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 5, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
-  { id: 'backend4', sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
-  { id: 'linux4', sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
+  { id: 'dsa4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 5, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
+  { id: 'backend4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
+  { id: 'linux4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: 'CSE 4th: 100 min · CSE AIML 4th: 2 h' },
   { id: 'ml4', sem: '4th semester', who: 'CSE AIML 4th', perWeek: 3, len: '2 h' },
   { id: 'advdsa6', sem: '6th semester', who: 'CSE 6th', perWeek: 5, len: '2 h' },
   { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
@@ -57,6 +57,10 @@ td.dy { color: #5b6675; width: 44px; white-space: nowrap; }
 td.tp { font-weight: 600; width: 21%; }
 td.cv { width: 50%; }
 td.pr { width: 20%; color: #3a4554; }
+.shared td.tp { width: 17%; }
+.shared td.cv { width: 36%; }
+.shared td.pr { width: 17%; }
+td.ex { width: 21%; color: #6b3fa0; }
 tr.special td.tp { color: #8a4b00; }
 .course { page-break-before: always; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 7px; }
@@ -98,15 +102,16 @@ function howToRead() {
     <h2>One row per lecture, grouped by week, numbered in teaching order</h2>
     <p class="lead">Lecture numbers run through the semester (L1 to L80 for DSA, L1 to L48 for three-lecture courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
     <div class="grid3">
-      <div class="card"><div class="lbl">Shared 4th semester courses</div>CSE 4th and CSE AIML 4th follow the same lecture sequence in DSA, Backend Engineering and Linux. CSE 4th lectures are 100 minutes, so trainers cut practice time rather than topics.</div>
+      <div class="card"><div class="lbl">Shared 4th semester courses</div>DSA, Backend Engineering and Linux are identical in CSE 4th and CSE AIML 4th: same number of lectures, same daily topics, same tests. CSE AIML 4th lectures run ${AIML_EXTRA_MIN} minutes longer, and that time goes to the extra practice shown in the last column.</div>
       <div class="card"><div class="lbl">Contests and tests</div>Rows in amber are assessments: contests, the diagnostic, mid-semester and end-term tests, milestones, mocks and demos. DSA contests are AI-free.</div>
       <div class="card"><div class="lbl">Joint lectures</div>Lectures marked “with Linux”, “with Backend” or “with Cloud” build the same project in two courses during the same week. Trainers should plan these together.</div>
     </div>
     <h3>Each week’s shape</h3>
     <ul class="small">
-      <li><b>DSA and Advanced DSA (5 a week):</b> lectures 1–4 teach one pattern each with worked problems; lecture 5 is the weekly contest and editorial. CSE 4th runs its contest online at the weekend and uses lecture 5 for editorial and practice.</li>
+      <li><b>DSA and Advanced DSA (5 a week):</b> lectures 1–4 teach one pattern each with worked problems; lecture 5 is the weekly contest and editorial. Both 4th semester programs run the same contest in class.</li>
       <li><b>Three-lecture courses:</b> lecture 1 introduces the concept, lecture 2 goes deeper, lecture 3 applies it to the semester project or a lab.</li>
       <li><b>Practice column:</b> what each student produces after the lecture: problems to solve, a lab to finish, or a project deliverable.</li>
+      <li><b>Extra practice (CSE AIML 4th):</b> in the shared courses, the extension task CSE AIML 4th students do in their extra ${AIML_EXTRA_MIN} minutes. CSE 4th students may take it as optional homework.</li>
       <li><b>Advanced DSA tracks:</b> where a row says Product / Mass, the two tracks work on different content in the same slot.</li>
     </ul>
     <p class="small muted">This plan expands the weekly execution plan lecture by lecture; week focus and checkpoints match it exactly.</p>
@@ -118,10 +123,11 @@ function courseSection(c) {
   let n = 0;
   const bodies = lectures[c.id].map((lecs, i) => {
     const w = i + 1;
-    const head = `<tr class="wkhead"><td colspan="5"><span class="wn">Week ${w}</span> · <span class="wf">${esc(wk.weeks[i].t)}</span> · <span class="wc">Checkpoint: ${esc(wk.weeks[i].check)}</span></td></tr>`;
+    const cols = c.shared ? 6 : 5;
+    const head = `<tr class="wkhead"><td colspan="${cols}"><span class="wn">Week ${w}</span> · <span class="wf">${esc(wk.weeks[i].t)}</span> · <span class="wc">Checkpoint: ${esc(wk.weeks[i].check)}</span></td></tr>`;
     const rows = lecs.map((l, j) => {
       n += 1;
-      return `<tr class="${isSpecial(l[0]) ? 'special' : ''}"><td class="ln">L${n}</td><td class="dy">W${w}·${j + 1}</td><td class="tp">${esc(l[0])}</td><td class="cv">${esc(l[1])}</td><td class="pr">${esc(l[2])}</td></tr>`;
+      return `<tr class="${isSpecial(l[0]) ? 'special' : ''}"><td class="ln">L${n}</td><td class="dy">W${w}·${j + 1}</td><td class="tp">${esc(l[0])}</td><td class="cv">${esc(l[1])}</td><td class="pr">${esc(l[2])}</td>${c.shared ? `<td class="ex">${esc(aimlExtra[c.id][i][j])}</td>` : ''}</tr>`;
     }).join('');
     return `<tbody class="week">${head}${rows}</tbody>`;
   }).join('');
@@ -129,7 +135,8 @@ function courseSection(c) {
     <div class="kicker">Daily lecture plan · ${esc(c.sem)}</div>
     <h2>${esc(wk.name)}</h2>
     <div class="meta"><span class="pill">${esc(c.who)}</span><span class="pill">${c.perWeek} lectures a week · ${c.perWeek * 16} in total</span><span class="pill">${esc(c.len)}</span></div>
-    <table><thead><tr><th>Lecture</th><th>Day</th><th>Topic</th><th>What is covered</th><th>Practice or output</th></tr></thead>${bodies}</table>
+    ${c.shared ? `<p class="small muted" style="margin:0 0 5px">Identical lectures in CSE 4th and CSE AIML 4th. The last column is the extra practice CSE AIML 4th does in its additional ${AIML_EXTRA_MIN} minutes per lecture.</p>` : ''}
+    <table class="${c.shared ? 'shared' : ''}"><thead><tr><th>Lecture</th><th>Day</th><th>Topic</th><th>What is covered</th><th>Practice or output${c.shared ? ' (both programs)' : ''}</th>${c.shared ? `<th>Extra practice (CSE AIML 4th, +${AIML_EXTRA_MIN} min)</th>` : ''}</tr></thead>${bodies}</table>
   </section>`;
 }
 

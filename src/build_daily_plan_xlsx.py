@@ -23,10 +23,14 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Chitkara detailed dail
 
 data = json.loads(subprocess.check_output(
     ["node", "-e", "const d=require('./src/daily-plan-data');const w=require('./src/weekly-plan-data');"
-     "console.log(JSON.stringify({lectures:d.lectures,ai:d.aiLitSessions,weekly:[...w.courses4,...w.courses6]}))"],
+     "console.log(JSON.stringify({lectures:d.lectures,ai:d.aiLitSessions,extra:d.aimlExtra,extraMin:d.AIML_EXTRA_MIN,"
+     "weekly:[...w.courses4,...w.courses6]}))"],
     cwd=ROOT))
 LECT = data["lectures"]
 AI = data["ai"]
+EXTRA = data["extra"]
+EXTRA_MIN = data["extraMin"]
+SHARED = {"dsa4", "backend4", "linux4"}
 WEEKLY = {c["id"]: c for c in data["weekly"]}
 
 FONT = "Arial"
@@ -101,7 +105,7 @@ FLOWS = {
     "Concept + lab": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 60), ("Q&A and wrap-up", 15)],
                       100: [("Recap", 10), ("Concept and live demo", 30), ("Hands-on lab", 45), ("Q&A and wrap-up", 15)]},
     "Contest": {120: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 45), ("Upsolve plan", 10)],
-                100: [("Editorial of the weekend online contest", 50), ("Extra practice on weak patterns", 40), ("Wrap-up", 10)]},
+                100: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 35)]},
     "Test": {120: [("Instructions", 10), ("Test (AI-free)", 90), ("Discussion", 20)],
              100: [("Instructions", 10), ("Test (AI-free)", 75), ("Discussion", 15)]},
     "Diagnostic + teaching": {120: [("Diagnostic test (AI-free)", 60), ("Introductory topic", 50), ("Wrap-up", 10)],
@@ -124,23 +128,16 @@ for t, by_len in FLOWS.items():
         assert sum(m for _, m in steps) == mins, (t, mins)
 
 
-def flow_text(ltype, mins):
-    steps = FLOWS[ltype][mins]
+def flow_text(ltype, mins, extra=None):
+    """Session flow. extra=(minutes, task) appends the CSE AIML 4th extension block to the 100-minute flow."""
+    steps = list(FLOWS[ltype][mins])
+    if extra:
+        steps.append((f"Extra practice (CSE AIML 4th): {extra[1]}", extra[0]))
     out, t = [], 0
     for name, m in steps:
         out.append(f"{t}–{t + m}: {name}")
         t += m
     return "\n".join(out)
-
-
-def program_text(prog, cid, ltype, coverage):
-    """Make shared lecture text specific to one program."""
-    if ltype == "Contest" and cid == "dsa4":
-        return ("Editorial of the weekend online contest (AI-free), then extra practice." if prog == "CSE4"
-                else "60-minute timed contest (AI-free), then editorial.")
-    if prog == "CSE4":
-        coverage = coverage.replace(" CSE AIML 4th: calling the ML model endpoint.", "")
-    return coverage
 
 
 def joint_with(text):
@@ -160,19 +157,40 @@ COLS = [  # header, width, input?
     ("Week checkpoint", 24, False), ("Assessment", 10, False), ("Joint with", 9, False), ("Notes", 22, False),
     ("Status", 12, True), ("Delivered on", 12, True), ("Trainer", 14, True), ("Remarks", 28, True),
 ]
+EXTRA_COL = ("Extra practice (CSE AIML 4th, +%d min)" % EXTRA_MIN, 30, False)
+
+
+def cols_for(prog, cid):
+    if cid in SHARED:
+        i = [h for h, _, _ in COLS].index("Practice or output") + 1
+        return COLS[:i] + [EXTRA_COL] + COLS[i:]
+    return COLS
+
+
+def ci(cols, name):
+    """1-based column index of a header."""
+    return [h for h, _, _ in cols].index(name) + 1
+
+
+def cl(cols, name):
+    return get_column_letter(ci(cols, name))
+
+
 HDR_ROW, FIRST = 4, 5
 START_CELL = "Overview!$C$6"
 
 
-def setup_sheet(ws, title, subtitle):
+def setup_sheet(ws, title, subtitle, cols=COLS):
     ws["A1"] = title
     ws["A1"].font = f_title
     ws["A2"] = subtitle
     ws["A2"].font = f_sub
-    for i, (h, w, is_in) in enumerate(COLS, start=1):
+    for i, (h, w, is_in) in enumerate(cols, start=1):
         c = ws.cell(row=HDR_ROW, column=i, value=h)
         c.font = f_head
         c.fill = fill_head if not is_in else PatternFill("solid", fgColor="B8860B")
+        if h == EXTRA_COL[0]:
+            c.fill = PatternFill("solid", fgColor="6B3FA0")
         c.alignment = Alignment(wrap_text=True, vertical="center")
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.row_dimensions[HDR_ROW].height = 30
@@ -180,19 +198,19 @@ def setup_sheet(ws, title, subtitle):
     ws.sheet_view.zoomScale = 90
 
 
-def add_status_validation(ws, last_row):
+def add_status_validation(ws, last_row, cols=COLS):
     dv = DataValidation(type="list", formula1='"Planned,Delivered,Rescheduled,Cancelled"', allow_blank=True)
     dv.error = "Choose Planned, Delivered, Rescheduled or Cancelled"
     ws.add_data_validation(dv)
-    dv.add(f"Q{FIRST}:Q{last_row}")
+    dv.add(f"{cl(cols, 'Status')}{FIRST}:{cl(cols, 'Status')}{last_row}")
     dvd = DataValidation(type="date", operator="greaterThan", formula1="DATE(2026,12,1)", allow_blank=True)
     dvd.error = "Enter a date"
     ws.add_data_validation(dvd)
-    dvd.add(f"R{FIRST}:R{last_row}")
+    dvd.add(f"{cl(cols, 'Delivered on')}{FIRST}:{cl(cols, 'Delivered on')}{last_row}")
 
 
-def write_row(ws, r, values, week, ltype):
-    is_assess = values[13] == "Yes"
+def write_row(ws, r, values, week, ltype, cols=COLS):
+    is_assess = values[ci(cols, "Assessment") - 1] == "Yes"
     for i, v in enumerate(values, start=1):
         c = ws.cell(row=r, column=i, value=v)
         c.font = f_body
@@ -200,18 +218,19 @@ def write_row(ws, r, values, week, ltype):
         c.border = border
         if week % 2 == 0:
             c.fill = fill_band
-        if COLS[i - 1][2]:
+        if cols[i - 1][2]:
             c.fill = fill_input
             c.font = f_input
     ws.cell(row=r, column=1).font = f_lnum
-    for col in (1, 2, 3, 10, 14, 15):
-        ws.cell(row=r, column=col).alignment = center
-    ws.cell(row=r, column=7).font = f_assess if is_assess else f_bold
+    for name in ("Lecture", "Week", "Slot", "Minutes", "Assessment", "Joint with"):
+        ws.cell(row=r, column=ci(cols, name)).alignment = center
+    ws.cell(row=r, column=ci(cols, "Lecture topic")).font = f_assess if is_assess else f_bold
     if is_assess:
-        ws.cell(row=r, column=14).fill = fill_assess
-    d = ws.cell(row=r, column=4)
-    d.number_format = "dd-mmm-yy"
-    ws.cell(row=r, column=18).number_format = "dd-mmm-yy"
+        ws.cell(row=r, column=ci(cols, "Assessment")).fill = fill_assess
+    if EXTRA_COL in cols:
+        ws.cell(row=r, column=ci(cols, EXTRA_COL[0])).font = Font(name=FONT, size=9.5, color="6B3FA0")
+    ws.cell(row=r, column=ci(cols, "Week starting")).number_format = "dd-mmm-yy"
+    ws.cell(row=r, column=ci(cols, "Delivered on")).number_format = "dd-mmm-yy"
 
 
 sheet_index = []  # (sheet name, program label, course name, lectures, minutes)
@@ -222,9 +241,14 @@ def course_sheet(prog, plabel, mins, cid):
     ws = wb.create_sheet(name)
     wk = WEEKLY[cid]
     n_lect = sum(len(w) for w in LECT[cid])
+    cols = cols_for(prog, cid)
+    shared_note = ""
+    if cid in SHARED:
+        shared_note = (" · identical lectures to CSE AIML 4th; the purple column is optional homework for CSE 4th" if prog == "CSE4"
+                       else f" · identical lectures to CSE 4th; the last {EXTRA_MIN} minutes of each lecture are the extra practice in the purple column")
     setup_sheet(ws, f"{COURSE_NAMES[cid]} — {plabel}",
                 f"Daily lecture plan, Jan–May 2027 · {n_lect} lectures of {mins} min · "
-                f"{len(LECT[cid][0])} lectures a week for 16 weeks · yellow columns are for trainers to fill in")
+                f"{len(LECT[cid][0])} lectures a week for 16 weeks{shared_note} · yellow columns are for trainers to fill in", cols)
     phases = PHASES6 if prog == "CSE6" else PHASES
     r, n = FIRST, 0
     for wi, lecs in enumerate(LECT[cid]):
@@ -235,20 +259,30 @@ def course_sheet(prog, plabel, mins, cid):
             note = ""
             if "(Product)" in topic:
                 note = "Tracks split: Product track and Mass-recruiter track take different content in this slot."
-            if cid == "dsa4" and ltype == "Contest" and prog == "CSE4":
-                note = "Contest itself runs online at the weekend (AI-free)."
+            extra_task = EXTRA[cid][wi][si] if cid in SHARED else None
+            if cid in SHARED and prog == "AIML4":
+                flow = flow_text(ltype, 100, (mins - 100, extra_task))
+            else:
+                flow = flow_text(ltype, mins)
             values = [
-                f"L{n}", w, f"W{w}·{si + 1}", f"={START_CELL}+({get_column_letter(2)}{r}-1)*7", phases[phase_of(w)],
-                wk["weeks"][wi]["t"], topic, program_text(prog, cid, ltype, cov), ltype, mins, flow_text(ltype, mins),
-                "" if prac == "-" else prac, wk["weeks"][wi]["check"], "Yes" if ltype in ASSESSMENT_TYPES else "No",
-                joint_with(topic + " " + cov), note, "Planned", None, None, None,
+                f"L{n}", w, f"W{w}·{si + 1}", f"={START_CELL}+(B{r}-1)*7", phases[phase_of(w)],
+                wk["weeks"][wi]["t"], topic, cov, ltype, mins, flow, "" if prac == "-" else prac,
             ]
-            write_row(ws, r, values, w, ltype)
+            if cid in SHARED:
+                if prog == "AIML4":
+                    values.append(extra_task)
+                elif extra_task.startswith(("Same test", "Extended", "Extra environment", "Mock viva")) or "Q&A" in extra_task:
+                    values.append("")  # in-class only; nothing to take home
+                else:
+                    values.append("Optional homework: " + extra_task.replace(" with the trainer", ""))
+            values += [wk["weeks"][wi]["check"], "Yes" if ltype in ASSESSMENT_TYPES else "No",
+                       joint_with(topic + " " + cov), note, "Planned", None, None, None]
+            write_row(ws, r, values, w, ltype, cols)
             r += 1
     last = r - 1
-    ws.auto_filter.ref = f"A{HDR_ROW}:{get_column_letter(len(COLS))}{last}"
-    add_status_validation(ws, last)
-    sheet_index.append((name, plabel, COURSE_NAMES[cid], last))
+    ws.auto_filter.ref = f"A{HDR_ROW}:{get_column_letter(len(cols))}{last}"
+    add_status_validation(ws, last, cols)
+    sheet_index.append((name, plabel, COURSE_NAMES[cid], last, cols))
     return name
 
 
@@ -286,7 +320,7 @@ def ai_sheet(prog, plabel, mins):
     last = r - 1
     ws.auto_filter.ref = f"A{HDR_ROW}:{get_column_letter(len(COLS))}{last}"
     add_status_validation(ws, last)
-    sheet_index.append((name, plabel, "AI Literacy", last))
+    sheet_index.append((name, plabel, "AI Literacy", last, COLS))
     return name
 
 
@@ -312,11 +346,12 @@ for i, (h, w) in enumerate(zip(heads, widths), start=1):
     pg.column_dimensions[get_column_letter(i)].width = w
 pg.row_dimensions[4].height = 30
 r = 5
-for name, plabel, cname, last in sheet_index:
+for name, plabel, cname, last, cols in sheet_index:
     q = f"'{name}'"
-    vals = [plabel, cname, name, f"=COUNTA({q}!A{FIRST}:A{last})", f'=COUNTIF({q}!Q{FIRST}:Q{last},"Delivered")',
-            f'=COUNTIF({q}!Q{FIRST}:Q{last},"Rescheduled")', f'=COUNTIF({q}!Q{FIRST}:Q{last},"Cancelled")',
-            f"=IFERROR(E{r}/D{r},0)", f'=COUNTIF({q}!N{FIRST}:N{last},"Yes")', f"=SUM({q}!J{FIRST}:J{last})/60"]
+    S, A, M = cl(cols, "Status"), cl(cols, "Assessment"), cl(cols, "Minutes")
+    vals = [plabel, cname, name, f"=COUNTA({q}!A{FIRST}:A{last})", f'=COUNTIF({q}!{S}{FIRST}:{S}{last},"Delivered")',
+            f'=COUNTIF({q}!{S}{FIRST}:{S}{last},"Rescheduled")', f'=COUNTIF({q}!{S}{FIRST}:{S}{last},"Cancelled")',
+            f"=IFERROR(E{r}/D{r},0)", f'=COUNTIF({q}!{A}{FIRST}:{A}{last},"Yes")', f"=SUM({q}!{M}{FIRST}:{M}{last})/60"]
     for i, v in enumerate(vals, start=1):
         c = pg.cell(row=r, column=i, value=v)
         c.font = f_body
@@ -406,7 +441,7 @@ c.hyperlink = "#'Progress'!A1"
 c.font = f_link
 ov.cell(row=row, column=3, value="All").font = f_body
 ov.cell(row=row, column=4, value="Delivery tracker: delivered, rescheduled and cancelled lectures by course").font = f_body
-for name, plabel, cname, _ in sheet_index:
+for name, plabel, cname, *_ in sheet_index:
     row += 1
     c = ov.cell(row=row, column=2, value=name)
     c.hyperlink = f"#'{name}'!A1"
@@ -424,7 +459,7 @@ for i, h in enumerate(["Lecture type", "Counts as assessment", "How the lecture 
 type_desc = {
     "Teach + practice": "DSA lectures: recap, concept with worked examples, guided then independent problem solving.",
     "Concept + lab": "Technical courses: concept and live demo, then a hands-on lab on the semester project.",
-    "Contest": "Weekly DSA contest and editorial. CSE 4th: contest runs online at the weekend; the lecture is editorial and practice.",
+    "Contest": "Weekly 60-minute DSA contest in class, then editorial. Identical in CSE 4th and CSE AIML 4th.",
     "Test": "Diagnostic, mid-semester, end-term, mock OAs and practice exams. AI-free.",
     "Diagnostic + teaching": "Week 1 diagnostic test followed by the course's introductory topic.",
     "Test review": "Walkthrough of a test or mock: error analysis, re-attempt, action plan.",
@@ -452,7 +487,9 @@ notes = [
     "Remarks = Finished worked examples; independent practice moved to homework.",
     "Week starting dates come from the semester start date above.",
     "Joint with: the lecture builds the same project as another course that week; the two trainers plan it together.",
-    "CSE 4th and CSE AIML 4th follow the same lecture sequence in DSA, Backend and Linux; only the minutes differ.",
+    "DSA, Backend and Linux are identical in CSE 4th and CSE AIML 4th: same lectures, same daily topics, same tests. "
+    f"CSE AIML 4th lectures run {EXTRA_MIN} minutes longer; that time is the extra practice in the purple column "
+    "(CSE 4th can take it as optional homework).",
 ]
 for t in notes:
     row += 1
