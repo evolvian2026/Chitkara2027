@@ -73,7 +73,7 @@ tr.special td.tp { color: #8a4b00; }
 ul.small { margin: 0 0 6px; padding-left: 16px; }
 `;
 
-const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|SAA mock)/.test(t);
+const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|SAA mock|RHCSA mock)/.test(t);
 
 function cover() {
   const counts = courses.map(c => [byId[c.id].name, c.who, c.perWeek * 16]);
@@ -135,6 +135,7 @@ function courseSection(c) {
     <div class="kicker">Daily lecture plan · ${esc(c.sem)}</div>
     <h2>${esc(wk.name)}</h2>
     <div class="meta"><span class="pill">${esc(c.who)}</span><span class="pill">${c.perWeek} lectures a week · ${c.perWeek * 16} in total</span><span class="pill">${esc(c.len)}</span></div>
+    ${c.id === 'linux4' ? `<p class="small muted" style="margin:0 0 3px">Taught on Red Hat Enterprise Linux 10 (or Rocky Linux / AlmaLinux) and mapped to the RHCSA (EX200) exam. Tags such as (RHCSA 5) name the objective area: 1 essential tools, 2 software, 3 scripting, 4 running systems, 5 storage, 6 scheduling and time, 7 networking, 8 users and sudo, 9 security and SELinux. See the separate RHCSA guide.</p>` : ''}
     ${c.id === 'cloud6' ? `<p class="small muted" style="margin:0 0 5px">Built for the AWS Certified Solutions Architect – Associate exam (SAA-C03). Tags such as (D1 1.1) name the exam domain and task statement a lecture covers; every lecture ends with 15 minutes of exam-style questions. See the separate certification guide.</p>` : ''}
     ${c.shared ? `<p class="small muted" style="margin:0 0 5px">Identical 2-hour lectures in CSE 4th and CSE AIML 4th. The last column is an optional stretch task for fast finishers, the same in both programs.</p>` : ''}
     <table class="${c.shared ? 'shared' : ''}"><thead><tr><th>Lecture</th><th>Day</th><th>Topic</th><th>What is covered</th><th>Practice or output${c.shared ? ' (both programs)' : ''}</th>${c.shared ? `<th>Stretch task (optional, both programs)</th>` : ''}</tr></thead>${bodies}</table>

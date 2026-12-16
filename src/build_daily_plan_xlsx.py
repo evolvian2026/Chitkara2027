@@ -87,11 +87,14 @@ def classify(cid, topic):
         return "Diagnostic + teaching"
     if topic.startswith("Mock interviews"):
         return "Mock interviews"
+    if topic.startswith("RHCSA mock practical"):
+        return "Practical mock (RHCSA)"
     if topic.startswith("SAA mock exam"):
         return "Certification mock"
     if re.match(r"^Domain \d sprint", topic):
         return "Exam sprint"
-    if topic in ("Mock OA 1 review", "Mock review", "Feedback review", "Score review and study plan", "Mock review and exam booking"):
+    if topic in ("Mock OA 1 review", "Mock review", "Feedback review", "Score review and study plan", "Mock review and exam booking",
+                 "Mock review and revision"):
         return "Test review"
     if REVIEW_RE.search(topic):
         return "Project review or demo"
@@ -109,6 +112,7 @@ FLOWS = {
     "Concept + lab + exam drill": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 50),
                                          ("Exam-style scenario questions", 15), ("Wrap-up", 10)]},
     "Exam sprint": {120: [("Domain recap and traps", 30), ("Timed question set", 45), ("Answer review", 35), ("Error log", 10)]},
+    "Practical mock (RHCSA)": {120: [("Briefing", 5), ("Timed tasks on a fresh VM", 100), ("Reboot check and scoring", 15)]},
     "Certification mock": {120: [("Briefing", 5), ("Timed mock: 50 questions at exam pace", 100), ("Scores by domain", 15)]},
     "Contest": {120: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 45), ("Upsolve plan", 10)]},
     "Test": {120: [("Instructions", 10), ("Test (AI-free)", 90), ("Discussion", 20)]},
@@ -120,7 +124,7 @@ FLOWS = {
     "AI Literacy session": {120: [("Concept", 30), ("Live demo", 30), ("Hands-on with own project", 45), ("Debrief", 15)]},
     "AI Literacy assessed task": {120: [("Brief", 10), ("Build with AI help", 80), ("Viva", 30)]},
 }
-ASSESSMENT_TYPES = {"Certification mock", "Contest", "Test", "Diagnostic + teaching", "Mock interviews", "Project review or demo", "AI Literacy assessed task"}
+ASSESSMENT_TYPES = {"Practical mock (RHCSA)", "Certification mock", "Contest", "Test", "Diagnostic + teaching", "Mock interviews", "Project review or demo", "AI Literacy assessed task"}
 for t, by_len in FLOWS.items():
     for mins, steps in by_len.items():
         assert sum(m for _, m in steps) == mins, (t, mins)
@@ -445,6 +449,7 @@ type_desc = {
     "Concept + lab": "Technical courses: concept and live demo, then a hands-on lab on the semester project.",
     "Concept + lab + exam drill": "Cloud Computing: concept and demo, hands-on AWS lab, then 15 minutes of SAA-C03-style scenario questions.",
     "Exam sprint": "Cloud Computing weeks 13–14: one SAA-C03 domain per lecture; traps, a timed question set and answer review.",
+    "Practical mock (RHCSA)": "Linux weeks 14 and 16: timed RHCSA-style tasks on a fresh VM; work must survive a reboot.",
     "Certification mock": "Cloud Computing: timed SAA-C03 mock, 50 questions in 100 minutes (exam pace), scored by domain.",
     "Contest": "Weekly 60-minute DSA contest in class, then editorial. Identical in CSE 4th and CSE AIML 4th.",
     "Test": "Diagnostic, mid-semester, end-term, mock OAs and practice exams. AI-free.",
