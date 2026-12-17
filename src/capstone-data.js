@@ -184,7 +184,7 @@ const advdsa6 = {
 
 const mern6 = {
   id: 'mern6', code: 'FS', name: 'Advanced Full Stack', program: 'CSE 6th', team: '3–4 students (same team as Cloud)',
-  stack: 'TypeScript, React, Next.js, Express, MongoDB and PostgreSQL; Jest, React Testing Library and Playwright; AWS services such as Cognito, Lambda, DynamoDB and SQS; deployed on AWS through Cloud Computing',
+  stack: 'TypeScript, React, Next.js, Express, MongoDB and PostgreSQL; Jest, React Testing Library and Playwright; AI features with RAG; AWS services such as Cognito, Lambda, DynamoDB and SQS; deployed on AWS through Cloud Computing',
   min: 8,
   groups: [['TS', 'TypeScript'], ['RE', 'Advanced React and state'], ['RF', 'Routing, forms and data fetching'], ['NX', 'Next.js rendering'],
     ['BD', 'Express API and data design'], ['AU', 'Auth, roles and OWASP'], ['QA', 'Testing'], ['PR', 'Performance and real-time'],
