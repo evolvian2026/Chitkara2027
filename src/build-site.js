@@ -26,7 +26,7 @@ const courses = allCourses.map(c => {
   const cap = capByCourse[c.id];
   return {
     id: c.id, short: short[c.id], name: c.name, programs: c.programs, outcome: c.outcome, rhythm: c.rhythm,
-    weeks: c.weeks, perWeek: weeks[0].length, lectures,
+    weeks: c.weeks, perWeek: (() => { const z = weeks.map(w => w.length); const lo = Math.min(...z), hi = Math.max(...z); return lo === hi ? lo : `${lo}–${hi}`; })(), lectures,
     capstone: cap && {
       code: cap.code, team: cap.team, stack: cap.stack, min: cap.min, groups: cap.groups,
       projects: cap.projects.map((p, i) => ({ id: `${cap.code}-${String(i + 1).padStart(2, '0')}`, ...p })),

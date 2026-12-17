@@ -13,11 +13,11 @@ const byId = {};
 
 const courses = [
   { id: 'dsa4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 5, len: '2 h' },
-  { id: 'backend4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: '2 h' },
+  { id: 'backend4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, extra: [13, 14, 15, 16], extraNote: '4 in weeks 13–16', len: '2 h' },
   { id: 'linux4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: '2 h' },
   { id: 'ml4', sem: '4th semester', who: 'CSE AIML 4th', perWeek: 3, len: '2 h' },
   { id: 'advdsa6', sem: '6th semester', who: 'CSE 6th', perWeek: 5, len: '2 h' },
-  { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
+  { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, extra: [6, 7, 9, 10, 11, 12], extraNote: '4 in weeks 6, 7 and 9–12', len: '2 h' },
   { id: 'cloud6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
 ];
 
@@ -25,7 +25,7 @@ const courses = [
 courses.forEach(c => {
   const weeks = lectures[c.id];
   if (weeks.length !== 16) throw new Error(c.id + ': expected 16 weeks, got ' + weeks.length);
-  weeks.forEach((w, i) => { if (w.length !== c.perWeek) throw new Error(`${c.id} week ${i + 1}: expected ${c.perWeek} lectures, got ${w.length}`); });
+  weeks.forEach((w, i) => { const want = c.perWeek + ((c.extra || []).includes(i + 1) ? 1 : 0); if (w.length !== want) throw new Error(`${c.id} week ${i + 1}: expected ${want} lectures, got ${w.length}`); });
 });
 
 const css = `
@@ -75,9 +75,11 @@ ul.small { margin: 0 0 6px; padding-left: 16px; }
 
 const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|SAA mock|RHCSA mock)/.test(t);
 
+const total = c => lectures[c.id].flat().length;
+const perWeekLabel = c => c.perWeek + (c.extraNote ? ` (${c.extraNote})` : '');
+
 function cover() {
-  const counts = courses.map(c => [byId[c.id].name, c.who, c.perWeek * 16]);
-  return `<section class="page cover">
+    return `<section class="page cover">
     <div class="band">
       <div class="kicker">Hitbullseye × Chitkara University · Technical training mandate</div>
       <h1>Daily lecture plan<br>Even semester, January–May 2027</h1>
@@ -88,7 +90,7 @@ function cover() {
       <table>
         <thead><tr><th>Course</th><th>Programs</th><th>Lectures per week</th><th>Lectures in the semester</th></tr></thead>
         <tbody>
-          ${courses.map(c => `<tr><td class="tp">${esc(byId[c.id].name)}</td><td>${esc(c.who)}</td><td>${c.perWeek}</td><td>${c.perWeek * 16}</td></tr>`).join('')}
+          ${courses.map(c => `<tr><td class="tp">${esc(byId[c.id].name)}</td><td>${esc(c.who)}</td><td>${esc(perWeekLabel(c))}</td><td>${total(c)}</td></tr>`).join('')}
           <tr><td class="tp">AI Literacy</td><td>All three programs</td><td>1 (weeks 3–12)</td><td>10 × 2 h</td></tr>
         </tbody>
       </table>
@@ -100,7 +102,7 @@ function howToRead() {
   return `<section class="page">
     <div class="kicker">How to read this plan</div>
     <h2>One row per lecture, grouped by week, numbered in teaching order</h2>
-    <p class="lead">Lecture numbers run through the semester (L1 to L80 for DSA, L1 to L48 for three-lecture courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
+    <p class="lead">Lecture numbers run through the semester (L1 to L80 for the DSA courses, L1 to L52 for Backend, L1 to L54 for MERN and L1 to L48 for the other courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
     <div class="grid3">
       <div class="card"><div class="lbl">Shared 4th semester courses</div>DSA, Backend Engineering and Linux are identical in CSE 4th and CSE AIML 4th: same 2-hour lectures, same daily topics, same tests. The last column is an optional stretch task for students who finish early, also the same in both programs.</div>
       <div class="card"><div class="lbl">Contests and tests</div>Rows in amber are assessments: contests, the diagnostic, mid-semester and end-term tests, milestones, mocks and demos. DSA contests are AI-free.</div>
@@ -134,7 +136,7 @@ function courseSection(c) {
   return `<section class="course">
     <div class="kicker">Daily lecture plan · ${esc(c.sem)}</div>
     <h2>${esc(wk.name)}</h2>
-    <div class="meta"><span class="pill">${esc(c.who)}</span><span class="pill">${c.perWeek} lectures a week · ${c.perWeek * 16} in total</span><span class="pill">${esc(c.len)}</span></div>
+    <div class="meta"><span class="pill">${esc(c.who)}</span><span class="pill">${esc(perWeekLabel(c))} lectures a week · ${total(c)} in total</span><span class="pill">${esc(c.len)}</span></div>
     ${c.id === 'linux4' ? `<p class="small muted" style="margin:0 0 3px">Taught on Red Hat Enterprise Linux 10 (or Rocky Linux / AlmaLinux) and mapped to the RHCSA (EX200) exam. Tags such as (RHCSA 5) name the objective area: 1 essential tools, 2 software, 3 scripting, 4 running systems, 5 storage, 6 scheduling and time, 7 networking, 8 users and sudo, 9 security and SELinux. See the separate RHCSA guide.</p>` : ''}
     ${c.id === 'cloud6' ? `<p class="small muted" style="margin:0 0 5px">Built for the AWS Certified Solutions Architect – Associate exam (SAA-C03). Tags such as (D1 1.1) name the exam domain and task statement a lecture covers; every lecture ends with 15 minutes of exam-style questions. See the separate certification guide.</p>` : ''}
     ${c.shared ? `<p class="small muted" style="margin:0 0 5px">Identical 2-hour lectures in CSE 4th and CSE AIML 4th. The last column is an optional stretch task for fast finishers, the same in both programs.</p>` : ''}

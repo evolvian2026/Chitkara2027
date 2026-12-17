@@ -236,6 +236,15 @@ def write_row(ws, r, values, week, ltype, cols=COLS):
 sheet_index = []  # (sheet name, program label, course name, lectures, minutes)
 
 
+def week_pattern(cid):
+    sizes = [len(w) for w in LECT[cid]]
+    base = max(set(sizes), key=sizes.count)
+    extra = [i + 1 for i, n in enumerate(sizes) if n != base]
+    if not extra:
+        return f"{base} lectures a week"
+    return f"{base} lectures a week ({sizes[extra[0] - 1]} in weeks {', '.join(map(str, extra))})"
+
+
 def course_sheet(prog, plabel, mins, cid):
     name = f"{prog} - {SHORT[cid]}"
     ws = wb.create_sheet(name)
@@ -248,7 +257,7 @@ def course_sheet(prog, plabel, mins, cid):
         shared_note = f" · identical lectures to {other}; the purple column is an optional stretch task for fast finishers"
     setup_sheet(ws, f"{COURSE_NAMES[cid]} — {plabel}",
                 f"Daily lecture plan, Jan–May 2027 · {n_lect} lectures of {mins} min · "
-                f"{len(LECT[cid][0])} lectures a week for 16 weeks{shared_note} · yellow columns are for trainers to fill in", cols)
+                f"{week_pattern(cid)} for 16 weeks{shared_note} · yellow columns are for trainers to fill in", cols)
     phases = PHASES6 if prog == "CSE6" else PHASES
     r, n = FIRST, 0
     for wi, lecs in enumerate(LECT[cid]):
@@ -399,9 +408,9 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
     c.font = f_head
     c.fill = fill_head
 prog_rows = [
-    ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 · Linux 3 · AI Literacy (weeks 3–12)", 11, 120),
-    ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 · Linux 3 · Machine Learning 3 · AI Literacy", 14, 120),
-    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 · Cloud Computing (AWS) 3 · AI Literacy", 11, 120),
+    ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · AI Literacy (weeks 3–12)", "11 (12 in weeks 13–16)", "22 (24 in weeks 13–16)"),
+    ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · Machine Learning 3 · AI Literacy", "14 (15 in weeks 13–16)", "28 (30 in weeks 13–16)"),
+    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 (4 in weeks 6, 7, 9–12) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6, 7, 9–12)", "22 (24 in weeks 6, 7, 9–12)"),
 ]
 for p in prog_rows:
     row += 1
@@ -410,9 +419,9 @@ for p in prog_rows:
     ov.cell(row=row, column=4, value=p[2]).font = f_body
     ov.cell(row=row, column=5, value=p[3]).font = f_body
     ov.cell(row=row, column=5).alignment = Alignment(horizontal="center")
-    c = ov.cell(row=row, column=6, value=f"=E{row}*{p[4]}/60")
+    c = ov.cell(row=row, column=6, value=p[4])
     c.font = f_body
-    c.number_format = "0.0"
+    c.alignment = Alignment(horizontal="center")
 row += 1
 ov.cell(row=row, column=2, value="Source: course schedule provided by Chitkara (lectures per week, lecture length, 16 working weeks).").font = f_sub
 
