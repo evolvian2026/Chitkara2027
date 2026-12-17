@@ -7,6 +7,7 @@
 (() => {
   'use strict';
   const P = window.PLAN;
+  const fileHref = name => (P.files.find(f => f.href.split('?')[0] === 'files/' + name) || { href: 'files/' + name }).href;
   let HUB = null;
 
   // ---------- helpers ----------
@@ -445,7 +446,7 @@
     const courseSeg = `<nav class="seg no-print">${[['', 'All', 175], ...withCap.map(c => [c.id, c.short, 25])].map(([k, label]) => `<a class="${fc === k ? 'on' : ''}" href="${setQ({ course: k })}">${k ? `<span class="cdot" style="width:8px;height:8px;border-radius:3px;background:${CM[k].c}"></span>` : ''}${esc(label)}</a>`).join('')}</nav>`;
     const tools = `<div class="toolbar no-print">${courseSeg}</div><div class="toolbar no-print"><nav class="seg">${[['', 'Both levels'], ['I', 'Intermediate'], ['A', 'Advanced']].map(([k, l]) => `<a class="${fl === k ? 'on' : ''}" href="${setQ({ level: k })}">${l}</a>`).join('')}</nav>
       <label class="field">${icon('search', 'sm')}<input type="search" id="capQ" placeholder="Domain, title or technology" value="${esc(q.get('q') || '')}" aria-label="Search projects"></label><span class="muted small">${items.length} projects</span><span class="spacer"></span>
-      <a class="btn" href="files/capstone-catalogue.pdf" ${ext}>${icon('file', 'sm')} Catalogue PDF</a><a class="btn" href="files/capstone-tracker.xlsx" download>${icon('download', 'sm')} Allocation tracker</a></div>`;
+      <a class="btn" href="${esc(fileHref('capstone-catalogue.pdf'))}" ${ext}>${icon('file', 'sm')} Catalogue PDF</a><a class="btn" href="${esc(fileHref('capstone-tracker.xlsx'))}" download>${icon('download', 'sm')} Allocation tracker</a></div>`;
     return pageHead('Outcomes', 'Capstone projects', 'Twenty-five projects for each course. Each starts from a real business problem, states the result a business would measure, and covers most of the course’s concept groups. Milestones: selection in week 4, design review in week 6, first version in week 9, feature complete in week 12, measurement in week 14, final demo in week 16.') +
       tools + (items.length ? `<div class="caps">${items.map(([c, p]) => capCard(c, p)).join('')}</div>` : emptyBox('No projects match these filters.', 'search'));
   }
