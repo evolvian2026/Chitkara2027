@@ -157,7 +157,7 @@ function milestonePage() {
   ];
   const evidence = [
     ['DSA and Advanced DSA', 'Complexity analysis for each feature; benchmark against a naive version on large inputs; unit tests with edge cases.'],
-    ['Backend Engineering', 'Swagger docs, Jest and Supertest suite, deployment on the Linux VM, load-test numbers with and without the Redis cache.'],
+    ['Backend Engineering', 'Swagger docs, Jest and Supertest suite, deployment on the Linux VM and on AWS (EC2 with RDS), load-test numbers with and without the Redis cache.'],
     ['Linux', 'Scripts and configs in Git, a runbook, and a live break-and-fix demo on a fresh VM with SELinux enforcing.'],
     ['Machine Learning', 'Baseline vs final model, cross-validated metrics, SHAP or similar explanation, model card, working API.'],
     ['Advanced Full Stack (MERN)', 'Unit, integration and Playwright tests, Lighthouse report, security checklist, deployed on AWS.'],
@@ -191,7 +191,7 @@ function pairingPage() {
     <p>MERN and Cloud Computing teams are the same 3–4 students. The pairs below share one product: the MERN course assesses the application and the Cloud course assesses the AWS architecture it runs on.</p>
     ${tbl(['Projects', 'MERN project', 'Cloud project'], rows)}
     <h3>CSE 4th and CSE AIML 4th</h3>
-    <p>Backend projects run on the class Linux VM; Linux projects can host them. In CSE AIML 4th, the Machine Learning model is served behind the Express API.</p>
+    <p>Backend projects run on the class Linux VM, then on AWS; Linux projects can host them. In CSE AIML 4th, the Machine Learning model is served behind the Express API.</p>
     ${tbl(['Projects', 'Combined product'], p4.map(([a, b]) => [a, esc(b)]))}
     <div class="note">DSA and Advanced DSA projects stand alone: they are judged on algorithms, correctness and measured performance. A team may expose its engine through its Backend or MERN project as a stretch goal.</div>
   `);

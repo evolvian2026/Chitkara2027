@@ -167,7 +167,7 @@ const backend4 = [
   [['External APIs', 'Calling external APIs with axios; retries and timeouts.', 'One integration'],
    ['Feature build, peer review and demo', 'Build and demo one real-time or external-API feature; structured peer review of another team\'s repository.', 'Feature demo; review comments given'],
    ['Load balancing and scaling on AWS', 'An Application Load Balancer with health checks in front of the API; a launch template and an Auto Scaling group built from the user-data script; HTTPS with an ACM certificate where a domain is available; Route 53 basics.', 'API served by two instances behind the load balancer'],
-   ['Containers on AWS (after the Linux container lab)', 'Push the API\'s Docker image to Amazon ECR; run it on ECS Fargate or App Runner; compare with the EC2 set-up; final cost review and teardown of every AWS resource.', 'Container running on AWS; resources torn down']],
+   ['Containers on AWS (after the Linux container lab)', 'Push the API\'s container image (built with Podman in the Linux lab) to Amazon ECR; run it on ECS Fargate or App Runner; compare with the EC2 set-up; final cost review and teardown of every AWS resource.', 'Container running on AWS; resources torn down']],
   [['README and architecture notes', 'README, set-up steps, architecture notes with the AWS deployment diagram.', 'Repository ready for review'],
    ['Viva preparation', 'Demo rehearsal; common Node and Express interview questions.', 'Practise answers'],
    ['Project demos and viva', 'Team demos with interview-style questions on design choices.', '-'],

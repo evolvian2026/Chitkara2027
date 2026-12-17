@@ -40,11 +40,11 @@ const dsa4 = {
 
 const backend4 = {
   id: 'backend4', code: 'BE', name: 'Backend Engineering (Node.js and Express)', program: 'CSE 4th and CSE AIML 4th', team: '2–3 students',
-  stack: 'Node.js, Express, MongoDB and PostgreSQL, Redis, Jest; hosted on the class Linux VM; Swagger docs',
+  stack: 'Node.js, Express, MongoDB and PostgreSQL, Redis, Jest; hosted on the class Linux VM, then on AWS (EC2, RDS, S3); Swagger docs',
   min: 9,
   groups: [['JS', 'Async JavaScript and the Node runtime'], ['RX', 'REST design, routing and middleware'], ['VM', 'Validation and MVC structure'], ['MG', 'MongoDB and Mongoose'],
     ['PG', 'PostgreSQL, ORM and transactions'], ['AU', 'Authentication and roles'], ['SE', 'API security'], ['DF', 'Pagination, search and uploads'],
-    ['TL', 'Testing and logging'], ['CD', 'Redis caching and API docs'], ['DL', 'Deployment on Linux'], ['RT', 'Real-time and external integrations']],
+    ['TL', 'Testing and logging'], ['CD', 'Redis caching and API docs'], ['DL', 'Deployment on Linux and AWS'], ['RT', 'Real-time and external integrations']],
   projects: [
     { t: 'Clinic appointments and e-prescriptions API', d: 'Healthcare', lv: 'I', p: 'Small clinics lose revenue to double bookings and no-shows.', s: 'An API for slots, bookings, prescriptions and reminders.', f: ['PostgreSQL transactions to prevent double booking', 'Prescriptions as MongoDB documents with file uploads', 'Patient, doctor and admin roles', 'Live queue status over Socket.io; SMS reminders through a sandbox API'], v: 'Fewer no-shows and no double bookings.', c: 'JS RX VM MG PG AU SE DF TL CD DL RT' },
     { t: 'Multi-vendor order management API', d: 'Retail', lv: 'A', p: 'Marketplaces oversell stock and lose orders when payments and inventory drift apart.', s: 'An order and inventory API for a multi-vendor store.', f: ['Catalogue in MongoDB; orders and stock in PostgreSQL with row locks', 'Payment-gateway sandbox with signed webhooks', 'Redis cache for product listings; search and filters', 'Vendor, customer and admin roles; live order status'], v: 'No overselling and faster product pages.', c: 'JS RX VM MG PG AU SE DF TL CD DL RT' },
@@ -184,11 +184,11 @@ const advdsa6 = {
 
 const mern6 = {
   id: 'mern6', code: 'FS', name: 'Advanced Full Stack (MERN)', program: 'CSE 6th', team: '3–4 students (same team as Cloud)',
-  stack: 'TypeScript, React, Next.js, Express, MongoDB and PostgreSQL; Jest, React Testing Library and Playwright; deployed on AWS through Cloud Computing',
+  stack: 'TypeScript, React, Next.js, Express, MongoDB and PostgreSQL; Jest, React Testing Library and Playwright; AWS services such as Cognito, Lambda, DynamoDB and SQS; deployed on AWS through Cloud Computing',
   min: 8,
   groups: [['TS', 'TypeScript'], ['RE', 'Advanced React and state'], ['RF', 'Routing, forms and data fetching'], ['NX', 'Next.js rendering'],
     ['BD', 'Express API and data design'], ['AU', 'Auth, roles and OWASP'], ['QA', 'Testing'], ['PR', 'Performance and real-time'],
-    ['IN', 'Integrations (S3, payments, LLM)'], ['SD', 'System design and hardening']],
+    ['IN', 'Integrations and AWS services (S3, SQS, payments, LLM)'], ['SD', 'System design and hardening']],
   projects: [
     { t: 'Multi-tenant clinic chain SaaS', d: 'Healthcare', lv: 'A', p: 'Clinic chains run each branch on separate tools.', s: 'A SaaS for appointments, records and billing across branches.', f: ['Tenant isolation and branch roles', 'Live queue display over Socket.io', 'Reports stored on S3; payment sandbox', 'Server-rendered patient portal in Next.js'], v: 'One view of every branch and faster billing.', c: 'TS RE RF NX BD AU QA PR IN SD' },
     { t: 'Quick-commerce storefront and dark-store app', d: 'Retail', lv: 'A', p: 'Fast delivery needs a fast storefront and an efficient picking app.', s: 'A storefront, picker app and operations dashboard.', f: ['Next.js storefront with static and incremental pages', 'Cart, checkout and payment sandbox', 'Live order tracking', 'Picker app and analytics dashboard'], v: 'Faster pages and higher orders per hour.', c: 'TS RE RF NX BD AU QA PR IN SD' },
