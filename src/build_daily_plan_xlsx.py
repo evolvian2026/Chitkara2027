@@ -238,11 +238,18 @@ sheet_index = []  # (sheet name, program label, course name, lectures, minutes)
 
 def week_pattern(cid):
     sizes = [len(w) for w in LECT[cid]]
-    base = max(set(sizes), key=sizes.count)
+    base = min(sizes)
     extra = [i + 1 for i, n in enumerate(sizes) if n != base]
     if not extra:
         return f"{base} lectures a week"
-    return f"{base} lectures a week ({sizes[extra[0] - 1]} in weeks {', '.join(map(str, extra))})"
+    runs = []
+    for w in extra:
+        if runs and w == runs[-1][1] + 1:
+            runs[-1][1] = w
+        else:
+            runs.append([w, w])
+    parts = [f"{a}" if a == b else f"{a}, {b}" if b == a + 1 else f"{a}–{b}" for a, b in runs]
+    return f"{base} lectures a week ({sizes[extra[0] - 1]} in weeks {', '.join(parts)})"
 
 
 def course_sheet(prog, plabel, mins, cid):
@@ -410,7 +417,7 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
 prog_rows = [
     ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · AI Literacy (weeks 3–12)", "11 (12 in weeks 13–16)", "22 (24 in weeks 13–16)"),
     ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · Machine Learning 3 · AI Literacy", "14 (15 in weeks 13–16)", "28 (30 in weeks 13–16)"),
-    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 (4 in weeks 6, 7, 9–12) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6, 7, 9–12)", "22 (24 in weeks 6, 7, 9–12)"),
+    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 (4 in weeks 6–14) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
 ]
 for p in prog_rows:
     row += 1
