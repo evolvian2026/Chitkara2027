@@ -154,7 +154,7 @@ const advdsa6 = {
 
 const mern6 = {
   id: 'mern6',
-  name: 'Advanced Full Stack (MERN)',
+  name: 'Advanced Full Stack',
   programs: 'CSE 6th (3 × 2 h a week, 4 in weeks 6–14; 114 h)',
   outcome: 'Ship a deployed, tested full-stack capstone in TypeScript and explain its architecture in an interview.',
   rhythm: [
@@ -187,10 +187,10 @@ const cloud6 = {
   id: 'cloud6',
   name: 'Cloud Computing (AWS)',
   programs: 'CSE 6th (3 × 2 h a week, 96 h); target: AWS Solutions Architect – Associate (SAA-C03)',
-  outcome: 'Pass the AWS Solutions Architect – Associate exam and run the MERN capstone on AWS with a secure, highly available, cost-aware design.',
+  outcome: 'Pass AWS Solutions Architect – Associate and run the Full Stack capstone on a secure, highly available, cost-aware AWS design.',
   rhythm: [
     'Lectures map to SAA-C03 task statements: hands-on in AWS, then 15 minutes of exam-style questions.',
-    'The MERN capstone is the deployed workload. Labs use AWS Academy Learner Lab or free-plan accounts; billing alarms from week 1.',
+    'The Full Stack capstone is the deployed workload. Labs: AWS Academy Learner Lab or free-plan accounts; billing alarms from week 1.',
     'All four domains by week 12; weeks 13–16 are an exam sprint with three mocks, a readiness gate and booking.',
   ],
   weeks: [
@@ -201,14 +201,14 @@ const cloud6 = {
     { t: 'Storage (D1, D3, D4)', topics: 'S3 classes, lifecycle, replication, encryption, presigned URLs; EBS, EFS, FSx; Storage Gateway, DataSync, Snow Family, AWS Backup.', practice: 'Capstone uploads to S3 through presigned URLs.', check: 'Domain quiz: storage' },
     { t: 'Databases (D2, D3)', topics: 'RDS Multi-AZ and read replicas; Aurora; DynamoDB and DAX; ElastiCache; purpose-built databases; DMS.', practice: 'Capstone database on RDS.', check: 'Capstone DB on RDS' },
     { t: 'Decoupling and serverless (D2)', topics: 'SQS, SNS, EventBridge; Lambda, API Gateway, Step Functions; ECR, ECS, Fargate, EKS.', practice: 'Serverless function; capstone images in ECR.', check: 'Lab sign-off' },
-    { t: 'ECS deploy; mid-sem', topics: 'Capstone on ECS Fargate (with MERN milestone 1); exam-style mid-semester test and score review.', practice: 'Capstone on ECS; weak-area plan.', check: 'Mid-semester test' },
+    { t: 'ECS deploy; mid-sem', topics: 'Capstone on ECS Fargate (Full Stack milestone 1); exam-style mid-sem test and review.', practice: 'Capstone on ECS; weak-area plan.', check: 'Mid-semester test' },
     { t: 'High availability; CI/CD (D2)', topics: 'Load balancers, target groups, health checks; Auto Scaling policies; Multi-AZ; GitHub Actions deploying to ECS.', practice: 'Capstone behind a load balancer with auto scaling.', check: 'CI/CD pipeline green' },
     { t: 'DNS, edge and DR (D2, D3)', topics: 'Route 53 routing policies; CloudFront and Global Accelerator; DR strategies, RPO and RTO.', practice: 'Capstone on HTTPS through CloudFront; DR design.', check: 'DR design note' },
     { t: 'Security services (D1)', topics: 'KMS, Secrets Manager, ACM; WAF, Shield, GuardDuty, Inspector, Macie, Security Hub; CloudTrail and Config.', practice: 'Capstone secrets in Secrets Manager; security review.', check: 'Domain quiz: Domain 1' },
     { t: 'Operations, analytics, cost (D3, D4)', topics: 'CloudWatch and Systems Manager; Kinesis, Glue, Athena, EMR; CloudFormation; Cost Explorer and Budgets.', practice: 'Dashboards, alarms and cost review.', check: 'Capstone in production' },
     { t: 'Exam sprint: Domains 1–2', topics: 'High-yield scenarios and traps for secure and resilient architectures; mock exam 1.', practice: '80 domain questions; error log.', check: 'Mock exam 1 score' },
     { t: 'Exam sprint: Domains 3–4', topics: 'High-performing and cost-optimised scenarios; mock exam 2; readiness tiers.', practice: '80 domain questions; error log.', check: 'Mock exam 2; readiness tier' },
-    { t: 'Architecture review; booking', topics: 'Well-Architected review at MERN demo day; mock review and exam booking; cloud interview questions.', practice: 'Review notes; exam booked (green tier).', check: 'Architecture review; bookings' },
+    { t: 'Architecture review; booking', topics: 'Well-Architected review at demo day; mock review, exam booking; cloud interview questions.', practice: 'Review notes; exam booked (green tier).', check: 'Architecture review; bookings' },
     { t: 'Final mock; end-term', topics: 'Mock exam 3; last-mile revision and exam technique; end-term.', practice: 'Personal exam plan.', check: 'End-term; readiness gate' },
   ],
 };
@@ -233,7 +233,7 @@ const aiLit = {
     { w: 8, t: 'AI-assisted coding III', block: 'Block 3', topics: 'Writing unit tests, edge cases and documentation with AI.', practice: 'Tests and README for the semester project.', check: 'Lab sign-off' },
     { w: 9, t: 'Checking AI output I', block: 'Block 4 (4 h)', topics: 'Reviewing generated code for correctness and complexity; spotting made-up APIs and libraries; testing before trusting.', practice: 'Find the flaws in five AI-generated solutions.', check: 'Review exercise' },
     { w: 10, t: 'Checking AI output II', block: 'Block 4', topics: 'Security and licensing pitfalls: secrets in prompts, injection, insecure defaults, code licences. Audit an AI-generated Express API for bugs and security issues.', practice: 'Audit report on an AI-generated API, with fixes.', check: 'Audit report submitted' },
-    { w: 11, t: 'Program application', block: 'Block 5 (2 h)', topics: 'CSE 4th: Express routes and shell scripts. CSE AIML 4th: data cleaning and ML notebooks. CSE 6th: MERN components and AWS configuration.', practice: 'Program-specific lab on the semester project.', check: 'Lab sign-off' },
+    { w: 11, t: 'Program application', block: 'Block 5 (2 h)', topics: 'CSE 4th: Express routes and shell scripts. CSE AIML 4th: data cleaning and ML notebooks. CSE 6th: Full Stack components and AWS configuration.', practice: 'Program-specific lab on the semester project.', check: 'Lab sign-off' },
     { w: 12, t: 'Assessed task', block: 'Block 6 (2 h)', topics: 'Build one project feature with AI help; submit the code with the prompt log; short viva on what the AI got wrong.', practice: 'Assessed task.', check: 'Graded task' },
   ],
 };
@@ -253,7 +253,7 @@ const programs = [
   },
   {
     id: 'cse6', name: 'CSE 6th semester', lecture: '2-hour lectures', perWeek: '11 lectures a week (12 in weeks 6–14), 22–24 h', total: '390 h including AI Literacy',
-    courses: [advdsa6, mern6, cloud6], cols: ['Advanced DSA (5)', 'Full Stack MERN (3–4)', 'Cloud AWS (3)'],
+    courses: [advdsa6, mern6, cloud6], cols: ['Advanced DSA (5)', 'Full Stack (3–4)', 'Cloud AWS (3)'],
     phases: ['Diagnose and set up', 'Core build', 'Interview sprint'],
     checks: ['Diagnostic OA; tracks; capstone teams', 'Contest 1; TypeScript repository', 'AI Literacy starts; Node app on EC2', 'Frontend skeleton demo', 'Contest 4', 'End-to-end flow; DB on RDS', 'Security review', 'Mid-sem re-test; capstone milestone 1', 'CI/CD pipeline green', 'Feature demo', 'Integration demo', 'Feature complete; capstone in production; AI Literacy task', 'Services mock OA; design presentation; SAA mock 1', 'Product mock OA; SAA mock 2', 'Mock interviews; demo day; SAA exam bookings', 'End-term; portfolio; SAA readiness gate'],
   },

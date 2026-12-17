@@ -59,7 +59,7 @@ phase_of = lambda w: 0 if w <= 2 else (1 if w <= 12 else 2)
 COURSE_NAMES = {
     "dsa4": "Data Structures and Algorithms", "backend4": "Backend Engineering (Node.js and Express)",
     "linux4": "Linux", "ml4": "Machine Learning", "advdsa6": "Advanced DSA",
-    "mern6": "Advanced Full Stack (MERN)", "cloud6": "Cloud Computing (AWS)",
+    "mern6": "Advanced Full Stack", "cloud6": "Cloud Computing (AWS)",
 }
 PROGRAMS = [
     # program key, label, minutes per lecture, courses
@@ -68,7 +68,7 @@ PROGRAMS = [
     ("CSE6", "CSE 6th semester", 120, ["advdsa6", "mern6", "cloud6"]),
 ]
 SHORT = {"dsa4": "DSA", "backend4": "Backend", "linux4": "Linux", "ml4": "ML", "advdsa6": "Adv DSA",
-         "mern6": "MERN", "cloud6": "Cloud"}
+         "mern6": "Full Stack", "cloud6": "Cloud"}
 DSA_IDS = {"dsa4", "advdsa6"}
 
 # ---------- lecture classification and minute-by-minute session flow ----------
@@ -308,7 +308,7 @@ def ai_sheet(prog, plabel, mins):
                 f"{len(sessions)} sessions of {mins} min = 20 h · weeks 3–12 · yellow columns are for trainers to fill in")
     prog_app = {"CSE4": "Express routes and shell scripts built and reviewed with AI help.",
                 "AIML4": "Data cleaning and ML notebooks built and reviewed with AI help.",
-                "CSE6": "MERN components and AWS configuration built and reviewed with AI help."}
+                "CSE6": "Full Stack components and AWS configuration built and reviewed with AI help."}
     r = FIRST
     for i, s in enumerate(sessions):
         w = s["w"]
@@ -417,7 +417,7 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
 prog_rows = [
     ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · AI Literacy (weeks 3–12)", "11 (12 in weeks 13–16)", "22 (24 in weeks 13–16)"),
     ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · Machine Learning 3 · AI Literacy", "14 (15 in weeks 13–16)", "28 (30 in weeks 13–16)"),
-    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack (MERN) 3 (4 in weeks 6–14) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
+    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack 3 (4 in weeks 6–14) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
 ]
 for p in prog_rows:
     row += 1

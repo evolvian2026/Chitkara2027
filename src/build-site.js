@@ -12,7 +12,7 @@ const DOCS = path.join(ROOT, 'docs');
 fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
 fs.mkdirSync(path.join(DOCS, 'files'), { recursive: true });
 
-const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'MERN', cloud6: 'Cloud', ailit: 'AI Literacy' };
+const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'Full Stack', cloud6: 'Cloud', ailit: 'AI Literacy' };
 const capByCourse = Object.fromEntries(capCourses.map(c => [c.id, c]));
 const allCourses = [...weekly.courses4, ...weekly.courses6];
 

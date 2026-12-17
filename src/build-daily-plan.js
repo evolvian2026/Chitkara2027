@@ -102,7 +102,7 @@ function howToRead() {
   return `<section class="page">
     <div class="kicker">How to read this plan</div>
     <h2>One row per lecture, grouped by week, numbered in teaching order</h2>
-    <p class="lead">Lecture numbers run through the semester (L1 to L80 for the DSA courses, L1 to L52 for Backend, L1 to L57 for MERN and L1 to L48 for the other courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
+    <p class="lead">Lecture numbers run through the semester (L1 to L80 for the DSA courses, L1 to L52 for Backend, L1 to L57 for Full Stack and L1 to L48 for the other courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
     <div class="grid3">
       <div class="card"><div class="lbl">Shared 4th semester courses</div>DSA, Backend Engineering and Linux are identical in CSE 4th and CSE AIML 4th: same 2-hour lectures, same daily topics, same tests. The last column is an optional stretch task for students who finish early, also the same in both programs.</div>
       <div class="card"><div class="lbl">Contests and tests</div>Rows in amber are assessments: contests, the diagnostic, mid-semester and end-term tests, milestones, mocks and demos. DSA contests are AI-free.</div>

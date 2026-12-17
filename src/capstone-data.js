@@ -183,7 +183,7 @@ const advdsa6 = {
 };
 
 const mern6 = {
-  id: 'mern6', code: 'FS', name: 'Advanced Full Stack (MERN)', program: 'CSE 6th', team: '3–4 students (same team as Cloud)',
+  id: 'mern6', code: 'FS', name: 'Advanced Full Stack', program: 'CSE 6th', team: '3–4 students (same team as Cloud)',
   stack: 'TypeScript, React, Next.js, Express, MongoDB and PostgreSQL; Jest, React Testing Library and Playwright; AWS services such as Cognito, Lambda, DynamoDB and SQS; deployed on AWS through Cloud Computing',
   min: 8,
   groups: [['TS', 'TypeScript'], ['RE', 'Advanced React and state'], ['RF', 'Routing, forms and data fetching'], ['NX', 'Next.js rendering'],
@@ -219,7 +219,7 @@ const mern6 = {
 };
 
 const cloud6 = {
-  id: 'cloud6', code: 'CC', name: 'Cloud Computing (AWS)', program: 'CSE 6th', team: '3–4 students (same team as MERN)',
+  id: 'cloud6', code: 'CC', name: 'Cloud Computing (AWS)', program: 'CSE 6th', team: '3–4 students (same team as Full Stack)',
   stack: 'AWS (Learner Lab or free-plan accounts), CloudFormation, GitHub Actions; a Well-Architected review and cost report for every project',
   min: 9,
   groups: [['IA', 'IAM and multi-account security'], ['CP', 'Compute, pricing and Auto Scaling'], ['VN', 'VPC networking'], ['SG', 'Storage'],
@@ -235,7 +235,7 @@ const cloud6 = {
     { t: 'Event-driven food delivery platform', d: 'Food tech', lv: 'A', p: 'One busy service slows down the whole delivery platform.', s: 'Decoupled services for orders, restaurants and riders.', f: ['ECS services with SNS fan-out and SQS queues', 'EventBridge for business events', 'DynamoDB and ElastiCache; ALB path routing', 'Scaling on queue depth; Spot for workers'], v: 'Resilient ordering at peak with lower compute cost.', c: 'IA CP VN SG DB DS CI HA DR SC OB CO' },
     { t: 'Private HR portal', d: 'Enterprise', lv: 'I', p: 'Internal apps exposed to the internet invite attacks.', s: 'An HR portal reachable only from the company network.', f: ['Private subnets and an internal ALB', 'VPN access and IAM Identity Center sign-in', 'Encrypted RDS; Secrets Manager; VPC endpoints', 'CloudTrail; backups; deployment pipeline'], v: 'Internal data kept off the public internet.', c: 'IA CP VN SG DB CI HA DR SC OB' },
     { t: 'Retail data lake and dashboards', d: 'Retail', lv: 'A', p: 'Store data sits in silos, so managers decide on gut feel.', s: 'A data lake with governed access and dashboards.', f: ['S3 zones with lifecycle rules', 'Glue and Athena; Lake Formation permissions', 'Firehose for till events; DMS from RDS', 'Partitioning for query cost; QuickSight dashboards'], v: 'Daily decisions backed by data at low query cost.', c: 'IA VN SG DB DS DR SC OB CO' },
-    { t: 'Campus placement portal on AWS', d: 'Education', lv: 'I', p: 'The MERN placement platform needs a secure, scalable home.', s: 'The production architecture for the placement platform.', f: ['ECS Fargate, ALB and RDS', 'Resumes on S3 with presigned URLs and KMS', 'Cognito with Google sign-in; CloudFront', 'CI/CD; alarms; budgets'], v: 'Reliable portal during peak drive weeks.', c: 'IA CP VN SG DB CI HA DR SC OB CO' },
+    { t: 'Campus placement portal on AWS', d: 'Education', lv: 'I', p: 'The Full Stack placement platform needs a secure, scalable home.', s: 'The production architecture for the placement platform.', f: ['ECS Fargate, ALB and RDS', 'Resumes on S3 with presigned URLs and KMS', 'Cognito with Google sign-in; CloudFront', 'CI/CD; alarms; budgets'], v: 'Reliable portal during peak drive weeks.', c: 'IA CP VN SG DB CI HA DR SC OB CO' },
     { t: 'Flash-sale ticketing platform', d: 'Entertainment', lv: 'A', p: 'Ticket sites crash and bots buy seats in seconds.', s: 'A ticketing architecture that survives flash sales.', f: ['CloudFront with WAF rate-based rules', 'API Gateway and Lambda; DynamoDB conditional writes for holds', 'SQS waiting room; Step Functions payment flow', 'Load test; cost per sale'], v: 'Sales stay up and real fans get tickets.', c: 'IA CP SG DB DS CI HA DR SC OB CO' },
     { t: 'Batch reporting on Spot capacity', d: 'Fintech', lv: 'I', p: 'Nightly report jobs run on expensive, always-on servers.', s: 'A batch architecture that runs only when needed, on cheap capacity.', f: ['ECS tasks on Spot started by Step Functions', 'EventBridge schedules; SQS for retries', 'S3 Intelligent-Tiering; DynamoDB job state', 'Savings Plans analysis; dashboards'], v: 'Large cut in batch compute cost.', c: 'IA CP SG DB DS CI DR SC OB CO' },
     { t: 'Global SaaS with latency routing', d: 'SaaS', lv: 'A', p: 'Users far from one Region get slow responses.', s: 'An active-active design in two Regions.', f: ['ECS in two Regions; DynamoDB global tables', 'Route 53 latency routing; Global Accelerator', 'CloudFront; multi-Region pipeline', 'Region failure drill; cost comparison'], v: 'Fast responses worldwide and no single-Region outage.', c: 'IA CP VN SG DB DS CI HA DR SC OB CO' },

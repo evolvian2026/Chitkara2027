@@ -145,7 +145,7 @@ function summaryPage() {
     <h3>The strategy in five points</h3>
     <div class="grid2">
       <div class="card"><div class="lbl">1. The exam is the syllabus spine</div>All 14 task statements are taught by week 12. Each lecture is tagged with the domain and task it covers, so trainers and students can see exactly what is exam content.</div>
-      <div class="card"><div class="lbl">2. Learn by building the capstone</div>Students deploy their MERN capstone on AWS: IAM, VPC, S3, RDS, ECS, load balancing, CloudFront, KMS and monitoring. Architecture questions become decisions they have made. They arrive with a first EC2 and RDS deployment from 4th-semester Backend, and Full Stack adds 20 h on Cognito, Lambda, DynamoDB, SQS and CDK.</div>
+      <div class="card"><div class="lbl">2. Learn by building the capstone</div>Students deploy their Full Stack capstone on AWS: IAM, VPC, S3, RDS, ECS, load balancing, CloudFront, KMS and monitoring. Architecture questions become decisions they have made. They arrive with a first EC2 and RDS deployment from 4th-semester Backend, and Full Stack adds 20 h on Cognito, Lambda, DynamoDB, SQS and CDK.</div>
       <div class="card"><div class="lbl">3. Practise in the exam’s format all term</div>15 minutes of scenario questions per lecture, domain quizzes, an exam-style mid-semester test, then three timed mocks in weeks 13–16.</div>
       <div class="card"><div class="lbl">4. Book on evidence, not hope</div>Students book the exam only after two full-length mocks at 75% or more. Others get a short guided sprint, so first-attempt pass rates stay high and vouchers are not wasted.</div>
       <div class="card"><div class="lbl">5. Fund it through AWS Academy</div>AWS Academy is free for institutions. It can provide 50% exam vouchers for students and 100% vouchers for educators, and its Cloud Architecting course and Learner Lab support the labs.</div>
@@ -207,7 +207,7 @@ function changesPage() {
     ['Assessment', 'One Cloud Practitioner practice test', 'Exam-style questions every lecture, four domain quizzes, an exam-style mid-semester test, three timed mocks, a readiness gate'],
   ];
   return section('4 · Plan changes', 'What changed in the Cloud Computing lecture plan', `
-    <p class="lead">The course keeps 48 lectures and its role as the place where the MERN capstone is deployed. The content moves from deployment tooling to the architecture decisions the exam tests. Joint work with Advanced Full Stack is unchanged: milestone 1 in week 8, CI in week 9, S3 uploads ready for week 11 and the architecture review at demo day in week 15.</p>
+    <p class="lead">The course keeps 48 lectures and its role as the place where the Full Stack capstone is deployed. The content moves from deployment tooling to the architecture decisions the exam tests. Joint work with Advanced Full Stack is unchanged: milestone 1 in week 8, CI in week 9, S3 uploads ready for week 11 and the architecture review at demo day in week 15.</p>
     ${tbl(['Area', 'Before', 'Now'], rows.map(r => r.map(esc)))}
     <div class="note">The weekly execution plan, the daily lecture plan PDF and the Excel workbook have all been updated with the new Cloud Computing plan. In the Excel workbook, Cloud lectures have three new session flows: concept and lab with a 15-minute exam drill, domain sprints, and timed certification mocks.</div>
   `);

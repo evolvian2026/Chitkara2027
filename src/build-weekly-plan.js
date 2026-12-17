@@ -68,9 +68,9 @@ function cover() {
     ['How the plan works', 'Phases, weekly rhythm, assessment calendar, hours'],
     ['CSE 4th semester at a glance', 'DSA, Backend, Linux, AI Literacy'],
     ['CSE AIML 4th semester at a glance', 'DSA, Backend, Linux, Machine Learning, AI Literacy'],
-    ['CSE 6th semester at a glance', 'Advanced DSA, MERN, Cloud, AI Literacy'],
+    ['CSE 6th semester at a glance', 'Advanced DSA, Full Stack, Cloud, AI Literacy'],
     ['Course plans, 4th semester', 'DSA, Backend Engineering, Linux, Machine Learning'],
-    ['Course plans, 6th semester', 'Advanced DSA, Advanced Full Stack (MERN), Cloud Computing (AWS)'],
+    ['Course plans, 6th semester', 'Advanced DSA, Advanced Full Stack, Cloud Computing (AWS)'],
     ['AI Literacy course plan', 'All three programs, weeks 3–12'],
   ];
   return `<section class="page cover">
@@ -82,7 +82,7 @@ function cover() {
     <div class="facts">
       <div class="card"><div class="lbl">CSE 4th semester</div><div class="big">380 h</div><div class="muted">DSA, Backend Engineering, Linux, AI Literacy · 2-hour lectures</div></div>
       <div class="card"><div class="lbl">CSE AIML 4th semester</div><div class="big">476 h</div><div class="muted">DSA, Backend Engineering, Linux, Machine Learning, AI Literacy · 2-hour lectures</div></div>
-      <div class="card"><div class="lbl">CSE 6th semester</div><div class="big">390 h</div><div class="muted">Advanced DSA, Advanced Full Stack (MERN), Cloud Computing (AWS), AI Literacy · 2-hour lectures</div></div>
+      <div class="card"><div class="lbl">CSE 6th semester</div><div class="big">390 h</div><div class="muted">Advanced DSA, Advanced Full Stack, Cloud Computing (AWS), AI Literacy · 2-hour lectures</div></div>
     </div>
     <div>
       <h3>Contents</h3>
@@ -95,7 +95,7 @@ function howItWorks() {
   const hours = [
     ['CSE 4th', '2 h', 'DSA 5 · Backend 3 (4 in weeks 13–16) · Linux 3', '11–12', '22–24', '360', '20 (10 × 2 h)', '380'],
     ['CSE AIML 4th', '2 h', 'DSA 5 · Backend 3 (4 in weeks 13–16) · Linux 3 · ML 3', '14–15', '28–30', '456', '20 (10 × 2 h)', '476'],
-    ['CSE 6th', '2 h', 'Adv. DSA 5 · MERN 3 (4 in weeks 6–14) · Cloud 3', '11–12', '22–24', '370', '20 (10 × 2 h)', '390'],
+    ['CSE 6th', '2 h', 'Adv. DSA 5 · Full Stack 3 (4 in weeks 6–14) · Cloud 3', '11–12', '22–24', '370', '20 (10 × 2 h)', '390'],
   ];
   return `<section class="page">
     <div class="kicker">How the plan works</div>
@@ -109,7 +109,7 @@ function howItWorks() {
     <h3>Rules that apply to every course</h3>
     <ul class="small" style="margin:0 0 8px; padding-left:16px">
       <li>One OA language per cohort (C++ or Java) for all DSA work, so practice builds up across semesters.</li>
-      <li>Each program pairs its subjects into one project: Backend with Linux (CSE 4th), ML with Backend (CSE AIML 4th), MERN with Cloud (CSE 6th).</li>
+      <li>Each program pairs its subjects into one project: Backend with Linux (CSE 4th), ML with Backend (CSE AIML 4th), Full Stack with Cloud (CSE 6th).</li>
       <li>Every project ends as a public GitHub repository with a README and a resume bullet.</li>
       <li>DSA contests, mock OAs and the diagnostic are AI-free. AI tools are used and taught inside project work and the AI Literacy module.</li>
       <li>Assessment calendar: diagnostic in week 1, weekly DSA contests, mid-semester re-test in week 8, end-term in week 16.</li>

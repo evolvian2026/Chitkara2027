@@ -160,7 +160,7 @@ function milestonePage() {
     ['Backend Engineering', 'Swagger docs, Jest and Supertest suite, deployment on the Linux VM and on AWS (EC2 with RDS), load-test numbers with and without the Redis cache.'],
     ['Linux', 'Scripts and configs in Git, a runbook, and a live break-and-fix demo on a fresh VM with SELinux enforcing.'],
     ['Machine Learning', 'Baseline vs final model, cross-validated metrics, SHAP or similar explanation, model card, working API.'],
-    ['Advanced Full Stack (MERN)', 'Unit, integration and Playwright tests, Lighthouse report, security checklist, deployed on AWS.'],
+    ['Advanced Full Stack', 'Unit, integration and Playwright tests, Lighthouse report, security checklist, deployed on AWS.'],
     ['Cloud Computing (AWS)', 'Architecture diagram, CloudFormation templates, Well-Architected review, monthly cost estimate, failover or load test.'],
   ];
   return section('Running the capstone', 'Milestones and evaluation', `
@@ -187,13 +187,13 @@ function pairingPage() {
   ];
   return section('Linked projects', 'Projects that combine across courses', `
     <p class="lead">Teams can take linked projects in two courses of the same semester, so one product grows across both. Each course still assesses its own project against its own rubric.</p>
-    <h3>CSE 6th: MERN application deployed on AWS</h3>
-    <p>MERN and Cloud Computing teams are the same 3–4 students. The pairs below share one product: the MERN course assesses the application and the Cloud course assesses the AWS architecture it runs on.</p>
-    ${tbl(['Projects', 'MERN project', 'Cloud project'], rows)}
+    <h3>CSE 6th: Full Stack application deployed on AWS</h3>
+    <p>Full Stack and Cloud Computing teams are the same 3–4 students. The pairs below share one product: the Full Stack course assesses the application and the Cloud course assesses the AWS architecture it runs on.</p>
+    ${tbl(['Projects', 'Full Stack project', 'Cloud project'], rows)}
     <h3>CSE 4th and CSE AIML 4th</h3>
     <p>Backend projects run on the class Linux VM, then on AWS; Linux projects can host them. In CSE AIML 4th, the Machine Learning model is served behind the Express API.</p>
     ${tbl(['Projects', 'Combined product'], p4.map(([a, b]) => [a, esc(b)]))}
-    <div class="note">DSA and Advanced DSA projects stand alone: they are judged on algorithms, correctness and measured performance. A team may expose its engine through its Backend or MERN project as a stretch goal.</div>
+    <div class="note">DSA and Advanced DSA projects stand alone: they are judged on algorithms, correctness and measured performance. A team may expose its engine through its Backend or Full Stack project as a stretch goal.</div>
   `);
 }
 
