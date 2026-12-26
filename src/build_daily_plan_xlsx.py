@@ -59,23 +59,23 @@ phase_of = lambda w: 0 if w <= 2 else (1 if w <= 12 else 2)
 COURSE_NAMES = {
     "dsa4": "Data Structures and Algorithms", "backend4": "Backend Engineering (Node.js and Express)",
     "linux4": "Linux", "ml4": "Machine Learning", "advdsa6": "Advanced DSA",
-    "mern6": "Advanced Full Stack", "cloud6": "Cloud Computing (AWS)",
+    "mern6": "Advanced Full Stack", "asd6": "Advanced System Design",
 }
 PROGRAMS = [
     # program key, label, minutes per lecture, courses
     ("CSE4", "CSE 4th semester", 120, ["dsa4", "backend4", "linux4"]),
     ("AIML4", "CSE AIML 4th semester", 120, ["dsa4", "backend4", "linux4", "ml4"]),
-    ("CSE6", "CSE 6th semester", 120, ["advdsa6", "mern6", "cloud6"]),
+    ("CSE6", "CSE 6th semester", 120, ["advdsa6", "mern6", "asd6"]),
 ]
 SHORT = {"dsa4": "DSA", "backend4": "Backend", "linux4": "Linux", "ml4": "ML", "advdsa6": "Adv DSA",
-         "mern6": "Full Stack", "cloud6": "Cloud"}
+         "mern6": "Full Stack", "asd6": "System Design"}
 DSA_IDS = {"dsa4", "advdsa6"}
 
 # ---------- lecture classification and minute-by-minute session flow ----------
 ASSESS_RE = re.compile(r"^(Diagnostic test|Diagnostic OA|Mid-semester|End-term|Mock OA \d$|Full mock OA|Services mock OA|"
-                       r"Product mock OA|Full practice exam|Practice test|Mock practical|Amazon-style OA|Microsoft and Adobe-style OA)")
+                       r"Product mock OA|Full practice exam|Practice test|Mock practical|Amazon-style OA|Microsoft and Adobe-style OA|Machine coding round)")
 REVIEW_RE = re.compile(r"(Milestone|Integration session|Bug bash|Feature freeze|Peer code review|Architecture review|"
-                       r"Review follow-up|Demo day|Demos and viva|Project demos|Demo rehearsal|Viva preparation|Demo prep)")
+                       r"Review follow-up|Demo day|Demos and viva|Project demos|Demo rehearsal|Viva preparation|Demo prep|Capstone milestone|Design defense)")
 
 
 def classify(cid, topic):
@@ -85,23 +85,19 @@ def classify(cid, topic):
         return "Test"
     if topic.startswith("Diagnostic;"):
         return "Diagnostic + teaching"
-    if topic.startswith("Mock interviews"):
+    if topic.startswith(("Mock interviews", "Mock design interviews")):
         return "Mock interviews"
     if topic.startswith("RHCSA mock practical"):
         return "Practical mock (RHCSA)"
-    if topic.startswith("SAA mock exam"):
-        return "Certification mock"
-    if re.match(r"^Domain \d sprint", topic):
-        return "Exam sprint"
-    if topic in ("Mock OA 1 review", "Mock review", "Feedback review", "Score review and study plan", "Mock review and exam booking",
+    if topic in ("Mock OA 1 review", "Mock review", "Feedback review", "Score review; capstone design document",
                  "Mock review and revision"):
         return "Test review"
     if REVIEW_RE.search(topic):
         return "Project review or demo"
     if topic.startswith(("Revision", "Weak-topic revision")):
         return "Revision"
-    if cid == "cloud6":
-        return "Concept + lab + exam drill"
+    if cid == "asd6":
+        return "Concept + lab" if topic.startswith("Lab:") else "Concept + design drill"
     return "Teach + practice" if cid in DSA_IDS else "Concept + lab"
 
 
@@ -109,11 +105,9 @@ FLOWS = {
     "Teach + practice": {120: [("Recap and warm-up problem", 10), ("Concept and worked examples", 35), ("Guided problem solving", 40),
                                ("Independent practice", 25), ("Wrap-up and practice set", 10)]},
     "Concept + lab": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 60), ("Q&A and wrap-up", 15)]},
-    "Concept + lab + exam drill": {120: [("Recap", 10), ("Concept and live demo", 35), ("Hands-on lab", 50),
-                                         ("Exam-style scenario questions", 15), ("Wrap-up", 10)]},
-    "Exam sprint": {120: [("Domain recap and traps", 30), ("Timed question set", 45), ("Answer review", 35), ("Error log", 10)]},
+    "Concept + design drill": {120: [("Recap", 10), ("Concept and trade-offs", 45), ("Timed team design drill", 50),
+                                     ("Design review and wrap-up", 15)]},
     "Practical mock (RHCSA)": {120: [("Briefing", 5), ("Timed tasks on a fresh VM", 100), ("Reboot check and scoring", 15)]},
-    "Certification mock": {120: [("Briefing", 5), ("Timed mock: 50 questions at exam pace", 100), ("Scores by domain", 15)]},
     "Contest": {120: [("Briefing", 5), ("Timed contest (AI-free)", 60), ("Editorial", 45), ("Upsolve plan", 10)]},
     "Test": {120: [("Instructions", 10), ("Test (AI-free)", 90), ("Discussion", 20)]},
     "Diagnostic + teaching": {120: [("Diagnostic test (AI-free)", 60), ("Introductory topic", 50), ("Wrap-up", 10)]},
@@ -124,7 +118,7 @@ FLOWS = {
     "AI Literacy session": {120: [("Concept", 30), ("Live demo", 30), ("Hands-on with own project", 45), ("Debrief", 15)]},
     "AI Literacy assessed task": {120: [("Brief", 10), ("Build with AI help", 80), ("Viva", 30)]},
 }
-ASSESSMENT_TYPES = {"Practical mock (RHCSA)", "Certification mock", "Contest", "Test", "Diagnostic + teaching", "Mock interviews", "Project review or demo", "AI Literacy assessed task"}
+ASSESSMENT_TYPES = {"Practical mock (RHCSA)", "Contest", "Test", "Diagnostic + teaching", "Mock interviews", "Project review or demo", "AI Literacy assessed task"}
 for t, by_len in FLOWS.items():
     for mins, steps in by_len.items():
         assert sum(m for _, m in steps) == mins, (t, mins)
@@ -141,7 +135,7 @@ def flow_text(ltype, mins):
 
 
 def joint_with(text):
-    m = re.search(r"\(with (Linux|Backend|Cloud)\)", text)
+    m = re.search(r"\(with (Linux|Backend)\)", text)
     return m.group(1) if m else ""
 
 
@@ -417,7 +411,7 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
 prog_rows = [
     ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · AI Literacy (weeks 3–12)", "11 (12 in weeks 13–16)", "22 (24 in weeks 13–16)"),
     ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · Machine Learning 3 · AI Literacy", "14 (15 in weeks 13–16)", "28 (30 in weeks 13–16)"),
-    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack 3 (4 in weeks 6–14) · Cloud Computing (AWS) 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
+    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack 3 (4 in weeks 6–14) · Advanced System Design 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
 ]
 for p in prog_rows:
     row += 1
@@ -463,10 +457,8 @@ for i, h in enumerate(["Lecture type", "Counts as assessment", "How the lecture 
 type_desc = {
     "Teach + practice": "DSA lectures: recap, concept with worked examples, guided then independent problem solving.",
     "Concept + lab": "Technical courses: concept and live demo, then a hands-on lab on the semester project.",
-    "Concept + lab + exam drill": "Cloud Computing: concept and demo, hands-on AWS lab, then 15 minutes of SAA-C03-style scenario questions.",
-    "Exam sprint": "Cloud Computing weeks 13–14: one SAA-C03 domain per lecture; traps, a timed question set and answer review.",
+    "Concept + design drill": "Advanced System Design: concept and trade-offs, then a timed team design drill reviewed against the design method.",
     "Practical mock (RHCSA)": "Linux weeks 14 and 16: timed RHCSA-style tasks on a fresh VM; work must survive a reboot.",
-    "Certification mock": "Cloud Computing: timed SAA-C03 mock, 50 questions in 100 minutes (exam pace), scored by domain.",
     "Contest": "Weekly 60-minute DSA contest in class, then editorial. Identical in CSE 4th and CSE AIML 4th.",
     "Test": "Diagnostic, mid-semester, end-term, mock OAs and practice exams. AI-free.",
     "Diagnostic + teaching": "Week 1 diagnostic test followed by the course's introductory topic.",

@@ -18,7 +18,7 @@ const courses = [
   { id: 'ml4', sem: '4th semester', who: 'CSE AIML 4th', perWeek: 3, len: '2 h' },
   { id: 'advdsa6', sem: '6th semester', who: 'CSE 6th', perWeek: 5, len: '2 h' },
   { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, extra: [6, 7, 8, 9, 10, 11, 12, 13, 14], extraNote: '4 in weeks 6–14', len: '2 h' },
-  { id: 'cloud6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
+  { id: 'asd6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
 ];
 
 // Sanity checks: 16 weeks, the right number of lectures each week.
@@ -73,7 +73,7 @@ tr.special td.tp { color: #8a4b00; }
 ul.small { margin: 0 0 6px; padding-left: 16px; }
 `;
 
-const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|SAA mock|RHCSA mock)/.test(t);
+const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews)/.test(t);
 
 const total = c => lectures[c.id].flat().length;
 const perWeekLabel = c => c.perWeek + (c.extraNote ? ` (${c.extraNote})` : '');
@@ -106,7 +106,7 @@ function howToRead() {
     <div class="grid3">
       <div class="card"><div class="lbl">Shared 4th semester courses</div>DSA, Backend Engineering and Linux are identical in CSE 4th and CSE AIML 4th: same 2-hour lectures, same daily topics, same tests. The last column is an optional stretch task for students who finish early, also the same in both programs.</div>
       <div class="card"><div class="lbl">Contests and tests</div>Rows in amber are assessments: contests, the diagnostic, mid-semester and end-term tests, milestones, mocks and demos. DSA contests are AI-free.</div>
-      <div class="card"><div class="lbl">Joint lectures</div>Lectures marked “with Linux”, “with Backend” or “with Cloud” build the same project in two courses during the same week. Trainers should plan these together.</div>
+      <div class="card"><div class="lbl">Joint lectures</div>Lectures marked “with Linux” or “with Backend” build the same project in two courses during the same week. Trainers should plan these together.</div>
     </div>
     <h3>Each week’s shape</h3>
     <ul class="small">
@@ -138,7 +138,7 @@ function courseSection(c) {
     <h2>${esc(wk.name)}</h2>
     <div class="meta"><span class="pill">${esc(c.who)}</span><span class="pill">${esc(perWeekLabel(c))} lectures a week · ${total(c)} in total</span><span class="pill">${esc(c.len)}</span></div>
     ${c.id === 'linux4' ? `<p class="small muted" style="margin:0 0 3px">Taught on Red Hat Enterprise Linux 10 (or Rocky Linux / AlmaLinux) and mapped to the RHCSA (EX200) exam. Tags such as (RHCSA 5) name the objective area: 1 essential tools, 2 software, 3 scripting, 4 running systems, 5 storage, 6 scheduling and time, 7 networking, 8 users and sudo, 9 security and SELinux. See the separate RHCSA guide.</p>` : ''}
-    ${c.id === 'cloud6' ? `<p class="small muted" style="margin:0 0 5px">Built for the AWS Certified Solutions Architect – Associate exam (SAA-C03). Tags such as (D1 1.1) name the exam domain and task statement a lecture covers; every lecture ends with 15 minutes of exam-style questions. See the separate certification guide.</p>` : ''}
+    ${c.id === 'asd6' ? `<p class="small muted" style="margin:0 0 5px">Advanced level: students have already studied basic system design, so the course reviews it in one lecture and moves on to distributed systems. Each week has two concept lectures with a timed design drill and one hands-on lab on the team’s capstone system.</p>` : ''}
     ${c.shared ? `<p class="small muted" style="margin:0 0 5px">Identical 2-hour lectures in CSE 4th and CSE AIML 4th. The last column is an optional stretch task for fast finishers, the same in both programs.</p>` : ''}
     <table class="${c.shared ? 'shared' : ''}"><thead><tr><th>Lecture</th><th>Day</th><th>Topic</th><th>What is covered</th><th>Practice or output${c.shared ? ' (both programs)' : ''}</th>${c.shared ? `<th>Stretch task (optional, both programs)</th>` : ''}</tr></thead>${bodies}</table>
   </section>`;

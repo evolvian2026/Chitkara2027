@@ -373,7 +373,7 @@ function sourcesPage() {
       <li>After the exam window, compare mock scores with exam results and recalibrate the readiness gate.</li>
     </ul>
     ${tbl(['Source', 'Link'], src.map(([a, b]) => [esc(a), `<span class="small">${esc(b)}</span>`]))}
-    <p class="small muted">Related documents: Weekly execution plan (Linux course plan), Daily lecture plan (Linux, L1–L48), Detailed daily lecture plan workbook (CSE4 - Linux and AIML4 - Linux sheets), and the AWS Solutions Architect – Associate guide for CSE 6th.</p>
+    <p class="small muted">Related documents: Weekly execution plan (Linux course plan), Daily lecture plan (Linux, L1–L48), Detailed daily lecture plan workbook (CSE4 - Linux and AIML4 - Linux sheets).</p>
   `);
 }
 

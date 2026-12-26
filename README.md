@@ -13,7 +13,7 @@ A single place for trainers, operations managers and Training and Placement Offi
 | Home | This week across programs, announcements, role views for trainers, operations and TPOs |
 | Semester schedule | 16 weeks by program with dates, checks and capstone milestones; calendar (.ics) export |
 | Programs and courses | Weekly plans, every daily lecture with coverage, practice and stretch tasks |
-| Capstones and certifications | 175 capstone projects; AWS Solutions Architect – Associate and RHCSA tracks |
+| Capstones and certifications | 175 capstone projects; RHCSA certification track |
 | Coordination desk | Schedule changes, substitutions, lab issues, placement drives, content changes and escalations as GitHub issues, with a live board |
 | Delivery tracker | Trainers tick off lectures and submit a prefilled weekly report |
 | Team and processes | Contacts, RACI, service levels and meeting rhythm |
@@ -55,7 +55,6 @@ Then open http://localhost:8000/. Add `?today=2027-02-10` to the URL to preview 
 | `build-weekly-plan.js` | Weekly execution plan PDF |
 | `build-daily-plan.js` | Daily lecture plan PDF |
 | `build_daily_plan_xlsx.py` | Detailed daily lecture plan workbook |
-| `build-cert-guide.js` | AWS Solutions Architect – Associate guide PDF |
 | `build-rhcsa-guide.js` | RHCSA guide PDF |
 | `build-capstone-catalogue.js` | Capstone project catalogue PDF |
 | `build_capstone_tracker_xlsx.py` | Capstone allocation tracker workbook |

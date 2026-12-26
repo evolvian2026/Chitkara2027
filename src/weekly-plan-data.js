@@ -158,9 +158,9 @@ const mern6 = {
   programs: 'CSE 6th (3 × 2 h a week, 4 in weeks 6–14; 114 h)',
   outcome: 'Ship a deployed, tested full-stack capstone in TypeScript and explain its architecture in an interview.',
   rhythm: [
-    'Team capstone from week 1 (teams of 3–4), built together with Cloud Computing, which deploys it.',
+    'Team capstone from week 1 (teams of 3–4); the team deploys it on AWS itself.',
     'Lecture 1: concept and demo. Lectures 2–3: capstone build time with trainer review.',
-    'AWS for developers, 20 h: a 4th lecture in weeks 6–14 plus S3 uploads (week 11); Cloud deploys the capstone.',
+    'AWS for developers, 20 h: a 4th lecture in weeks 6–14 plus S3 uploads (week 11); these lectures take the capstone to production on AWS.',
     'Core content ends in week 12; weeks 13–16 are the interview sprint.',
   ],
   weeks: [
@@ -172,9 +172,9 @@ const mern6 = {
     { t: 'Backend and data', topics: 'Express in TypeScript, GraphQL intro; data design; type-safe APIs (tRPC or OpenAPI); AWS SDK.', practice: 'Capstone API connected to the frontend.', check: 'End-to-end flow working' },
     { t: 'Auth and security', topics: 'JWT and refresh tokens, Google OAuth, roles, Firebase intro, OWASP top risks; Amazon Cognito.', practice: 'Auth added to the capstone.', check: 'Security review' },
     { t: 'Milestone 1; mid-sem', topics: 'Integration week: core features working end to end; DynamoDB data modelling.', practice: 'Team integration.', check: 'Capstone milestone 1; mid-semester review' },
-    { t: 'Testing', topics: 'Jest, React Testing Library, Supertest, Playwright; GitHub Actions running lint and tests; Lambda and API Gateway.', practice: 'Test suite for core flows.', check: 'Tests passing in CI (with Cloud)' },
+    { t: 'Testing', topics: 'Jest, React Testing Library, Supertest, Playwright; GitHub Actions running lint and tests; Lambda and API Gateway.', practice: 'Test suite for core flows.', check: 'Tests passing in CI' },
     { t: 'Performance and real-time', topics: 'Pagination, lazy loading; Core Web Vitals; Socket.io; hosting on Amplify.', practice: 'One performance or real-time feature.', check: 'Feature demo' },
-    { t: 'Integrations', topics: 'S3 uploads (with Cloud), payments; AI features (streaming, tool calling); SQS and SES.', practice: 'One integration in the capstone.', check: 'Feature demo' },
+    { t: 'Integrations', topics: 'S3 uploads, payments; AI features (streaming, tool calling); SQS and SES.', practice: 'One integration in the capstone.', check: 'Feature demo' },
     { t: 'Milestone 2', topics: 'RAG with vector search; feature freeze and code review; AWS CDK and CloudWatch.', practice: 'Bug bash.', check: 'Capstone milestone 2: feature complete' },
     { t: 'Design for interviews', topics: 'Low-level and web system design; AWS security (IAM, WAF, KMS); explaining your architecture.', practice: 'Architecture write-up for the capstone.', check: 'Design presentation' },
     { t: 'Hardening', topics: 'Accessibility; load testing and AWS cost review; documentation, demo video.', practice: 'README and demo video.', check: 'Release candidate' },
@@ -183,33 +183,34 @@ const mern6 = {
   ],
 };
 
-const cloud6 = {
-  id: 'cloud6',
-  name: 'Cloud Computing (AWS)',
-  programs: 'CSE 6th (3 × 2 h a week, 96 h); target: AWS Solutions Architect – Associate (SAA-C03)',
-  outcome: 'Pass AWS Solutions Architect – Associate and run the Full Stack capstone on a secure, highly available, cost-aware AWS design.',
+const asd6 = {
+  id: 'asd6',
+  name: 'Advanced System Design',
+  programs: 'CSE 6th (3 × 2 h a week, 96 h), after basic system design',
+  outcome: 'Design, build, load-test and defend a distributed system, and clear system design and machine-coding interviews.',
   rhythm: [
-    'Lectures map to SAA-C03 task statements: hands-on in AWS, then 15 minutes of exam-style questions.',
-    'The Full Stack capstone is the deployed workload. Labs: AWS Academy Learner Lab or free-plan accounts; billing alarms from week 1.',
-    'All four domains by week 12; weeks 13–16 are an exam sprint with three mocks, a readiness gate and booking.',
+    'Starts where basic system design ends: one review lecture, then distributed systems from week 1.',
+    'Each week: two concept lectures with a timed design drill, and one hands-on lab on the team’s capstone system.',
+    'Team capstone (3–4 students): a scaled system with a design document, load tests, dashboards and a failure drill.',
+    'Core content ends in week 12; weeks 13–16: cases, mock interviews, machine coding, defense.',
   ],
   weeks: [
-    { t: 'Diagnostic; exam and AWS basics', topics: 'Diagnostic. SAA-C03 format and domains; global infrastructure; shared responsibility; budgets and billing alarms; reading scenario questions.', practice: 'CLI configured; budget alarm; 10 sample questions dissected.', check: 'Accounts and budget alarm' },
-    { t: 'Identity and access (D1)', topics: 'IAM users, groups, policies and MFA; roles, STS, IAM Identity Center, Cognito; Organizations, SCPs, Control Tower.', practice: 'Team IAM with least privilege.', check: 'Domain quiz: Task 1.1' },
-    { t: 'EC2 and pricing (D3, D4)', topics: 'Instance families, AMIs, user data, placement groups; On-Demand, Reserved, Savings Plans, Spot; hosting the capstone API.', practice: 'Node API on EC2 through Session Manager.', check: 'Node app on EC2' },
-    { t: 'VPC networking (D1, D3)', topics: 'Subnets, routing, NAT; security groups and NACLs; endpoints and PrivateLink; peering, Transit Gateway, VPN, Direct Connect.', practice: 'Custom three-tier VPC.', check: 'Lab sign-off' },
-    { t: 'Storage (D1, D3, D4)', topics: 'S3 classes, lifecycle, replication, encryption, presigned URLs; EBS, EFS, FSx; Storage Gateway, DataSync, Snow Family, AWS Backup.', practice: 'Capstone uploads to S3 through presigned URLs.', check: 'Domain quiz: storage' },
-    { t: 'Databases (D2, D3)', topics: 'RDS Multi-AZ and read replicas; Aurora; DynamoDB and DAX; ElastiCache; purpose-built databases; DMS.', practice: 'Capstone database on RDS.', check: 'Capstone DB on RDS' },
-    { t: 'Decoupling and serverless (D2)', topics: 'SQS, SNS, EventBridge; Lambda, API Gateway, Step Functions; ECR, ECS, Fargate, EKS.', practice: 'Serverless function; capstone images in ECR.', check: 'Lab sign-off' },
-    { t: 'ECS deploy; mid-sem', topics: 'Capstone on ECS Fargate (Full Stack milestone 1); exam-style mid-sem test and review.', practice: 'Capstone on ECS; weak-area plan.', check: 'Mid-semester test' },
-    { t: 'High availability; CI/CD (D2)', topics: 'Load balancers, target groups, health checks; Auto Scaling policies; Multi-AZ; GitHub Actions deploying to ECS.', practice: 'Capstone behind a load balancer with auto scaling.', check: 'CI/CD pipeline green' },
-    { t: 'DNS, edge and DR (D2, D3)', topics: 'Route 53 routing policies; CloudFront and Global Accelerator; DR strategies, RPO and RTO.', practice: 'Capstone on HTTPS through CloudFront; DR design.', check: 'DR design note' },
-    { t: 'Security services (D1)', topics: 'KMS, Secrets Manager, ACM; WAF, Shield, GuardDuty, Inspector, Macie, Security Hub; CloudTrail and Config.', practice: 'Capstone secrets in Secrets Manager; security review.', check: 'Domain quiz: Domain 1' },
-    { t: 'Operations, analytics, cost (D3, D4)', topics: 'CloudWatch and Systems Manager; Kinesis, Glue, Athena, EMR; CloudFormation; Cost Explorer and Budgets.', practice: 'Dashboards, alarms and cost review.', check: 'Capstone in production' },
-    { t: 'Exam sprint: Domains 1–2', topics: 'High-yield scenarios and traps for secure and resilient architectures; mock exam 1.', practice: '80 domain questions; error log.', check: 'Mock exam 1 score' },
-    { t: 'Exam sprint: Domains 3–4', topics: 'High-performing and cost-optimised scenarios; mock exam 2; readiness tiers.', practice: '80 domain questions; error log.', check: 'Mock exam 2; readiness tier' },
-    { t: 'Architecture review; booking', topics: 'Well-Architected review at demo day; mock review, exam booking; cloud interview questions.', practice: 'Review notes; exam booked (green tier).', check: 'Architecture review; bookings' },
-    { t: 'Final mock; end-term', topics: 'Mock exam 3; last-mile revision and exam technique; end-term.', practice: 'Personal exam plan.', check: 'End-term; readiness gate' },
+    { t: 'Estimation and SLOs', topics: 'Design diagnostic; basics reviewed as trade-offs; interview method; estimation; SLAs, SLOs and error budgets.', practice: 'Estimates; capstone SLOs.', check: 'Diagnostic; capstone teams' },
+    { t: 'Observability; load testing', topics: 'Prometheus and Grafana; OpenTelemetry tracing; burn-rate alerts; k6, percentiles, capacity planning.', practice: 'Dashboard; load-test report.', check: 'Load-test report' },
+    { t: 'Replication', topics: 'Leader-follower, multi-leader and leaderless replication; failover; read-your-writes, quorums, PACELC.', practice: 'Stale replica read, fixed.', check: 'Replication lab' },
+    { t: 'Partitioning', topics: 'Sharding strategies and shard keys; hot partitions; consistent hashing; rebalancing; distributed IDs.', practice: 'Hash ring; shard plan.', check: 'Sharding design review' },
+    { t: 'Distributed transactions', topics: 'Why 2PC is rare; sagas; transactional outbox and CDC; idempotency keys.', practice: 'Saga that survives duplicates.', check: 'Saga lab: no double charge' },
+    { t: 'Consensus', topics: 'Logical clocks; Raft; leases, fencing tokens and locks on etcd.', practice: 'Leader election with fencing.', check: 'Leader election demo' },
+    { t: 'Event streaming', topics: 'Kafka partitions, consumer groups, ordering and delivery guarantees; event sourcing and CQRS.', practice: 'Consumer lag; dead-letter topic.', check: 'Kafka lab' },
+    { t: 'Caching at scale; mid-sem', topics: 'Redis Cluster; cache consistency through CDC; stampede and hot keys; mid-semester design test.', practice: 'Capstone design document v1.', check: 'Design test; design doc v1' },
+    { t: 'Resilience and traffic', topics: 'Timeouts, retries with jitter, circuit breakers; distributed rate limiting, load shedding; chaos engineering.', practice: 'Game day with injected faults.', check: 'Game-day report' },
+    { t: 'Storage, search and media', topics: 'Object storage and file sync; inverted indexes and OpenSearch; video transcoding and adaptive streaming.', practice: 'File-sync, search or video design.', check: 'Design exercise' },
+    { t: 'Multi-region; deployment', topics: 'Active-active, data residency (DPDP), DR; Kubernetes autoscaling; canary releases, safe migrations.', practice: 'Canary and rollback on kind.', check: 'Canary and rollback demo' },
+    { t: 'Security and AI systems', topics: 'OAuth/OIDC, mTLS, zero trust, STRIDE; LLM systems: RAG at scale, semantic cache, guardrails, cost.', practice: 'Threat model; load-tested capstone.', check: 'Capstone milestone 2' },
+    { t: 'Cases I; patterns', topics: 'News feed and notifications; chat and presence; design patterns for machine coding.', practice: 'Two timed case designs.', check: 'Mock design interview 1' },
+    { t: 'Cases II; machine coding', topics: 'Ride-hailing; payments ledger and flash-sale ticketing; 90-minute machine-coding round.', practice: 'Machine-coding round with review.', check: 'Mock interview 2' },
+    { t: 'Design defense', topics: 'Case: Dynamo-style key-value store; capstone defense with a failure injected by the panel.', practice: 'Defense rehearsal.', check: 'Design defense' },
+    { t: 'Mock interviews; end-term', topics: 'One-to-one design interviews; trade-off review; bootcamp gap plan; end-term.', practice: 'Personal gap plan.', check: 'Mock interviews; end-term' },
   ],
 };
 
@@ -253,10 +254,10 @@ const programs = [
   },
   {
     id: 'cse6', name: 'CSE 6th semester', lecture: '2-hour lectures', perWeek: '11 lectures a week (12 in weeks 6–14), 22–24 h', total: '390 h including AI Literacy',
-    courses: [advdsa6, mern6, cloud6], cols: ['Advanced DSA (5)', 'Full Stack (3–4)', 'Cloud AWS (3)'],
+    courses: [advdsa6, mern6, asd6], cols: ['Advanced DSA (5)', 'Full Stack (3–4)', 'System Design (3)'],
     phases: ['Diagnose and set up', 'Core build', 'Interview sprint'],
-    checks: ['Diagnostic OA; tracks; capstone teams', 'Contest 1; TypeScript repository', 'AI Literacy starts; Node app on EC2', 'Frontend skeleton demo', 'Contest 4', 'End-to-end flow; DB on RDS', 'Security review', 'Mid-sem re-test; capstone milestone 1', 'CI/CD pipeline green', 'Feature demo', 'Integration demo', 'Feature complete; capstone in production; AI Literacy task', 'Services mock OA; design presentation; SAA mock 1', 'Product mock OA; SAA mock 2', 'Mock interviews; demo day; SAA exam bookings', 'End-term; portfolio; SAA readiness gate'],
+    checks: ['Diagnostic OA; tracks; capstone teams', 'Contest 1; TypeScript repository', 'AI Literacy starts; replication lab', 'Frontend skeleton demo', 'Contest 4', 'End-to-end flow; leader election demo', 'Security review', 'Mid-sem re-test and design test; capstone milestone 1', 'Tests in CI; game-day report', 'Feature demo', 'Integration demo', 'Feature complete; capstone in production; load-tested system; AI Literacy task', 'Services mock OA; design presentation; mock design interview 1', 'Product mock OA; machine coding round', 'Mock interviews; demo day; design defense', 'End-term; portfolio; design mock interviews'],
   },
 ];
 
-module.exports = { programs, aiLit, courses4: [dsa4, backend4, linux4, ml4], courses6: [advdsa6, mern6, cloud6] };
+module.exports = { programs, aiLit, courses4: [dsa4, backend4, linux4, ml4], courses6: [advdsa6, mern6, asd6] };

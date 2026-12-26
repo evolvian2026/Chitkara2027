@@ -161,7 +161,7 @@ function milestonePage() {
     ['Linux', 'Scripts and configs in Git, a runbook, and a live break-and-fix demo on a fresh VM with SELinux enforcing.'],
     ['Machine Learning', 'Baseline vs final model, cross-validated metrics, SHAP or similar explanation, model card, working API.'],
     ['Advanced Full Stack', 'Unit, integration and Playwright tests, Lighthouse report, security checklist, deployed on AWS.'],
-    ['Cloud Computing (AWS)', 'Architecture diagram, CloudFormation templates, Well-Architected review, monthly cost estimate, failover or load test.'],
+    ['Advanced System Design', 'Design document (estimates, API, data model, trade-offs), load-test report against SLOs, Grafana dashboards, and a game-day report with an injected failure.'],
   ];
   return section('Running the capstone', 'Milestones and evaluation', `
     <p class="lead">The capstone runs alongside the course across the 16-week semester. Milestones line up with the weekly execution plan so that each one comes after the concepts it needs.</p>
@@ -174,8 +174,8 @@ function milestonePage() {
 }
 
 function pairingPage() {
-  const fs = courses.find(c => c.id === 'mern6'), cc = courses.find(c => c.id === 'cloud6');
-  const pairs = [[1, 16], [2, 1], [3, 10], [5, 4], [11, 11], [12, 14], [15, 6]];
+  const fs = courses.find(c => c.id === 'mern6'), cc = courses.find(c => c.id === 'asd6');
+  const pairs = [[11, 3], [2, 23], [12, 18], [4, 22], [7, 6], [13, 15], [21, 5]];
   const rows = pairs.map(([a, b]) => [`${pid(fs, a - 1)} / ${pid(cc, b - 1)}`, esc(fs.projects[a - 1].t), esc(cc.projects[b - 1].t)]);
   const be = courses.find(c => c.id === 'backend4'), lx = courses.find(c => c.id === 'linux4'), ml = courses.find(c => c.id === 'ml4');
   const p4 = [
@@ -187,9 +187,9 @@ function pairingPage() {
   ];
   return section('Linked projects', 'Projects that combine across courses', `
     <p class="lead">Teams can take linked projects in two courses of the same semester, so one product grows across both. Each course still assesses its own project against its own rubric.</p>
-    <h3>CSE 6th: Full Stack application deployed on AWS</h3>
-    <p>Full Stack and Cloud Computing teams are the same 3–4 students. The pairs below share one product: the Full Stack course assesses the application and the Cloud course assesses the AWS architecture it runs on.</p>
-    ${tbl(['Projects', 'Full Stack project', 'Cloud project'], rows)}
+    <h3>CSE 6th: Full Stack product, scaled in Advanced System Design</h3>
+    <p>Full Stack and Advanced System Design teams are the same 3–4 students. In each pair, the System Design project scales one part of the Full Stack product: the Full Stack course assesses the application, and System Design assesses the distributed design, load tests and failure drill.</p>
+    ${tbl(['Projects', 'Full Stack project', 'System Design project'], rows)}
     <h3>CSE 4th and CSE AIML 4th</h3>
     <p>Backend projects run on the class Linux VM, then on AWS; Linux projects can host them. In CSE AIML 4th, the Machine Learning model is served behind the Express API.</p>
     ${tbl(['Projects', 'Combined product'], p4.map(([a, b]) => [a, esc(b)]))}

@@ -12,7 +12,7 @@ const DOCS = path.join(ROOT, 'docs');
 fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
 fs.mkdirSync(path.join(DOCS, 'files'), { recursive: true });
 
-const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'Full Stack', cloud6: 'Cloud', ailit: 'AI Literacy' };
+const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'Full Stack', asd6: 'System Design', ailit: 'AI Literacy' };
 const capByCourse = Object.fromEntries(capCourses.map(c => [c.id, c]));
 const allCourses = [...weekly.courses4, ...weekly.courses6];
 
@@ -53,7 +53,6 @@ const docs = [
   ['Chitkara detailed daily lecture plan Jan-May 2027.xlsx', 'detailed-daily-lecture-plan.xlsx', 'Detailed daily lecture plan (Excel)', 'Lecture flow minute by minute, status tracking and progress dashboard.', 'Plans'],
   ['Chitkara capstone project catalogue 2027.pdf', 'capstone-catalogue.pdf', 'Capstone project catalogue', '25 projects per course with business value and concept coverage.', 'Capstones'],
   ['Chitkara capstone project tracker 2027.xlsx', 'capstone-tracker.xlsx', 'Capstone allocation tracker (Excel)', 'Allocate projects to teams; track milestones and scores.', 'Capstones'],
-  ['AWS Solutions Architect Associate certification guide and strategy.pdf', 'aws-saa-guide.pdf', 'AWS Solutions Architect – Associate guide', 'SAA-C03 exam facts, domain map, readiness gate and budget.', 'Certifications'],
   ['RHCSA Linux certification guide and strategy.pdf', 'rhcsa-guide.pdf', 'RHCSA (EX200) guide', 'Objective map, opt-in track, mocks and readiness gate.', 'Certifications'],
   ['Chitkara technical training placement alignment review.pdf', 'placement-alignment-review.pdf', 'Placement alignment review', 'How each course maps to placement outcomes and recommended add-ons.', 'Strategy'],
 ];

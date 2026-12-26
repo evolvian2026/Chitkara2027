@@ -30,7 +30,7 @@
     terminal: '<rect x="2" y="3" width="20" height="18" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/>',
     cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
     monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    cloud: '<path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19z"/>',
+    network: '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
     sparkles: '<path d="M12 3 13.9 8.6 19.5 10.5 13.9 12.4 12 18 10.1 12.4 4.5 10.5 10.1 8.6z"/><path d="M19 3v4M17 5h4"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
     award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>',
@@ -82,9 +82,9 @@
   const CM = {
     dsa4: { c: '#6366f1', i: 'braces' }, backend4: { c: '#0284c7', i: 'server' }, linux4: { c: '#d97706', i: 'terminal' },
     ml4: { c: '#db2777', i: 'cpu' }, advdsa6: { c: '#7c3aed', i: 'graph' }, mern6: { c: '#059669', i: 'monitor' },
-    cloud6: { c: '#ea580c', i: 'cloud' }, ailit: { c: '#0d9488', i: 'sparkles' },
+    asd6: { c: '#ea580c', i: 'network' }, ailit: { c: '#0d9488', i: 'sparkles' },
   };
-  const COURSE_ORDER = ['dsa4', 'backend4', 'linux4', 'ml4', 'advdsa6', 'mern6', 'cloud6', 'ailit'];
+  const COURSE_ORDER = ['dsa4', 'backend4', 'linux4', 'ml4', 'advdsa6', 'mern6', 'asd6', 'ailit'];
   const cvar = id => `--c:${CM[id].c}`;
   const ctile = (id, size = '') => `<span class="ctile ${size}" style="${cvar(id)}">${icon(CM[id].i)}</span>`;
   const hoursOf = id => (id === 'ailit' ? 20 : C[id].lectures.length * 2);
@@ -94,8 +94,8 @@
   const phaseOf = w => (w <= 2 ? 0 : w <= 12 ? 1 : 2);
   const PHASE_WEEKS = ['Weeks 1–2', 'Weeks 3–12', 'Weeks 13–16'];
   const CAP_MS = { 4: 'Team and project selection', 6: 'Proposal and design review', 9: 'First working version', 12: 'Feature complete', 14: 'Measurement and hardening', 16: 'Final demo and viva' };
-  const PLACEMENT_RE = /contest|mock|\bOA\b|interview|demo|end-term|mid-sem|SAA|RHCSA|portfolio|readiness|diagnostic|capstone|presentation/i;
-  const SPECIAL_RE = /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|SAA mock|RHCSA mock)/;
+  const PLACEMENT_RE = /contest|mock|\bOA\b|interview|demo|end-term|mid-sem|defense|RHCSA|portfolio|readiness|diagnostic|capstone|presentation/i;
+  const SPECIAL_RE = /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews)/;
   const ROLES = { all: 'Everyone', trainer: 'Trainer', ops: 'Operations manager', tpo: 'TPO' };
 
   const state = { role: LS.get('role', 'all'), week: null, prog: LS.get('homeProg', 'cse4') };
@@ -497,10 +497,8 @@
       <div style="padding:20px"><h3>Readiness gate</h3><div class="feed" style="margin:8px 0 16px">${gate.map(([lvl, cls, txt]) => `<div class="listrow">${pill(lvl, cls)}<span class="t" style="color:var(--text-2)">${esc(txt)}</span></div>`).join('')}</div>
       <h3>In the plan</h3><div style="margin-top:6px">${rows}</div>
       <div class="row" style="margin-top:16px"><a class="btn primary" href="${guide}" ${ext}>${icon('file', 'sm')} Full guide (PDF)</a><a class="btn" href="#/course/${id}">Course plan</a></div></div></section>`;
-    return pageHead('Outcomes', 'Certification tracks', 'Two industry certifications are built into the plan. Exam facts and prices change, so check the official pages before booking.') +
-      `<div class="grid g2">
-        ${card('cloud6', 'AWS Solutions Architect – Associate', 'CSE 6th · Cloud Computing', [['SAA-C03', '65 questions in 130 minutes'], ['720', 'pass mark, 100–1,000 scale'], ['USD 150', 'USD 75 with a 50% AWS Academy voucher']],
-          [['Green', 'green', '75% or more on two full-length mocks. Book the exam.'], ['Amber', 'amber', 'Close to the mark. Targeted revision, then re-sit a mock.'], ['Red', 'red', 'Not ready this semester. Follow-up plan after the semester.']], certRows('cloud6', /SAA|exam sprint|mock/i), 'files/aws-saa-guide.pdf')}
+    return pageHead('Outcomes', 'Certification tracks', 'One industry certification is built into the plan: the optional RHCSA track in the 4th semester Linux course. Exam facts and prices change, so check the official pages before booking.') +
+      `<div class="grid">
         ${card('linux4', 'Red Hat Certified System Administrator', 'CSE 4th · CSE AIML 4th · Linux · optional', [['EX200', 'performance-based, on live systems'], ['210/300', 'pass mark (70%)'], ['Jun–Jul', 'exam window after the semester']],
           [['Green', 'green', '80% or more on mock 2. Book the exam.'], ['Amber', 'amber', '60–79%. Targeted practice, then re-sit.'], ['Red', 'red', 'Below 60%. Not ready this cycle.']], certRows('linux4', /RHCSA|practical|mock/i), 'files/rhcsa-guide.pdf')}
       </div>`;
