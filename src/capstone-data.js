@@ -188,7 +188,7 @@ const mern6 = {
   min: 8,
   groups: [['TS', 'TypeScript'], ['RE', 'Advanced React and state'], ['RF', 'Routing, forms and data fetching'], ['NX', 'Next.js rendering'],
     ['BD', 'Express API and data design'], ['AU', 'Auth, roles and OWASP'], ['QA', 'Testing'], ['PR', 'Performance and real-time'],
-    ['IN', 'Integrations and AWS services (S3, SQS, payments, LLM)'], ['SD', 'System design and hardening']],
+    ['IN', 'Integrations and AWS services (S3, SQS, payments, LLM)'], ['SD', 'Architecture, accessibility and hardening']],
   projects: [
     { t: 'Multi-tenant clinic chain SaaS', d: 'Healthcare', lv: 'A', p: 'Clinic chains run each branch on separate tools.', s: 'A SaaS for appointments, records and billing across branches.', f: ['Tenant isolation and branch roles', 'Live queue display over Socket.io', 'Reports stored on S3; payment sandbox', 'Server-rendered patient portal in Next.js'], v: 'One view of every branch and faster billing.', c: 'TS RE RF NX BD AU QA PR IN SD' },
     { t: 'Quick-commerce storefront and dark-store app', d: 'Retail', lv: 'A', p: 'Fast delivery needs a fast storefront and an efficient picking app.', s: 'A storefront, picker app and operations dashboard.', f: ['Next.js storefront with static and incremental pages', 'Cart, checkout and payment sandbox', 'Live order tracking', 'Picker app and analytics dashboard'], v: 'Faster pages and higher orders per hour.', c: 'TS RE RF NX BD AU QA PR IN SD' },

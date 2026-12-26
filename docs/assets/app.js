@@ -95,7 +95,7 @@
   const PHASE_WEEKS = ['Weeks 1–2', 'Weeks 3–12', 'Weeks 13–16'];
   const CAP_MS = { 4: 'Team and project selection', 6: 'Proposal and design review', 9: 'First working version', 12: 'Feature complete', 14: 'Measurement and hardening', 16: 'Final demo and viva' };
   const PLACEMENT_RE = /contest|mock|\bOA\b|interview|demo|end-term|mid-sem|defense|RHCSA|portfolio|readiness|diagnostic|capstone|presentation/i;
-  const SPECIAL_RE = /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews)/;
+  const SPECIAL_RE = /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews|Interview rubric; mock interviews|Product-company OAs|Feature freeze, bug bash)/;
   const ROLES = { all: 'Everyone', trainer: 'Trainer', ops: 'Operations manager', tpo: 'TPO' };
 
   const state = { role: LS.get('role', 'all'), week: null, prog: LS.get('homeProg', 'cse4') };

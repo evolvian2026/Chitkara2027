@@ -82,7 +82,7 @@ function cover() {
     <div class="facts">
       <div class="card"><div class="lbl">CSE 4th semester</div><div class="big">380 h</div><div class="muted">DSA, Backend Engineering, Linux, AI Literacy · 2-hour lectures</div></div>
       <div class="card"><div class="lbl">CSE AIML 4th semester</div><div class="big">476 h</div><div class="muted">DSA, Backend Engineering, Linux, Machine Learning, AI Literacy · 2-hour lectures</div></div>
-      <div class="card"><div class="lbl">CSE 6th semester</div><div class="big">390 h</div><div class="muted">Advanced DSA, Advanced Full Stack, Advanced System Design, AI Literacy · 2-hour lectures</div></div>
+      <div class="card"><div class="lbl">CSE 6th semester</div><div class="big">340 h</div><div class="muted">Advanced DSA, Advanced Full Stack, Advanced System Design, AI Literacy · 2-hour lectures</div></div>
     </div>
     <div>
       <h3>Contents</h3>
@@ -95,7 +95,7 @@ function howItWorks() {
   const hours = [
     ['CSE 4th', '2 h', 'DSA 5 · Backend 3 (4 in weeks 13–16) · Linux 3', '11–12', '22–24', '360', '20 (10 × 2 h)', '380'],
     ['CSE AIML 4th', '2 h', 'DSA 5 · Backend 3 (4 in weeks 13–16) · Linux 3 · ML 3', '14–15', '28–30', '456', '20 (10 × 2 h)', '476'],
-    ['CSE 6th', '2 h', 'Adv. DSA 5 · Full Stack 3 (4 in weeks 6–14) · System Design 3', '11–12', '22–24', '370', '20 (10 × 2 h)', '390'],
+    ['CSE 6th', '2 h', 'Adv. DSA 4 · Full Stack 3 · System Design 3', '10', '20', '320', '20 (10 × 2 h)', '340'],
   ];
   return `<section class="page">
     <div class="kicker">How the plan works</div>

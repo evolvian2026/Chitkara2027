@@ -16,8 +16,8 @@ const courses = [
   { id: 'backend4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, extra: [13, 14, 15, 16], extraNote: '4 in weeks 13–16', len: '2 h' },
   { id: 'linux4', shared: true, sem: '4th semester', who: 'CSE 4th and CSE AIML 4th', perWeek: 3, len: '2 h' },
   { id: 'ml4', sem: '4th semester', who: 'CSE AIML 4th', perWeek: 3, len: '2 h' },
-  { id: 'advdsa6', sem: '6th semester', who: 'CSE 6th', perWeek: 5, len: '2 h' },
-  { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, extra: [6, 7, 8, 9, 10, 11, 12, 13, 14], extraNote: '4 in weeks 6–14', len: '2 h' },
+  { id: 'advdsa6', sem: '6th semester', who: 'CSE 6th', perWeek: 4, len: '2 h' },
+  { id: 'mern6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
   { id: 'asd6', sem: '6th semester', who: 'CSE 6th', perWeek: 3, len: '2 h' },
 ];
 
@@ -73,7 +73,7 @@ tr.special td.tp { color: #8a4b00; }
 ul.small { margin: 0 0 6px; padding-left: 16px; }
 `;
 
-const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews)/.test(t);
+const isSpecial = t => /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews|Interview rubric; mock interviews|Product-company OAs|Feature freeze, bug bash)/.test(t);
 
 const total = c => lectures[c.id].flat().length;
 const perWeekLabel = c => c.perWeek + (c.extraNote ? ` (${c.extraNote})` : '');
@@ -102,7 +102,7 @@ function howToRead() {
   return `<section class="page">
     <div class="kicker">How to read this plan</div>
     <h2>One row per lecture, grouped by week, numbered in teaching order</h2>
-    <p class="lead">Lecture numbers run through the semester (L1 to L80 for the DSA courses, L1 to L52 for Backend, L1 to L57 for Full Stack and L1 to L48 for the other courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
+    <p class="lead">Lecture numbers run through the semester (L1 to L80 for DSA, L1 to L64 for Advanced DSA, L1 to L52 for Backend and L1 to L48 for the other courses). The Day column gives the week and the lecture slot inside it (W3·2 is the second lecture of week 3). Map slots to calendar days once Chitkara’s timetable is fixed.</p>
     <div class="grid3">
       <div class="card"><div class="lbl">Shared 4th semester courses</div>DSA, Backend Engineering and Linux are identical in CSE 4th and CSE AIML 4th: same 2-hour lectures, same daily topics, same tests. The last column is an optional stretch task for students who finish early, also the same in both programs.</div>
       <div class="card"><div class="lbl">Contests and tests</div>Rows in amber are assessments: contests, the diagnostic, mid-semester and end-term tests, milestones, mocks and demos. DSA contests are AI-free.</div>
@@ -110,7 +110,7 @@ function howToRead() {
     </div>
     <h3>Each week’s shape</h3>
     <ul class="small">
-      <li><b>DSA and Advanced DSA (5 a week):</b> lectures 1–4 teach one pattern each with worked problems; lecture 5 is the weekly contest and editorial. Both 4th semester programs run the same contest in class.</li>
+      <li><b>DSA (5 a week) and Advanced DSA (4 a week):</b> the earlier lectures teach one pattern each with worked problems; the last lecture of the week is the contest and editorial. Both 4th semester programs run the same contest in class.</li>
       <li><b>Three-lecture courses:</b> lecture 1 introduces the concept, lecture 2 goes deeper, lecture 3 applies it to the semester project or a lab.</li>
       <li><b>Practice column:</b> what each student produces after the lecture: problems to solve, a lab to finish, or a project deliverable.</li>
       <li><b>Stretch task:</b> in the shared 4th semester courses, an optional extension for students who finish the core practice early. It is the same in CSE 4th and CSE AIML 4th; anyone who doesn’t reach it in class may take it as homework.</li>

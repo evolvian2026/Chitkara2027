@@ -73,7 +73,7 @@ DSA_IDS = {"dsa4", "advdsa6"}
 
 # ---------- lecture classification and minute-by-minute session flow ----------
 ASSESS_RE = re.compile(r"^(Diagnostic test|Diagnostic OA|Mid-semester|End-term|Mock OA \d$|Full mock OA|Services mock OA|"
-                       r"Product mock OA|Full practice exam|Practice test|Mock practical|Amazon-style OA|Microsoft and Adobe-style OA|Machine coding round)")
+                       r"Product mock OA|Full practice exam|Practice test|Mock practical|Product-company OAs|Machine coding round)")
 REVIEW_RE = re.compile(r"(Milestone|Integration session|Bug bash|Feature freeze|Peer code review|Architecture review|"
                        r"Review follow-up|Demo day|Demos and viva|Project demos|Demo rehearsal|Viva preparation|Demo prep|Capstone milestone|Design defense)")
 
@@ -85,12 +85,12 @@ def classify(cid, topic):
         return "Test"
     if topic.startswith("Diagnostic;"):
         return "Diagnostic + teaching"
-    if topic.startswith(("Mock interviews", "Mock design interviews")):
+    if topic.startswith(("Mock interviews", "Mock design interviews", "Interview rubric; mock interviews")):
         return "Mock interviews"
     if topic.startswith("RHCSA mock practical"):
         return "Practical mock (RHCSA)"
     if topic in ("Mock OA 1 review", "Mock review", "Feedback review", "Score review; capstone design document",
-                 "Mock review and revision"):
+                 "Mock review and revision", "Mock review; bootcamp gap plan"):
         return "Test review"
     if REVIEW_RE.search(topic):
         return "Project review or demo"
@@ -411,7 +411,7 @@ for i, h in enumerate(["Program", "Lecture length", "Courses and lectures per we
 prog_rows = [
     ("CSE 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · AI Literacy (weeks 3–12)", "11 (12 in weeks 13–16)", "22 (24 in weeks 13–16)"),
     ("CSE AIML 4th semester", "2 h", "DSA 5 · Backend Engineering 3 (4 in weeks 13–16) · Linux 3 · Machine Learning 3 · AI Literacy", "14 (15 in weeks 13–16)", "28 (30 in weeks 13–16)"),
-    ("CSE 6th semester", "2 h", "Advanced DSA 5 · Advanced Full Stack 3 (4 in weeks 6–14) · Advanced System Design 3 · AI Literacy", "11 (12 in weeks 6–14)", "22 (24 in weeks 6–14)"),
+    ("CSE 6th semester", "2 h", "Advanced DSA 4 · Advanced Full Stack 3 · Advanced System Design 3 · AI Literacy (weeks 3–12)", "10", "20"),
 ]
 for p in prog_rows:
     row += 1
