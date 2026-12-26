@@ -157,7 +157,7 @@ function milestonePage() {
   ];
   const evidence = [
     ['DSA and Advanced DSA', 'Complexity analysis for each feature; benchmark against a naive version on large inputs; unit tests with edge cases.'],
-    ['Backend Engineering', 'Swagger docs, Jest and Supertest suite, deployment on the Linux VM and on AWS (EC2 with RDS), load-test numbers with and without the Redis cache.'],
+    ['Backend Engineering', 'Swagger docs, Jest and Supertest suite, deployment on the Linux VM and on AWS (EC2 with RDS and S3), response times for the main endpoints.'],
     ['Linux', 'Scripts and configs in Git, a runbook, and a live break-and-fix demo on a fresh VM with SELinux enforcing.'],
     ['Machine Learning', 'Baseline vs final model, cross-validated metrics, SHAP or similar explanation, model card, working API.'],
     ['Advanced Full Stack', 'Unit, integration and Playwright tests, Lighthouse report, security checklist, deployed on AWS.'],

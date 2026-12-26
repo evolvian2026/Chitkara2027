@@ -7,6 +7,13 @@
   "announcements": [
     {
       "date": "2026-12-26",
+      "title": "CSE 4th: Backend stays at foundation level",
+      "body": "Advanced back-end work with Node.js comes in the 5th semester, so the 4th-semester Backend course now covers foundations only: Node and Express, REST, MongoDB and SQL basics, JWT login, basic security, testing, Git and Swagger. The 12-hour AWS module stays (IAM, EC2, RDS, S3, CloudWatch) at an introductory level. Redis, WebSockets, load balancing and containers on AWS move out; hours are unchanged.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
+      "date": "2026-12-26",
       "title": "CSE 6th: Advanced System Design replaces Cloud Computing",
       "body": "At the university's request, Cloud Computing (AWS) is no longer a separate CSE 6th course. Advanced System Design takes its three weekly lectures: distributed data, event streaming, resilience, observability and design interviews, at an advanced level. AWS deployment stays inside Backend Engineering and Advanced Full Stack.",
       "audience": ["all"],
