@@ -64,6 +64,7 @@ Then open http://localhost:8000/. Add `?today=2027-02-10` to the URL to preview 
 | `build-rhcsa-guide.js` | RHCSA guide PDF |
 | `build-capstone-catalogue.js` | Capstone project catalogue PDF |
 | `build_capstone_tracker_xlsx.py` | Capstone allocation tracker workbook |
+| `build-tier-comparison.js` | Tier 1 vs Tier 2 comparison PDF (reads both tiers' data) |
 | `build-site.js` | Training Hub plan data |
 | `snapshot-issues.js` | Issue snapshot for the Training Hub (run by the workflow) |
 
