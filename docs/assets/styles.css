@@ -444,3 +444,11 @@ mark { background: color-mix(in srgb, #facc15 45%, transparent); color: inherit;
   body { background: #fff; }
   .banner { background: none; }
 }
+
+/* Plan tier toggle (topbar) */
+.tierpick { padding: 3px; border-radius: 11px; flex-wrap: nowrap; }
+.tierpick button { height: 32px; padding: 0 12px; font-weight: 600; }
+.tierpick button.on { color: var(--brand); }
+@media (max-width: 620px) { .tierpick button { padding: 0 9px; } .tierpick .tl { display: none; } .topbar .brand small { display: none; } .topbar .brand b { white-space: nowrap; } }
+@media print { .tierpick { display: none; } }
+@media (max-width: 400px) { .topbar .brand > span:last-child { display: none; } }

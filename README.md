@@ -2,6 +2,11 @@
 
 Plans, guides and the **Training Hub** web app for the CSE 4th, CSE AIML 4th and CSE 6th semester technical training program.
 
+There are two plan tiers with the same courses, hours and calendar:
+
+- **Tier 1** (the original plan) suits students aiming at offers of ₹10 lakh CTC or more.
+- **Tier 2** is an easier plan for mass-recruiter and service-company hiring (roughly ₹3.5–8 lakh CTC): easy-to-medium coding, pseudo-code and output questions, SQL and CS fundamentals, and guided projects. Every Tier 2 document has "(Tier 2)" in its file name, and Tier 2 uses LPI Linux Essentials 2.0 (010-200) in place of RHCSA.
+
 **Training Hub:** https://evolvian2026.github.io/Chitkara2027/
 
 ## Training Hub
@@ -10,10 +15,11 @@ A single place for trainers, operations managers and Training and Placement Offi
 
 | Area | What it holds |
 |---|---|
+| Tier toggle | Tier 1 / Tier 2 switch in the top bar; the choice is remembered, and `?tier=1` or `?tier=2` in a link opens a tier directly |
 | Home | This week across programs, announcements, role views for trainers, operations and TPOs |
 | Semester schedule | 16 weeks by program with dates, checks and capstone milestones; calendar (.ics) export |
 | Programs and courses | Weekly plans, every daily lecture with coverage, practice and stretch tasks |
-| Capstones and certifications | 175 capstone projects; RHCSA certification track |
+| Capstones and certifications | 175 capstone projects per tier; RHCSA track (Tier 1) or Linux Essentials track (Tier 2) |
 | Coordination desk | Schedule changes, substitutions, lab issues, placement drives, content changes and escalations as GitHub issues, with a live board |
 | Delivery tracker | Trainers tick off lectures and submit a prefilled weekly report |
 | Team and processes | Contacts, RACI, service levels and meeting rhythm |
@@ -22,10 +28,10 @@ A single place for trainers, operations managers and Training and Placement Offi
 ### How it works
 
 - `docs/` is the site, published by GitHub Pages through `.github/workflows/pages.yml`.
-- `docs/data/plan.js` is generated from the plan data in `src/` by `node src/build-site.js`, so the site matches the PDFs and workbooks. The workflow regenerates it on every publish.
+- `docs/data/plan.js` (Tier 1) and `docs/data/plan-tier2.js` (Tier 2) are generated from the plan data in `src/` and `src/tier2/` by `node src/build-site.js`, so the site matches the PDFs and workbooks. The page loads only the chosen tier. The workflow regenerates both on every publish.
 - `docs/data/hub.json` holds announcements, the semester start date, holidays and events, contacts, RACI, service levels and meeting rhythm. Operations edits it on GitHub; the site updates after the workflow runs (about a minute).
 - Requests and weekly reports are GitHub issues created from the forms in `.github/ISSUE_TEMPLATE/`. The workflow saves a snapshot of the issues to the site every 15 minutes and whenever an issue changes, so visitors do not hit GitHub's API limits.
-- The delivery tracker stores ticks in each trainer's browser; trainers can export and import a backup.
+- The delivery tracker stores ticks in each trainer's browser, separately for each tier; trainers can export and import a backup.
 
 The repository and the site are public. Do not put student personal data in issues or in `hub.json`.
 
@@ -60,3 +66,17 @@ Then open http://localhost:8000/. Add `?today=2027-02-10` to the URL to preview 
 | `build_capstone_tracker_xlsx.py` | Capstone allocation tracker workbook |
 | `build-site.js` | Training Hub plan data |
 | `snapshot-issues.js` | Issue snapshot for the Training Hub (run by the workflow) |
+
+### Tier 2 builders in `src/tier2/`
+
+Tier 2 data lives in `src/tier2/` (`weekly-plan-data.js`, `daily-plan-data.js`, `capstone-data.js`), with the same structure and course ids as Tier 1. Each script writes its output to the repository root with "(Tier 2)" in the name.
+
+| Script | Output |
+|---|---|
+| `build-weekly-plan.js` | Weekly execution plan PDF (Tier 2) |
+| `build-daily-plan.js` | Daily lecture plan PDF (Tier 2) |
+| `build_daily_plan_xlsx.py` | Detailed daily lecture plan workbook (Tier 2) |
+| `build-capstone-catalogue.js` | Capstone project catalogue PDF (Tier 2) |
+| `build_capstone_tracker_xlsx.py` | Capstone allocation tracker workbook (Tier 2) |
+| `build-linux-essentials-guide.js` | Linux Essentials certification guide PDF (Tier 2) |
+| `build-placement-review.js` | Placement alignment review PDF (Tier 2) |
