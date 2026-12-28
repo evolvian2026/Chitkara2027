@@ -275,7 +275,7 @@
 
   function announcementsFeed(limit = 6) {
     const role = state.role;
-    const fit = a => role === 'all' || a.audience.includes('all') || a.audience.includes(role);
+    const fit = a => (!a.tier || a.tier === TIER) && (role === 'all' || a.audience.includes('all') || a.audience.includes(role));
     const fromHub = (HUB.announcements || []).filter(fit);
     const audMap = { Everyone: 'all', Trainers: 'trainer', Operations: 'ops', TPOs: 'tpo' };
     const fromGh = (GH.data || []).filter(i => i.state === 'open' && i.labels.includes('announcement') && ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(i.assoc))

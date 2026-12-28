@@ -29,7 +29,7 @@ A single place for trainers, operations managers and Training and Placement Offi
 
 - `docs/` is the site, published by GitHub Pages through `.github/workflows/pages.yml`.
 - `docs/data/plan.js` (Tier 1) and `docs/data/plan-tier2.js` (Tier 2) are generated from the plan data in `src/` and `src/tier2/` by `node src/build-site.js`, so the site matches the PDFs and workbooks. The page loads only the chosen tier. The workflow regenerates both on every publish.
-- `docs/data/hub.json` holds announcements, the semester start date, holidays and events, contacts, RACI, service levels and meeting rhythm. Operations edits it on GitHub; the site updates after the workflow runs (about a minute).
+- `docs/data/hub.json` holds announcements, the semester start date, holidays and events, contacts, RACI, service levels and meeting rhythm. Operations edits it on GitHub (an announcement with `"tier": 1` or `"tier": 2` shows only in that tier); the site updates after the workflow runs (about a minute).
 - Requests and weekly reports are GitHub issues created from the forms in `.github/ISSUE_TEMPLATE/`. The workflow saves a snapshot of the issues to the site every 15 minutes and whenever an issue changes, so visitors do not hit GitHub's API limits.
 - The delivery tracker stores ticks in each trainer's browser, separately for each tier; trainers can export and import a backup.
 

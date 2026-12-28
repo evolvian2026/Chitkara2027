@@ -1,13 +1,37 @@
 {
-  "_readme": "Coordination content for the Training Hub. Operations can edit this file on GitHub (pencil icon); the site updates within a minute or two of the commit. Dates are YYYY-MM-DD. Audience values: all, trainer, ops, tpo.",
+  "_readme": "Coordination content for the Training Hub. Operations can edit this file on GitHub (pencil icon); the site updates within a minute or two of the commit. Dates are YYYY-MM-DD. Audience values: all, trainer, ops, tpo. Optional field tier (1 or 2) shows an announcement only in that plan tier; leave it out to show it in both.",
   "repo": "evolvian2026/Chitkara2027",
   "branch": "claude/pensive-brahmagupta-o9udtz",
   "semesterStart": "2027-01-18",
   "semesterStartNote": "Assumed first Monday of the semester (the schedule says mid-January). Change it here once the university confirms; every week date on the site moves with it.",
   "announcements": [
     {
+      "date": "2026-12-28",
+      "title": "Two plan tiers: Tier 1 and Tier 2",
+      "body": "After feedback from the TPO, the hub now has two plans. Tier 1 is the original plan, for students aiming at offers of ₹10 lakh CTC or more. Tier 2 is an easier plan for mass-recruiter and service-company hiring: same courses, hours and calendar, with foundation-level content, guided projects and company-format tests. Switch between them with Tier 1 | Tier 2 at the top of the page; every Tier 2 document is in Documents.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Tier 2: CSE 6th weekly load and focus",
+      "tier": 2,
+      "body": "Tier 2 CSE 6th runs the same 10 lectures a week (20 h): Advanced DSA 4, Advanced Full Stack 3 and Advanced System Design 3, plus AI Literacy in weeks 3–12. Advanced DSA revises the 4th-semester topics first and ends with service-company mock tests and mock interviews; System Design starts from how the web works.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Certification track (Tier 2)",
+      "tier": 2,
+      "body": "Tier 2 Linux (CSE 4th and CSE AIML 4th) prepares students for the optional LPI Linux Essentials 2.0 exam (010-200): 40 questions in 60 minutes, lifetime validity. Practice tests run in weeks 15 and 16; ready students book in June–July. RHCSA stays as the next step. See Certifications for the readiness gate and guide.",
+      "audience": ["all"],
+      "pinned": false
+    },
+    {
       "date": "2026-12-26",
       "title": "CSE 6th (2024 batch): new weekly load",
+      "tier": 1,
       "body": "CSE 6th now runs 10 lectures a week (20 h): Advanced DSA 4, Advanced Full Stack 3 and Advanced System Design 3, plus AI Literacy in weeks 3–12. Advanced DSA keeps its 10 weekly contests, mid-semester re-test and mock weeks; Advanced Full Stack keeps its 20-hour AWS module. The semester total is now 340 h. CSE 4th and CSE AIML 4th (2025 batch) are unchanged.",
       "audience": ["all"],
       "pinned": true
@@ -15,6 +39,7 @@
     {
       "date": "2026-12-26",
       "title": "CSE 4th: Backend stays at foundation level",
+      "tier": 1,
       "body": "Advanced back-end work with Node.js comes in the 5th semester, so the 4th-semester Backend course now covers foundations only: Node and Express, REST, MongoDB and SQL basics, JWT login, basic security, testing, Git and Swagger. The 12-hour AWS module stays (IAM, EC2, RDS, S3, CloudWatch) at an introductory level. Redis, WebSockets, load balancing and containers on AWS move out; hours are unchanged.",
       "audience": ["all"],
       "pinned": true
@@ -22,6 +47,7 @@
     {
       "date": "2026-12-26",
       "title": "CSE 6th: Advanced System Design replaces Cloud Computing",
+      "tier": 1,
       "body": "At the university's request, Cloud Computing (AWS) is no longer a separate CSE 6th course. Advanced System Design takes its three weekly lectures: distributed data, event streaming, resilience, observability and design interviews, at an advanced level. AWS deployment stays inside Backend Engineering and Advanced Full Stack.",
       "audience": ["all"],
       "pinned": true
@@ -50,6 +76,7 @@
     {
       "date": "2026-12-16",
       "title": "Certification tracks",
+      "tier": 1,
       "body": "CSE 4th and CSE AIML 4th Linux offers an optional RHCSA (EX200) track, with mock practicals in weeks 14 and 16.",
       "audience": ["all"],
       "pinned": false
