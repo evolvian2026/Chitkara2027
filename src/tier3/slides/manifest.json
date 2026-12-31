@@ -990,6 +990,172 @@
     23,
     24
    ]
+  },
+  {
+   "key": "dsa4-w13",
+   "course": "dsa4",
+   "week": 13,
+   "title": "Balanced trees and binary heaps",
+   "slides": 57,
+   "file": "Tier 3 slides/Week 13 - Data Structures - Balanced trees and binary heaps (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w13.pptx",
+   "sessions": [
+    47,
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "key": "linux4-w13",
+   "course": "linux4",
+   "week": 13,
+   "title": "Debugging scripts, disks and file systems",
+   "slides": 45,
+   "file": "Tier 3 slides/Week 13 - Linux Administration - Debugging scripts, disks and file systems (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w13.pptx",
+   "sessions": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "key": "ml4-w13",
+   "course": "ml4",
+   "week": 13,
+   "title": "Dimensionality reduction: PCA, t-SNE and UMAP",
+   "slides": 47,
+   "file": "Tier 3 slides/Week 13 - Machine Learning - Dimensionality reduction PCA, t-SNE and UMAP (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w13.pptx",
+   "sessions": [
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "key": "advdsa6-w13",
+   "course": "advdsa6",
+   "week": 13,
+   "title": "Negative weights, all pairs and weak points",
+   "slides": 39,
+   "file": "Tier 3 slides/Week 13 - Advanced Data Structures - Negative weights, all pairs and weak points (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w13.pptx",
+   "sessions": [
+    25,
+    26
+   ]
+  },
+  {
+   "key": "mern6-w13",
+   "course": "mern6",
+   "week": 13,
+   "title": "Caching, background jobs and logging",
+   "slides": 45,
+   "file": "Tier 3 slides/Week 13 - Full Stack Engineering - Caching, background jobs and logging (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w13.pptx",
+   "sessions": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "key": "asd6-w13",
+   "course": "asd6",
+   "week": 13,
+   "title": "Shipping safely and building with LLMs",
+   "slides": 49,
+   "file": "Tier 3 slides/Week 13 - Advanced System Design - Shipping safely and building with LLMs (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w13.pptx",
+   "sessions": [
+    25,
+    26
+   ]
+  },
+  {
+   "key": "dsa4-w14",
+   "course": "dsa4",
+   "week": 14,
+   "title": "Priority queues, graphs and BFS",
+   "slides": 54,
+   "file": "Tier 3 slides/Week 14 - Data Structures - Priority queues, graphs and BFS (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w14.pptx",
+   "sessions": [
+    51,
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "key": "linux4-w14",
+   "course": "linux4",
+   "week": 14,
+   "title": "LVM, storage assessment and networking",
+   "slides": 50,
+   "file": "Tier 3 slides/Week 14 - Linux Administration - LVM, storage assessment and networking (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w14.pptx",
+   "sessions": [
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "key": "ml4-w14",
+   "course": "ml4",
+   "week": 14,
+   "title": "Clustering and anomaly detection",
+   "slides": 54,
+   "file": "Tier 3 slides/Week 14 - Machine Learning - Clustering and anomaly detection (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w14.pptx",
+   "sessions": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "key": "advdsa6-w14",
+   "course": "advdsa6",
+   "week": 14,
+   "title": "SCC, Euler paths and network flow",
+   "slides": 51,
+   "file": "Tier 3 slides/Week 14 - Advanced Data Structures - SCC, Euler paths and network flow (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w14.pptx",
+   "sessions": [
+    27,
+    28
+   ]
+  },
+  {
+   "key": "mern6-w14",
+   "course": "mern6",
+   "week": 14,
+   "title": "Docker, Compose and microservices",
+   "slides": 58,
+   "file": "Tier 3 slides/Week 14 - Full Stack Engineering - Docker, Compose and microservices (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w14.pptx",
+   "sessions": [
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "key": "asd6-w14",
+   "course": "asd6",
+   "week": 14,
+   "title": "Case studies: timelines, rides and peak-hour orders",
+   "slides": 54,
+   "file": "Tier 3 slides/Week 14 - Advanced System Design - Case studies timelines, rides and peak-hour orders (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w14.pptx",
+   "sessions": [
+    27,
+    28
+   ]
   }
  ]
 }
