@@ -658,6 +658,172 @@
     15,
     16
    ]
+  },
+  {
+   "key": "dsa4-w9",
+   "course": "dsa4",
+   "week": 9,
+   "title": "Stacks and expression evaluation",
+   "slides": 37,
+   "file": "Tier 3 slides/Week 09 - Data Structures - Stacks and expression evaluation (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w09.pptx",
+   "sessions": [
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "key": "linux4-w9",
+   "course": "linux4",
+   "week": 9,
+   "title": "First shell scripts",
+   "slides": 35,
+   "file": "Tier 3 slides/Week 09 - Linux Administration - First shell scripts (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w09.pptx",
+   "sessions": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "key": "ml4-w9",
+   "course": "ml4",
+   "week": 9,
+   "title": "Kernels and decision trees",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 09 - Machine Learning - Kernels and decision trees (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w09.pptx",
+   "sessions": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "key": "advdsa6-w9",
+   "course": "advdsa6",
+   "week": 9,
+   "title": "BFS, DFS and cycle detection",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 09 - Advanced Data Structures - BFS, DFS and cycle detection (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w09.pptx",
+   "sessions": [
+    17,
+    18
+   ]
+  },
+  {
+   "key": "mern6-w9",
+   "course": "mern6",
+   "week": 9,
+   "title": "Full-stack integration and auth",
+   "slides": 41,
+   "file": "Tier 3 slides/Week 09 - Full Stack Engineering - Full-stack integration and auth (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w09.pptx",
+   "sessions": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "key": "asd6-w9",
+   "course": "asd6",
+   "week": 9,
+   "title": "API styles, rate limits and real-time",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 09 - Advanced System Design - API styles, rate limits and real-time (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w09.pptx",
+   "sessions": [
+    17,
+    18
+   ]
+  },
+  {
+   "key": "dsa4-w10",
+   "course": "dsa4",
+   "week": 10,
+   "title": "Monotonic stacks, queues and deques",
+   "slides": 42,
+   "file": "Tier 3 slides/Week 10 - Data Structures - Monotonic stacks, queues and deques (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w10.pptx",
+   "sessions": [
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "key": "linux4-w10",
+   "course": "linux4",
+   "week": 10,
+   "title": "Decision making in scripts",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 10 - Linux Administration - Decision making in scripts (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w10.pptx",
+   "sessions": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "key": "ml4-w10",
+   "course": "ml4",
+   "week": 10,
+   "title": "Ensembles: forests and boosting",
+   "slides": 37,
+   "file": "Tier 3 slides/Week 10 - Machine Learning - Ensembles forests and boosting (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w10.pptx",
+   "sessions": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "key": "advdsa6-w10",
+   "course": "advdsa6",
+   "week": 10,
+   "title": "Bipartite graphs and topological sort",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 10 - Advanced Data Structures - Bipartite graphs and topological sort (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w10.pptx",
+   "sessions": [
+    19,
+    20
+   ]
+  },
+  {
+   "key": "mern6-w10",
+   "course": "mern6",
+   "week": 10,
+   "title": "Full-stack CRUD, errors and uploads",
+   "slides": 43,
+   "file": "Tier 3 slides/Week 10 - Full Stack Engineering - Full-stack CRUD, errors and uploads (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w10.pptx",
+   "sessions": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "key": "asd6-w10",
+   "course": "asd6",
+   "week": 10,
+   "title": "Queues, microservices and resilience",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 10 - Advanced System Design - Queues, microservices and resilience (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w10.pptx",
+   "sessions": [
+    19,
+    20
+   ]
   }
  ]
 }
