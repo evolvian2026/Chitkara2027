@@ -167,4 +167,7 @@ module.exports = {
   hero: (course, acc) => png(HERO[course]('#' + acc.replace('#', '')), 1100),
   spot: (name, acc) => png(SPOT[name]('#' + acc.replace('#', '')), 700),
   mix,
+  // raw SVG, for the Tier 3 notes PDFs (vector, no rasterising)
+  heroSvg: (course, acc) => HERO[course]('#' + acc.replace('#', '')),
+  spotSvg: (name, acc) => SPOT[name]('#' + acc.replace('#', '')),
 };
