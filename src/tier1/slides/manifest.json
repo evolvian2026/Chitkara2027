@@ -659,6 +659,234 @@
     4
    ],
    "cover": "session S4"
+  },
+  {
+   "key": "dsa4-w7",
+   "course": "dsa4",
+   "week": 7,
+   "title": "Linked lists",
+   "slides": 40,
+   "file": "Tier 1 slides/Week 07 - Data Structures and Algorithms - Linked lists (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w07.pptx",
+   "sessions": [
+    31,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "key": "backend4-w7",
+   "course": "backend4",
+   "week": 7,
+   "title": "SQL with PostgreSQL",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 07 - Backend Engineering - SQL with PostgreSQL (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w07.pptx",
+   "sessions": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "key": "linux4-w7",
+   "course": "linux4",
+   "week": 7,
+   "title": "Local storage",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 07 - Linux - Local storage (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w07.pptx",
+   "sessions": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "key": "ml4-w7",
+   "course": "ml4",
+   "week": 7,
+   "title": "KNN, Naive Bayes and trees",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 07 - Machine Learning - KNN, Naive Bayes and trees (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w07.pptx",
+   "sessions": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "key": "advdsa6-w7",
+   "course": "advdsa6",
+   "week": 7,
+   "title": "Heaps and greedy",
+   "slides": 39,
+   "file": "Tier 1 slides/Week 07 - Advanced DSA - Heaps and greedy (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w07.pptx",
+   "sessions": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "key": "mern6-w7",
+   "course": "mern6",
+   "week": 7,
+   "title": "Auth and security",
+   "slides": 36,
+   "file": "Tier 1 slides/Week 07 - Advanced Full Stack - Auth and security (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w07.pptx",
+   "sessions": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "key": "asd6-w7",
+   "course": "asd6",
+   "week": 7,
+   "title": "Event streaming",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 07 - Advanced System Design - Event streaming (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w07.pptx",
+   "sessions": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "key": "ailit-w7",
+   "course": "ailit",
+   "week": 7,
+   "title": "AI-assisted coding II",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 07 - AI Literacy - AI-assisted coding II (Tier 1).pptx",
+   "href": "files/slides/t1-ailit-w07.pptx",
+   "sessions": [
+    5
+   ],
+   "cover": "session S5"
+  },
+  {
+   "key": "dsa4-w8",
+   "course": "dsa4",
+   "week": 8,
+   "title": "Stacks and queues",
+   "slides": 38,
+   "file": "Tier 1 slides/Week 08 - Data Structures and Algorithms - Stacks and queues (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w08.pptx",
+   "sessions": [
+    36,
+    37,
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "key": "backend4-w8",
+   "course": "backend4",
+   "week": 8,
+   "title": "Authentication",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 08 - Backend Engineering - Authentication (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w08.pptx",
+   "sessions": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "key": "linux4-w8",
+   "course": "linux4",
+   "week": 8,
+   "title": "Scripting I",
+   "slides": 36,
+   "file": "Tier 1 slides/Week 08 - Linux - Scripting I (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w08.pptx",
+   "sessions": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "key": "ml4-w8",
+   "course": "ml4",
+   "week": 8,
+   "title": "Ensembles",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 08 - Machine Learning - Ensembles (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w08.pptx",
+   "sessions": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "key": "advdsa6-w8",
+   "course": "advdsa6",
+   "week": 8,
+   "title": "Graphs, applied",
+   "slides": 47,
+   "file": "Tier 1 slides/Week 08 - Advanced DSA - Graphs, applied (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w08.pptx",
+   "sessions": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "key": "mern6-w8",
+   "course": "mern6",
+   "week": 8,
+   "title": "Payments, Milestone 1 and DynamoDB",
+   "slides": 39,
+   "file": "Tier 1 slides/Week 08 - Advanced Full Stack - Payments, Milestone 1 and DynamoDB (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w08.pptx",
+   "sessions": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "key": "asd6-w8",
+   "course": "asd6",
+   "week": 8,
+   "title": "Caching at scale",
+   "slides": 39,
+   "file": "Tier 1 slides/Week 08 - Advanced System Design - Caching at scale (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w08.pptx",
+   "sessions": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "key": "ailit-w8",
+   "course": "ailit",
+   "week": 8,
+   "title": "AI-assisted coding III",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 08 - AI Literacy - AI-assisted coding III (Tier 1).pptx",
+   "href": "files/slides/t1-ailit-w08.pptx",
+   "sessions": [
+    6
+   ],
+   "cover": "session S6"
   }
  ]
 }

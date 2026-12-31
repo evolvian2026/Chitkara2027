@@ -41,7 +41,7 @@ function lecturesFor(id, week) {
   }
   let n = 0;
   const out = [];
-  DAILY.lectures[id].forEach((wk, wi) => wk.forEach((l, j) => { n++; if (wi === week - 1) out.push({ n, t: l[0], cov: l[1], prac: l[2] === '-' ? 'Take the diagnostic; course briefing' : l[2], ref: '' }); }));
+  DAILY.lectures[id].forEach((wk, wi) => wk.forEach((l, j) => { n++; if (wi === week - 1) out.push({ n, t: l[0], cov: l[1], prac: l[2] === '-' ? (week === 1 ? 'Take the diagnostic; course briefing' : 'Timed assessment; no separate practice') : l[2], ref: '' }); }));
   return out;
 }
 
