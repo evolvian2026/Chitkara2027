@@ -1156,6 +1156,164 @@
     27,
     28
    ]
+  },
+  {
+   "key": "dsa4-w15",
+   "course": "dsa4",
+   "week": 15,
+   "title": "DFS, spanning trees, Dijkstra and hashing",
+   "slides": 59,
+   "file": "Tier 3 slides/Week 15 - Data Structures - DFS, spanning trees, Dijkstra and hashing (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w15.pptx",
+   "sessions": [
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "key": "linux4-w15",
+   "course": "linux4",
+   "week": 15,
+   "title": "SSH, assessment 14, logs and backup",
+   "slides": 58,
+   "file": "Tier 3 slides/Week 15 - Linux Administration - SSH, assessment 14, logs and backup (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w15.pptx",
+   "sessions": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "key": "ml4-w15",
+   "course": "ml4",
+   "week": 15,
+   "title": "Responsible ML, Lab 17 and MLOps",
+   "slides": 62,
+   "file": "Tier 3 slides/Week 15 - Machine Learning - Responsible ML, Lab 17 and MLOps (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w15.pptx",
+   "sessions": [
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "key": "advdsa6-w15",
+   "course": "advdsa6",
+   "week": 15,
+   "title": "Trees and graphs in industry",
+   "slides": 46,
+   "file": "Tier 3 slides/Week 15 - Advanced Data Structures - Trees and graphs in industry (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w15.pptx",
+   "sessions": [
+    29
+   ]
+  },
+  {
+   "key": "mern6-w15",
+   "course": "mern6",
+   "week": 15,
+   "title": "CI/CD and cloud deployment",
+   "slides": 53,
+   "file": "Tier 3 slides/Week 15 - Full Stack Engineering - CICD and cloud deployment (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w15.pptx",
+   "sessions": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "key": "asd6-w15",
+   "course": "asd6",
+   "week": 15,
+   "title": "Spikes, waiting rooms, tenants and outages",
+   "slides": 41,
+   "file": "Tier 3 slides/Week 15 - Advanced System Design - Spikes, waiting rooms, tenants and outages (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w15.pptx",
+   "sessions": [
+    29
+   ]
+  },
+  {
+   "key": "dsa4-w16",
+   "course": "dsa4",
+   "week": 16,
+   "title": "Open addressing, HashMap and Module 2 review",
+   "slides": 54,
+   "file": "Tier 3 slides/Week 16 - Data Structures - Open addressing, HashMap and Module 2 review (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w16.pptx",
+   "sessions": [
+    58,
+    59,
+    60
+   ]
+  },
+  {
+   "key": "linux4-w16",
+   "course": "linux4",
+   "week": 16,
+   "title": "Security, troubleshooting and the toolkit",
+   "slides": 44,
+   "file": "Tier 3 slides/Week 16 - Linux Administration - Security, troubleshooting and the toolkit (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w16.pptx",
+   "sessions": [
+    44,
+    45
+   ]
+  },
+  {
+   "key": "ml4-w16",
+   "course": "ml4",
+   "week": 16,
+   "title": "Monitoring, LLMs, Lab 18 and Power BI",
+   "slides": 52,
+   "file": "Tier 3 slides/Week 16 - Machine Learning - Monitoring, LLMs, Lab 18 and Power BI (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w16.pptx",
+   "sessions": [
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "key": "advdsa6-w16",
+   "course": "advdsa6",
+   "week": 16,
+   "title": "Course review and the mini project",
+   "slides": 38,
+   "file": "Tier 3 slides/Week 16 - Advanced Data Structures - Course review and the mini project (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w16.pptx",
+   "sessions": [
+    30
+   ]
+  },
+  {
+   "key": "mern6-w16",
+   "course": "mern6",
+   "week": 16,
+   "title": "Capstone review and interview preparation",
+   "slides": 50,
+   "file": "Tier 3 slides/Week 16 - Full Stack Engineering - Capstone review and interview preparation (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w16.pptx",
+   "sessions": [
+    44,
+    45
+   ]
+  },
+  {
+   "key": "asd6-w16",
+   "course": "asd6",
+   "week": 16,
+   "title": "Capstone defence and mock interviews",
+   "slides": 41,
+   "file": "Tier 3 slides/Week 16 - Advanced System Design - Capstone defence and mock interviews (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w16.pptx",
+   "sessions": [
+    30
+   ]
   }
  ]
 }
