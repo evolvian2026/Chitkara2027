@@ -133,6 +133,7 @@ class Deck {
     this.tier = meta.tier || 3;
     this.unit = meta.unit || 'Session';
     this.abbr = meta.abbr || 'S';
+    this.hoursEach = meta.hoursEach || 2; // class hours per session (Tier 3 and most Tier 1 decks: 2)
     const acc = meta.course.accent;
     this.THEME = {
       name: `Tier ${this.tier} ${meta.course.short}`, headFontFace: FONT, bodyFontFace: FONT,
@@ -245,7 +246,7 @@ class Deck {
     this.text(s, [{ t: `${m.course.short.toUpperCase()}  ·  TIER ${this.tier}  ·  WEEK ${m.week}`, b: true, color: this.C.accent1 }], M, 1.2, 6.0, 0.45, { size: 14, where: 'kicker' });
     this.text(s, [{ t: `Week ${m.week}: ${m.weekTitle}`, b: true, color: 'FFFFFF' }], M, 1.75, 6.0, 2.0, { max: 44, min: 32, where: 'cover title', gap: 0.1 });
     this.text(s, [{ t: m.course.name, color: 'CBD5E1' }], M, 3.85, 6.0, 0.9, { max: 22, min: 16, where: 'cover subtitle' });
-    const facts = [[`${m.sessions.length}`, this.unit.toLowerCase() + (m.sessions.length === 1 ? '' : 's')], [`${m.sessions.length * 2} h`, 'of class time'], [m.dates, '2027']];
+    const facts = [[`${m.sessions.length}`, this.unit.toLowerCase() + (m.sessions.length === 1 ? '' : 's')], [`${m.sessions.length * this.hoursEach} h`, 'of class time'], [m.dates, '2027']];
     facts.forEach(([v, l], i) => {
       const x = M + i * 2.02;
       this.rect(s, x, 5.0, 1.86, 1.1, { fill: '1E293B', r: 0.14, name: 'fact card' });
@@ -270,7 +271,7 @@ class Deck {
       this.rect(s, x, y, w, h, { fill: this.C.background2, r: 0.16, name: 'session card' });
       s.addShape(this.pres.shapes.OVAL, { x: x + 0.25, y: y + by, w: bd, h: bd, fill: { color: this.C.accent1 }, line: { type: 'none' } });
       this.text(s, [{ t: `${this.abbr}${se.n}`, b: true, color: 'FFFFFF' }], x + 0.25, y + by, bd, bd, { size: two ? 13 : 15, align: 'center', valign: 'middle', register: false, where: 'session badge' });
-      this.text(s, [{ t: `${this.unit} ${se.n} · 2 hours`, color: this.C.accent6 }], x + 0.25 + bd + 0.13, y + by + (bd - 0.5) / 2, w - bd - 0.55, 0.5, { size: 12, register: false, where: 'session label', valign: 'middle' });
+      this.text(s, [{ t: `${this.unit} ${se.n} · ${this.hoursEach} hour${this.hoursEach === 1 ? '' : 's'}`, color: this.C.accent6 }], x + 0.25 + bd + 0.13, y + by + (bd - 0.5) / 2, w - bd - 0.55, 0.5, { size: 12, register: false, where: 'session label', valign: 'middle' });
       const tp = [{ t: se.t, b: true }], tw = w - 0.5;
       const tpt = fitSize(tp, tw, two ? 0.75 : 1.1, two ? 17 : 20, two ? 13 : 14, `session title on ${s._label}`, { gap: 0.1 });
       const tth = blockHeight(tp, tpt, (tw - 0.11) * 0.96) + (two ? 0.1 : 0.15);

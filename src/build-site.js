@@ -65,7 +65,7 @@ function buildPlan({ weekly, daily, capCourses, docs, tier, slides, notes }) {
       const href = `${d.href}?v=${hashOf(from)}`, size = fs.statSync(from).size;
       const c = courses.find(x => x.id === d.course);
       (c.slides = c.slides || []).push({ w: d.week, t: d.title, n: d.slides, href, size });
-      files.push({ href, title: `${c.short} · Week ${d.week}: ${d.title}`, desc: `${d.slides} slides for ${tier === 3 ? 'sessions' : 'lectures'} ${d.sessions.join(', ')}.`, group: 'Weekly slides', size, type: 'PPTX' });
+      files.push({ href, title: `${c.short} · Week ${d.week}: ${d.title}`, desc: `${d.slides} slides for ${d.cover || `${tier === 3 ? 'sessions' : 'lectures'} ${d.sessions.join(', ')}`}.`, group: 'Weekly slides', size, type: 'PPTX' });
     }
   }
 

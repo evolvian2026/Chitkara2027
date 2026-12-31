@@ -201,6 +201,236 @@
     5,
     6
    ]
+  },
+  {
+   "key": "dsa4-w3",
+   "course": "dsa4",
+   "week": 3,
+   "title": "Strings and hashing",
+   "slides": 38,
+   "file": "Tier 1 slides/Week 03 - Data Structures and Algorithms - Strings and hashing (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w03.pptx",
+   "sessions": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "key": "backend4-w3",
+   "course": "backend4",
+   "week": 3,
+   "title": "HTTP and REST",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 03 - Backend Engineering - HTTP and REST (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w03.pptx",
+   "sessions": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "linux4-w3",
+   "course": "linux4",
+   "week": 3,
+   "title": "Users and permissions",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 03 - Linux - Users and permissions (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w03.pptx",
+   "sessions": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "ml4-w3",
+   "course": "ml4",
+   "week": 3,
+   "title": "Statistics and SQL for data",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 03 - Machine Learning - Statistics and SQL for data (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w03.pptx",
+   "sessions": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "advdsa6-w3",
+   "course": "advdsa6",
+   "week": 3,
+   "title": "Hashing, pointers and windows",
+   "slides": 34,
+   "file": "Tier 1 slides/Week 03 - Advanced DSA - Hashing, pointers and windows (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w03.pptx",
+   "sessions": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "mern6-w3",
+   "course": "mern6",
+   "week": 3,
+   "title": "React, advanced",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 03 - Advanced Full Stack - React, advanced (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w03.pptx",
+   "sessions": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "asd6-w3",
+   "course": "asd6",
+   "week": 3,
+   "title": "Replication",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 03 - Advanced System Design - Replication (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w03.pptx",
+   "sessions": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "key": "ailit-w3",
+   "course": "ailit",
+   "week": 3,
+   "title": "How LLMs work and fail",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 03 - AI Literacy - How LLMs work and fail (Tier 1).pptx",
+   "href": "files/slides/t1-ailit-w03.pptx",
+   "sessions": [
+    1,
+    2
+   ],
+   "cover": "session S1"
+  },
+  {
+   "key": "dsa4-w4",
+   "course": "dsa4",
+   "week": 4,
+   "title": "Two pointers and sliding windows",
+   "slides": 42,
+   "file": "Tier 1 slides/Week 04 - Data Structures and Algorithms - Two pointers and sliding windows (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w04.pptx",
+   "sessions": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "key": "backend4-w4",
+   "course": "backend4",
+   "week": 4,
+   "title": "Express basics",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 04 - Backend Engineering - Express basics (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w04.pptx",
+   "sessions": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "linux4-w4",
+   "course": "linux4",
+   "week": 4,
+   "title": "Text processing",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 04 - Linux - Text processing (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w04.pptx",
+   "sessions": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "ml4-w4",
+   "course": "ml4",
+   "week": 4,
+   "title": "ML workflow and linear regression",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 04 - Machine Learning - ML workflow and linear regression (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w04.pptx",
+   "sessions": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "advdsa6-w4",
+   "course": "advdsa6",
+   "week": 4,
+   "title": "Binary search and intervals",
+   "slides": 34,
+   "file": "Tier 1 slides/Week 04 - Advanced DSA - Binary search and intervals (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w04.pptx",
+   "sessions": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "key": "mern6-w4",
+   "course": "mern6",
+   "week": 4,
+   "title": "Routing, forms and data fetching",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 04 - Advanced Full Stack - Routing, forms and data fetching (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w04.pptx",
+   "sessions": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "asd6-w4",
+   "course": "asd6",
+   "week": 4,
+   "title": "Partitioning",
+   "slides": 34,
+   "file": "Tier 1 slides/Week 04 - Advanced System Design - Partitioning (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w04.pptx",
+   "sessions": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "ailit-w4",
+   "course": "ailit",
+   "week": 4,
+   "title": "Prompt engineering I",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 04 - AI Literacy - Prompt engineering I (Tier 1).pptx",
+   "href": "files/slides/t1-ailit-w04.pptx",
+   "sessions": [
+    1,
+    2
+   ],
+   "cover": "session S2"
   }
  ]
 }

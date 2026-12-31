@@ -34,7 +34,10 @@ function weekDates(w) {
 function lecturesFor(id, week) {
   if (id === 'ailit') {
     // numbered in plan order, as the hub lists them; weeks 3 and 4 have two parts each
-    return DAILY.aiLitSessions.map((s, i) => ({ n: i + 1, w: s.w, t: s.topic, cov: s.cov, prac: s.prac, ref: s.s2h })).filter(s => s.w === week);
+    // one 2-hour session a week (S1 to S10, as the hub lists them); weeks 3 and 4 teach theirs in two 1-hour parts
+    const wk = DAILY.aiLitSessions.filter(s => s.w === week);
+    if (wk.length > 1) return wk.map((s, i) => ({ n: i + 1, w: s.w, t: s.topic, cov: s.cov, prac: s.prac, ref: `Session ${s.s2h}` }));
+    return wk.map(s => ({ n: Number(s.s2h.slice(1)), w: s.w, t: s.topic, cov: s.cov, prac: s.prac, ref: '' }));
   }
   let n = 0;
   const out = [];
@@ -63,8 +66,9 @@ async function buildOne(key) {
   const deck = new Deck({
     course: { id, name: NAMES[id], short: SHORT[id], accent: ACCENT[id], programs: PROG[id], hero: id === 'linux4' ? 'linuxRhel' : id },
     week, weekTitle, dates: weekDates(week), sessions, check: info.check, hub: HUB_URL,
-    tier: 1, unit: ail ? 'Session' : 'Lecture', abbr: ail ? 'S' : 'L',
-    agendaNote: ail ? 'One 2-hour block this week, taught in two parts.' : `Every lecture is 2 hours: about 40 minutes of teaching, then guided practice.`,
+    tier: 1, unit: ail ? (sessions.length > 1 ? 'Part' : 'Session') : 'Lecture', abbr: ail ? (sessions.length > 1 ? 'P' : 'S') : 'L',
+    hoursEach: ail && sessions.length > 1 ? 1 : 2,
+    agendaNote: ail ? (sessions.length > 1 ? `One 2-hour session this week (${sessions[0].ref}), taught in two 1-hour parts.` : 'One 2-hour session this week, hands-on with your own project.') : `Every lecture is 2 hours: about 40 minutes of teaching, then guided practice.`,
     closingText: `These slides follow the Tier 1 plan in the Training Hub: ${NAMES[id]}, week ${week}. The daily ${ail ? 'session' : 'lecture'} plan there has every topic, practice task and stretch task.`,
   });
   await deck.titleSlide();
@@ -90,7 +94,7 @@ async function buildOne(key) {
   if (n < 30) throw new Error(`${key} has only ${n} slides; at least 30 are needed`);
   const hubName = `t1-${id}-w${String(week).padStart(2, '0')}.pptx`;
   fs.copyFileSync(file, path.join(HUB, hubName));
-  return { key, course: id, week, title: weekTitle, slides: n, file: path.relative(ROOT, file), href: `files/slides/${hubName}`, sessions: sessions.map(s => s.n) };
+  return { key, course: id, week, title: weekTitle, slides: n, file: path.relative(ROOT, file), href: `files/slides/${hubName}`, sessions: sessions.map(s => s.n), ...(ail ? { cover: `session ${sessions[0].ref ? sessions[0].ref.replace('Session ', '') : 'S' + sessions[0].n}` } : {}) };
 }
 
 (async () => {
