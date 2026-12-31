@@ -1,4 +1,4 @@
-// Slide engine for the Tier 3 weekly decks (pptxgenjs).
+// Slide engine for the weekly decks (pptxgenjs), shared by Tier 3 and Tier 1 (src/tier1/slides).
 // Every text box is measured with Calibri metrics (calibri-widths.json, taken from Carlito, which has the same widths)
 // and given the largest font size that fits. If text cannot fit at the minimum readable size, the build fails with
 // a message naming the slide, so a deck never ships with cut-off or overflowing text. Each slide's blocks are also
@@ -129,9 +129,13 @@ function highlight(line, lang) {
 class Deck {
   constructor(meta) {
     this.meta = meta; // {course:{id,name,short,accent,programs}, week, weekTitle, dates, sessions:[{n,t,ref,cov,prac}], hub}
+    // Wording that differs between tiers; the defaults are the Tier 3 decks'. Tier 1 passes tier 1 and unit 'Lecture'.
+    this.tier = meta.tier || 3;
+    this.unit = meta.unit || 'Session';
+    this.abbr = meta.abbr || 'S';
     const acc = meta.course.accent;
     this.THEME = {
-      name: `Tier 3 ${meta.course.short}`, headFontFace: FONT, bodyFontFace: FONT,
+      name: `Tier ${this.tier} ${meta.course.short}`, headFontFace: FONT, bodyFontFace: FONT,
       colors: { dk1: '1E293B', lt1: 'FFFFFF', dk2: '0F172A', lt2: 'F1F5F9', accent1: acc, accent2: '0EA5E9', accent3: '10B981', accent4: 'EF4444', accent5: 'F59E0B', accent6: '64748B', hlink: acc, folHlink: '7C3AED' },
     };
     this.HEX = { text: '1E293B', muted: '64748B', light: 'CBD5E1', dark: '0F172A', tint: 'F1F5F9', acc, good: '10B981', bad: 'EF4444', warn: 'F59E0B', sky: '0EA5E9', border: 'E2E8F0', accSoft: ART.mix('#' + acc, '#FFFFFF', 0.88).slice(1), accMid: ART.mix('#' + acc, '#FFFFFF', 0.55).slice(1) };
@@ -139,7 +143,7 @@ class Deck {
     p.layout = 'LAYOUT_WIDE';
     p.author = 'Hitbullseye';
     p.company = 'Hitbullseye';
-    p.title = `${meta.course.name}: Week ${meta.week} (Tier 3)`;
+    p.title = `${meta.course.name}: Week ${meta.week} (Tier ${this.tier})`;
     p.subject = `Week ${meta.week}: ${meta.weekTitle}`;
     p.theme = { headFontFace: FONT, bodyFontFace: FONT };
     this.C = p.SchemeColor;
@@ -151,7 +155,7 @@ class Deck {
 
   defineLayouts() {
     const p = this.pres, C = this.C, H = this.HEX;
-    const footer = `${this.meta.course.short} · Week ${this.meta.week} · Tier 3 · Hitbullseye × Chitkara University`.replace(/&/g, 'and');
+    const footer = `${this.meta.course.short} · Week ${this.meta.week} · Tier ${this.tier} · Hitbullseye × Chitkara University`.replace(/&/g, 'and');
     const titlePh = (color) => ({ placeholder: { options: { name: 'title', type: 'title', x: M, y: TITLE_Y, w: CW, h: TITLE_H, fontFace: FONT, fontSize: 34, bold: true, color, valign: 'middle', align: 'left', margin: 0 }, text: '' } });
     const foot = (color) => [
       { text: { text: footer, options: { x: M, y: 7.02, w: 9, h: 0.3, fontFace: FONT, fontSize: 10, color, margin: 0 } } },
@@ -237,11 +241,11 @@ class Deck {
   // ===================== slide types =====================
   async titleSlide() {
     const m = this.meta, s = this.newSlide('T3_DARK', 'Introduction');
-    s.addImage({ data: await ART.hero(m.course.id, m.course.accent), x: 6.9, y: 0, w: SW - 6.9, h: SH, altText: `Illustration for ${m.course.name}`, objectName: 'cover art' });
-    this.text(s, [{ t: `${m.course.short.toUpperCase()}  ·  TIER 3  ·  WEEK ${m.week}`, b: true, color: this.C.accent1 }], M, 1.2, 6.0, 0.45, { size: 14, where: 'kicker' });
+    s.addImage({ data: await ART.hero(m.course.hero || m.course.id, m.course.accent), x: 6.9, y: 0, w: SW - 6.9, h: SH, altText: `Illustration for ${m.course.name}`, objectName: 'cover art' });
+    this.text(s, [{ t: `${m.course.short.toUpperCase()}  ·  TIER ${this.tier}  ·  WEEK ${m.week}`, b: true, color: this.C.accent1 }], M, 1.2, 6.0, 0.45, { size: 14, where: 'kicker' });
     this.text(s, [{ t: `Week ${m.week}: ${m.weekTitle}`, b: true, color: 'FFFFFF' }], M, 1.75, 6.0, 2.0, { max: 44, min: 32, where: 'cover title', gap: 0.1 });
     this.text(s, [{ t: m.course.name, color: 'CBD5E1' }], M, 3.85, 6.0, 0.9, { max: 22, min: 16, where: 'cover subtitle' });
-    const facts = [[`${m.sessions.length}`, m.sessions.length === 1 ? 'session' : 'sessions'], [`${m.sessions.length * 2} h`, 'of class time'], [m.dates, '2027']];
+    const facts = [[`${m.sessions.length}`, this.unit.toLowerCase() + (m.sessions.length === 1 ? '' : 's')], [`${m.sessions.length * 2} h`, 'of class time'], [m.dates, '2027']];
     facts.forEach(([v, l], i) => {
       const x = M + i * 2.02;
       this.rect(s, x, 5.0, 1.86, 1.1, { fill: '1E293B', r: 0.14, name: 'fact card' });
@@ -250,29 +254,32 @@ class Deck {
     });
     this.block(s, 'facts', M, 5.0, 5.9, 1.1);
     this.text(s, [{ t: `Hitbullseye × Chitkara University · ${m.course.programs}`, color: '94A3B8' }], M, 6.35, 6.0, 0.4, { size: 12, where: 'cover footer' });
-    this.notes(s, `Week ${m.week} of ${m.course.name}. Sessions this week: ${m.sessions.map(x => `S${x.n} ${x.t}`).join('; ')}. The slides follow the Tier 3 plan in the Training Hub.`);
+    this.notes(s, `Week ${m.week} of ${m.course.name}. ${this.unit}s this week: ${m.sessions.map(x => `${this.abbr}${x.n} ${x.t}`).join('; ')}. The slides follow the Tier ${this.tier} plan in the Training Hub.`);
     this.checkSlide(s);
   }
 
   async agenda() {
     const m = this.meta, s = this.newSlide('T3_CONTENT', 'Introduction', 'This week at a glance');
     const n = m.sessions.length, cols = n <= 4 ? n : Math.ceil(n / 2), rows = n <= 4 ? 1 : 2;
-    const gap = 0.3, w = (CW - gap * (cols - 1)) / cols, top = CT + 0.15, h = rows === 1 ? 3.6 : 2.4;
+    // one row (up to 4 cards) keeps the original sizes; two rows (5 or more) use a compact card
+    const two = rows === 2;
+    const gap = two ? 0.25 : 0.3, w = (CW - gap * (cols - 1)) / cols, top = CT + 0.15, h = two ? (CB - 0.55 - top - gap) / 2 : 3.6;
+    const bd = two ? 0.5 : 0.62, by = two ? 0.2 : 0.25, ty = two ? 0.85 : 1.05;
     for (let i = 0; i < n; i++) {
       const se = m.sessions[i], r = Math.floor(i / cols), c = i % cols, x = M + c * (w + gap), y = top + r * (h + gap);
       this.rect(s, x, y, w, h, { fill: this.C.background2, r: 0.16, name: 'session card' });
-      s.addShape(this.pres.shapes.OVAL, { x: x + 0.25, y: y + 0.25, w: 0.62, h: 0.62, fill: { color: this.C.accent1 }, line: { type: 'none' } });
-      this.text(s, [{ t: `S${se.n}`, b: true, color: 'FFFFFF' }], x + 0.25, y + 0.25, 0.62, 0.62, { size: 15, align: 'center', valign: 'middle', register: false, where: 'session badge' });
-      this.text(s, [{ t: `Session ${se.n} · 2 hours`, color: this.C.accent6 }], x + 1.0, y + 0.3, w - 1.15, 0.5, { size: 12, register: false, where: 'session label', valign: 'middle' });
+      s.addShape(this.pres.shapes.OVAL, { x: x + 0.25, y: y + by, w: bd, h: bd, fill: { color: this.C.accent1 }, line: { type: 'none' } });
+      this.text(s, [{ t: `${this.abbr}${se.n}`, b: true, color: 'FFFFFF' }], x + 0.25, y + by, bd, bd, { size: two ? 13 : 15, align: 'center', valign: 'middle', register: false, where: 'session badge' });
+      this.text(s, [{ t: `${this.unit} ${se.n} · 2 hours`, color: this.C.accent6 }], x + 0.25 + bd + 0.13, y + by + (bd - 0.5) / 2, w - bd - 0.55, 0.5, { size: 12, register: false, where: 'session label', valign: 'middle' });
       const tp = [{ t: se.t, b: true }], tw = w - 0.5;
-      const tpt = fitSize(tp, tw, 1.1, 20, 14, `session title on ${s._label}`, { gap: 0.1 });
-      const tth = blockHeight(tp, tpt, (tw - 0.11) * 0.96) + 0.15;
-      this.text(s, tp, x + 0.25, y + 1.05, tw, tth, { size: tpt, register: false, where: 'session title' });
-      this.text(s, [{ t: `**Lab:** ${se.prac}`, color: this.C.text1 }], x + 0.25, y + 1.05 + tth + 0.08, tw, h - 1.05 - tth - 0.08 - 0.6, { max: 13, min: 10.5, register: false, where: 'session lab' });
-      this.text(s, [{ t: se.ref, color: this.C.accent6 }], x + 0.25, y + h - 0.5, w - 0.5, 0.38, { max: 12, min: 10, register: false, where: 'session ref' });
+      const tpt = fitSize(tp, tw, two ? 0.75 : 1.1, two ? 17 : 20, two ? 13 : 14, `session title on ${s._label}`, { gap: 0.1 });
+      const tth = blockHeight(tp, tpt, (tw - 0.11) * 0.96) + (two ? 0.1 : 0.15);
+      this.text(s, tp, x + 0.25, y + ty, tw, tth, { size: tpt, register: false, where: 'session title' });
+      this.text(s, [{ t: `**${this.tier === 3 ? 'Lab' : 'Practice'}:** ${se.prac}`, color: this.C.text1 }], x + 0.25, y + ty + tth + 0.08, tw, h - ty - tth - 0.08 - (se.ref ? 0.6 : 0.15), { max: 13, min: two ? 10 : 10.5, register: false, where: 'session lab' });
+      if (se.ref) this.text(s, [{ t: se.ref, color: this.C.accent6 }], x + 0.25, y + h - 0.5, w - 0.5, 0.38, { max: 12, min: 10, register: false, where: 'session ref' });
     }
     this.block(s, 'session grid', M, top, CW, rows * h + (rows - 1) * gap);
-    this.text(s, [{ t: `Handout refs: “T” is a theory lecture in the university handout; “Lab” is the handout’s lab. ${m.check ? `Week ${m.week} checkpoint: ${m.check}.` : ''}`.trim(), color: this.C.accent6 }], M, CB - 0.5, CW, 0.5, { max: 13, min: 11, where: 'agenda note' });
+    this.text(s, [{ t: `${m.agendaNote !== undefined ? m.agendaNote : 'Handout refs: “T” is a theory lecture in the university handout; “Lab” is the handout’s lab.'} ${m.check ? `Week ${m.week} checkpoint: ${m.check}.` : ''}`.trim(), color: this.C.accent6 }], M, CB - 0.5, CW, 0.5, { max: 13, min: 11, where: 'agenda note' });
     this.checkSlide(s);
   }
 
@@ -316,18 +323,18 @@ class Deck {
   }
 
   async divider(se, o = {}) {
-    const s = this.newSlide('T3_DARK', `Session ${se.n}: ${se.t}`.slice(0, 60));
-    this.text(s, [{ t: `SESSION ${String(se.n).padStart(2, '0')}  ·  ${se.ref}`, b: true, color: this.C.accent1 }], M, 1.3, 7.6, 0.45, { size: 14, where: 'divider kicker' });
+    const s = this.newSlide('T3_DARK', `${this.unit} ${se.n}: ${se.t}`.slice(0, 60));
+    this.text(s, [{ t: `${this.unit.toUpperCase()} ${String(se.n).padStart(2, '0')}${se.ref ? `  ·  ${se.ref}` : ''}`, b: true, color: this.C.accent1 }], M, 1.3, 7.6, 0.45, { size: 14, where: 'divider kicker' });
     this.text(s, [{ t: se.t.replace(/ (Lab|Labs) (\d)/g, ' $1\u00A0$2'), b: true, color: 'FFFFFF' }], M, 1.85, 7.6, 1.75, { max: 44, min: 30, where: 'divider title', gap: 0.1 });
     const topics = o.topics || se.cov.replace(/\.$/, '').split(/;\s*/).slice(0, 5);
-    this.text(s, [{ t: 'IN THIS SESSION', b: true, color: '94A3B8' }], M, 3.85, 7.6, 0.4, { size: 12, where: 'divider label' });
+    this.text(s, [{ t: `IN THIS ${this.unit.toUpperCase()}`, b: true, color: '94A3B8' }], M, 3.85, 7.6, 0.4, { size: 12, where: 'divider label' });
     this.text(s, topics.map(t => ({ t: t.charAt(0).toUpperCase() + t.slice(1), color: 'E2E8F0', bullet: true })), M, 4.3, 7.6, 2.5, { max: 18, min: 13, where: 'divider topics', gap: 0.25 });
     const cx = 8.95, cy = 1.6, d = 3.4;
     s.addShape(this.pres.shapes.OVAL, { x: cx - 0.35, y: cy - 0.35, w: d + 0.7, h: d + 0.7, fill: { color: this.C.accent1, transparency: 85 }, line: { type: 'none' } });
     s.addShape(this.pres.shapes.OVAL, { x: cx, y: cy, w: d, h: d, fill: { color: this.C.accent1 }, line: { type: 'none' } });
-    s.addImage({ data: await iconPng(o.icon || 'LuBookOpen', 'FFFFFF'), x: cx + d * 0.27, y: cy + d * 0.27, w: d * 0.46, h: d * 0.46, altText: 'Session icon', objectName: 'icon' });
+    s.addImage({ data: await iconPng(o.icon || 'LuBookOpen', 'FFFFFF'), x: cx + d * 0.27, y: cy + d * 0.27, w: d * 0.46, h: d * 0.46, altText: `${this.unit} icon`, objectName: 'icon' });
     this.block(s, 'divider art', cx - 0.35, cy - 0.35, d + 0.7, d + 0.7);
-    this.notes(s, `Session ${se.n} (${se.ref}): ${se.cov} Lab practice: ${se.prac}`);
+    this.notes(s, `${this.unit} ${se.n}${se.ref ? ` (${se.ref})` : ''}: ${se.cov} ${this.tier === 3 ? 'Lab practice' : 'Practice'}: ${se.prac}`);
     this.checkSlide(s);
   }
 
@@ -666,10 +673,10 @@ class Deck {
 
   async closing() {
     const m = this.meta, s = this.newSlide('T3_DARK', 'Wrap-up');
-    s.addImage({ data: await ART.hero(m.course.id, m.course.accent), x: 6.9, y: 0, w: SW - 6.9, h: SH, altText: `Illustration for ${m.course.name}`, transparency: 30 });
+    s.addImage({ data: await ART.hero(m.course.hero || m.course.id, m.course.accent), x: 6.9, y: 0, w: SW - 6.9, h: SH, altText: `Illustration for ${m.course.name}`, transparency: 30 });
     this.text(s, [{ t: 'QUESTIONS AND DISCUSSION', b: true, color: this.C.accent1 }], M, 1.6, 6.0, 0.45, { size: 14 });
     this.text(s, [{ t: `Thank you`, b: true, color: 'FFFFFF' }], M, 2.15, 6.0, 1.2, { size: 54 });
-    this.text(s, [{ t: `These slides follow the Tier 3 plan in the Training Hub: ${m.course.name}, week ${m.week}. The daily session plan there has every topic, lab task and handout reference.`, color: 'CBD5E1' }], M, 3.55, 6.0, 1.5, { max: 18, min: 14, where: 'closing text' });
+    this.text(s, [{ t: m.closingText || `These slides follow the Tier 3 plan in the Training Hub: ${m.course.name}, week ${m.week}. The daily session plan there has every topic, lab task and handout reference.`, color: 'CBD5E1' }], M, 3.55, 6.0, 1.5, { max: 18, min: 14, where: 'closing text' });
     this.rect(s, M, 5.25, 6.0, 0.8, { fill: '1E293B', r: 0.14 });
     s.addImage({ data: await iconPng('LuGlobe', this.HEX.acc), x: M + 0.25, y: 5.45, w: 0.4, h: 0.4, altText: 'web icon' });
     this.text(s, [{ t: m.hub, color: 'FFFFFF', b: true }], M + 0.8, 5.25, 5.1, 0.8, { max: 15, min: 11, valign: 'middle', where: 'hub link' });

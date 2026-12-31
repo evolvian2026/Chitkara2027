@@ -48,14 +48,16 @@ function heroDSA(acc) {
   return heroFrame(acc, arr + ll + tree + `<text x="180" y="190" font-family="DejaVu Sans Mono" font-size="34" fill="${SL[400]}">int[] a = new int[6];</text><text x="980" y="200" font-family="DejaVu Sans Mono" font-size="40" fill="${acc}">O(n)</text>`);
 }
 
-function heroLinux(acc) {
+function heroLinux(acc, rhel) {
   const win = (x, y, w, h, lines, title, front) => `<g filter="url(#shadow)" transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="26" fill="${front ? '#0B1220' : SL[800]}" stroke="${front ? acc : SL[600]}" stroke-width="${front ? 5 : 3}"/>
     <rect width="${w}" height="64" rx="26" fill="${SL[700]}"/><rect y="38" width="${w}" height="26" fill="${SL[700]}"/>
     ${['#F87171', '#FBBF24', '#34D399'].map((c, i) => `<circle cx="${44 + i * 40}" cy="32" r="12" fill="${c}"/>`).join('')}
     <text x="${w / 2}" y="42" font-family="DejaVu Sans" font-size="26" fill="${SL[300]}" text-anchor="middle">${title}</text>
     ${lines.map((l, i) => `<text x="40" y="${130 + i * 58}" font-family="DejaVu Sans Mono" font-size="34" fill="${l[1] || SL[300]}">${l[0]}</text>`).join('')}</g>`;
   return heroFrame(acc,
-    win(120, 170, 900, 520, [['$ uname -r', acc], ['6.8.0-generic'], ['$ hostnamectl', acc], ['Operating System: Ubuntu'], ['$ whoami', acc], ['student']], 'student@ubuntu: ~', false) +
+    (rhel
+      ? win(120, 170, 900, 520, [['$ cat /etc/redhat-release', acc], ['Rocky Linux release 10.0'], ['$ systemctl is-active sshd', acc], ['active'], ['$ whoami', acc], ['student']], 'student@client: ~', false)
+      : win(120, 170, 900, 520, [['$ uname -r', acc], ['6.8.0-generic'], ['$ hostnamectl', acc], ['Operating System: Ubuntu'], ['$ whoami', acc], ['student']], 'student@ubuntu: ~', false)) +
     win(300, 640, 900, 600, [['$ ls -l /etc/passwd', acc], ['-rw-r--r-- 1 root root'], ['$ sudo useradd -m dev', acc], ['$ tail -n 1 /etc/passwd'], ['dev:x:1001:1001::/home/dev'], ['$ _', acc]], 'admin@server: /etc', true) +
     `<g transform="translate(140,1300)">${['/', 'etc', 'home', 'var', 'usr'].map((t, i) => `<rect x="${i * 200}" width="170" height="80" rx="40" fill="${i === 0 ? acc : SL[800]}" stroke="${SL[600]}" stroke-width="3"/><text x="${i * 200 + 85}" y="52" font-family="DejaVu Sans Mono" font-size="32" fill="${i === 0 ? '#FFFFFF' : SL[200]}" text-anchor="middle">${t}</text>`).join('')}</g>`);
 }
@@ -112,7 +114,32 @@ function heroSD(acc) {
     box(720, 1180, 300, 130, 'Redis', true));
 }
 
-const HERO = { dsa4: heroDSA, linux4: heroLinux, ml4: heroML, advdsa6: heroADS, mern6: heroFS, asd6: heroSD };
+// Tier 1 only: Backend Engineering (Node.js and Express) and AI Literacy.
+function heroBE(acc) {
+  const card = (x, y, w, h, hot, body) => `<g filter="url(#shadow)" transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="26" fill="${hot ? '#0B1220' : 'url(#card)'}" stroke="${hot ? acc : SL[600]}" stroke-width="${hot ? 5 : 3}"/>${body}</g>`;
+  const mono = (x, y, t, c, sz = 32) => `<text xml:space="preserve" x="${x}" y="${y}" font-family="DejaVu Sans Mono" font-size="${sz}" fill="${c || SL[300]}">${t}</text>`;
+  const req = card(110, 200, 520, 300, false, `<rect x="30" y="30" width="130" height="56" rx="14" fill="${acc}"/>${mono(52, 70, 'GET', '#FFFFFF', 30)}${mono(180, 70, '/api/orders', SL[200], 30)}${mono(34, 150, 'Accept: json', SL[400], 28)}${mono(34, 200, 'Auth: Bearer ...', SL[400], 28)}${mono(34, 250, 'id=42', SL[400], 28)}`);
+  const res = card(660, 200, 520, 300, false, `<rect x="30" y="30" width="150" height="56" rx="14" fill="#10B981"/>${mono(52, 70, '200 OK', '#FFFFFF', 30)}${mono(34, 150, '{ "id": 42,', SL[200], 28)}${mono(34, 200, '  "total": 1299,', SL[200], 28)}${mono(34, 250, '  "status": "paid" }', SL[200], 28)}`);
+  const code = card(170, 640, 950, 470, true, [
+    ['const app = express();', SL[300]], ['app.use(express.json());', SL[300]], ['', ''], ['app.get("/api/orders/:id",', acc], ['  async (req, res) => {', SL[300]], ['    const o = await Order.find(req.params.id);', SL[200]], ['    res.json(o);', SL[200]], ['  });', SL[300]],
+  ].map(([t, c], i) => mono(50, 80 + i * 50, t, c, 30)).join(''));
+  const pipe = ['client', 'router', 'service', 'db'].map((t, i) => `<rect x="${140 + i * 270}" y="1240" width="220" height="96" rx="48" fill="${i === 1 ? acc : SL[800]}" stroke="${SL[600]}" stroke-width="3"/><text x="${250 + i * 270}" y="1300" font-family="DejaVu Sans" font-size="34" font-weight="700" fill="${i === 1 ? '#FFFFFF' : SL[200]}" text-anchor="middle">${t}</text>${i < 3 ? `<path d="M${360 + i * 270} 1288 L${410 + i * 270} 1288" stroke="${acc}" stroke-width="7" stroke-linecap="round"/>` : ''}`).join('');
+  return heroFrame(acc, req + res + `<path d="M630 350 L660 350" stroke="${acc}" stroke-width="8"/>` + code + pipe);
+}
+
+function heroAI(acc) {
+  const bubble = (x, y, w, h, hot, lines) => `<g filter="url(#shadow)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34" fill="${hot ? 'url(#accg)' : 'url(#card)'}" stroke="${hot ? acc : SL[600]}" stroke-width="4"/>${lines.map((l, i) => `<text x="${x + 44}" y="${y + 72 + i * 54}" font-family="DejaVu Sans" font-size="34" fill="${hot ? '#FFFFFF' : SL[200]}">${l}</text>`).join('')}</g>`;
+  const user = bubble(420, 180, 760, 240, true, ['Write a function that', 'validates an email.', 'Use tests. No regex libs.']);
+  const bot = bubble(110, 480, 820, 300, false, ['Here is a first version', 'with 4 unit tests.', 'Edge case to check:', '"a@b" without a dot.']);
+  const mono = (x, y, t, c) => `<text xml:space="preserve" x="${x}" y="${y}" font-family="DejaVu Sans Mono" font-size="30" fill="${c}">${t}</text>`;
+  const code = `<g filter="url(#shadow)"><rect x="250" y="850" width="930" height="380" rx="26" fill="#0B1220" stroke="${SL[600]}" stroke-width="3"/>${[
+    ['function isEmail(s) {', SL[300]], ['  const [u, d] = s.split("@");', SL[200]], ['  return !!u &amp;&amp; d?.includes(".");', SL[200]], ['}', SL[300]], ['test("a@b")   // false  ✓', '#34D399'], ['test("a@b.in") // true  ✓', '#34D399'],
+  ].map(([t, c], i) => mono(290, 910 + i * 52, t, c)).join('')}</g>`;
+  const checks = ['Read', 'Test', 'Verify', 'Own it'].map((t, i) => `<g transform="translate(${130 + i * 270},1310)"><rect width="230" height="92" rx="46" fill="${i === 2 ? acc : SL[800]}" stroke="${SL[600]}" stroke-width="3"/><text x="115" y="58" font-family="DejaVu Sans" font-size="34" font-weight="700" fill="${i === 2 ? '#FFFFFF' : SL[200]}" text-anchor="middle">${t}</text></g>`).join('');
+  return heroFrame(acc, user + bot + code + checks + `<circle cx="1110" cy="560" r="70" fill="${acc}" opacity="0.9"/><path d="M1080 560 l22 22 l40 -44" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`);
+}
+
+const HERO = { dsa4: heroDSA, linux4: heroLinux, ml4: heroML, advdsa6: heroADS, mern6: heroFS, asd6: heroSD, backend4: heroBE, ailit: heroAI, linuxRhel: acc => heroLinux(acc, true) };
 
 // ---------- spot illustrations (transparent background, for light slides) ----------
 const SW = 900, SH = 720;

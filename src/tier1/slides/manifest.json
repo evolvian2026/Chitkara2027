@@ -1,0 +1,206 @@
+{
+ "decks": [
+  {
+   "key": "dsa4-w1",
+   "course": "dsa4",
+   "week": 1,
+   "title": "Diagnostic and complexity",
+   "slides": 43,
+   "file": "Tier 1 slides/Week 01 - Data Structures and Algorithms - Diagnostic and complexity (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "key": "backend4-w1",
+   "course": "backend4",
+   "week": 1,
+   "title": "Diagnostic and modern JavaScript",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 01 - Backend Engineering - Diagnostic and modern JavaScript (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "linux4-w1",
+   "course": "linux4",
+   "week": 1,
+   "title": "Diagnostic and RHEL lab set-up",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 01 - Linux - Diagnostic and RHEL lab set-up (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "ml4-w1",
+   "course": "ml4",
+   "week": 1,
+   "title": "Diagnostic and NumPy",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 01 - Machine Learning - Diagnostic and NumPy (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "advdsa6-w1",
+   "course": "advdsa6",
+   "week": 1,
+   "title": "Diagnostic OA and tracks",
+   "slides": 34,
+   "file": "Tier 1 slides/Week 01 - Advanced DSA - Diagnostic OA and tracks (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "key": "mern6-w1",
+   "course": "mern6",
+   "week": 1,
+   "title": "Diagnostic and capstone kick-off",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 01 - Advanced Full Stack - Diagnostic and capstone kick-off (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "asd6-w1",
+   "course": "asd6",
+   "week": 1,
+   "title": "Estimation and SLOs",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 01 - Advanced System Design - Estimation and SLOs (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w01.pptx",
+   "sessions": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "dsa4-w2",
+   "course": "dsa4",
+   "week": 2,
+   "title": "Arrays",
+   "slides": 41,
+   "file": "Tier 1 slides/Week 02 - Data Structures and Algorithms - Arrays (Tier 1).pptx",
+   "href": "files/slides/t1-dsa4-w02.pptx",
+   "sessions": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "key": "backend4-w2",
+   "course": "backend4",
+   "week": 2,
+   "title": "The Node.js runtime",
+   "slides": 34,
+   "file": "Tier 1 slides/Week 02 - Backend Engineering - The Node.js runtime (Tier 1).pptx",
+   "href": "files/slides/t1-backend4-w02.pptx",
+   "sessions": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "key": "linux4-w2",
+   "course": "linux4",
+   "week": 2,
+   "title": "Files and archives",
+   "slides": 33,
+   "file": "Tier 1 slides/Week 02 - Linux - Files and archives (Tier 1).pptx",
+   "href": "files/slides/t1-linux4-w02.pptx",
+   "sessions": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "key": "ml4-w2",
+   "course": "ml4",
+   "week": 2,
+   "title": "pandas and EDA",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 02 - Machine Learning - pandas and EDA (Tier 1).pptx",
+   "href": "files/slides/t1-ml4-w02.pptx",
+   "sessions": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "key": "advdsa6-w2",
+   "course": "advdsa6",
+   "week": 2,
+   "title": "Arrays and strings, advanced",
+   "slides": 35,
+   "file": "Tier 1 slides/Week 02 - Advanced DSA - Arrays and strings, advanced (Tier 1).pptx",
+   "href": "files/slides/t1-advdsa6-w02.pptx",
+   "sessions": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "key": "mern6-w2",
+   "course": "mern6",
+   "week": 2,
+   "title": "TypeScript",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 02 - Advanced Full Stack - TypeScript (Tier 1).pptx",
+   "href": "files/slides/t1-mern6-w02.pptx",
+   "sessions": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "key": "asd6-w2",
+   "course": "asd6",
+   "week": 2,
+   "title": "Observability and load testing",
+   "slides": 32,
+   "file": "Tier 1 slides/Week 02 - Advanced System Design - Observability and load testing (Tier 1).pptx",
+   "href": "files/slides/t1-asd6-w02.pptx",
+   "sessions": [
+    4,
+    5,
+    6
+   ]
+  }
+ ]
+}
