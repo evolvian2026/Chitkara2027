@@ -11,7 +11,7 @@ const DOCS = path.join(ROOT, 'docs');
 fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
 fs.mkdirSync(path.join(DOCS, 'files'), { recursive: true });
 
-function buildPlan({ weekly, daily, capCourses, docs, tier, slides }) {
+function buildPlan({ weekly, daily, capCourses, docs, tier, slides, notes }) {
   const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'Full Stack', asd6: 'System Design', ailit: 'AI Literacy' };
   const capByCourse = Object.fromEntries(capCourses.map(c => [c.id, c]));
   const allCourses = [...weekly.courses4, ...weekly.courses6];
@@ -69,6 +69,22 @@ function buildPlan({ weekly, daily, capCourses, docs, tier, slides }) {
     }
   }
 
+  // Tier 3 course notes (src/tier3/notes/): one PDF per course, on the course page and in the Documents group.
+  if (notes) {
+    fs.mkdirSync(path.join(DOCS, 'files', 'notes'), { recursive: true });
+    for (const c of courses) {
+      if (!notes[c.id]) continue;
+      const from = path.join(ROOT, 'Tier 3 notes', `${notes[c.id]} - Course notes (Tier 3).pdf`);
+      if (!fs.existsSync(from)) throw new Error(`Missing course notes for ${c.id}; run src/tier3/notes/build-notes.js`);
+      const dst = `notes/${c.id}-course-notes.pdf`;
+      fs.copyFileSync(from, path.join(DOCS, 'files', dst));
+      const pages = (fs.readFileSync(from, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      const href = `files/${dst}?v=${hashOf(from)}`, size = fs.statSync(from).size;
+      c.notes = { href, size, pages };
+      files.push({ href, title: `${c.short} · Course notes`, desc: `All 16 weeks in ${pages} pages: concepts, diagrams, code, labs, self-check questions and a revision sheet.`, group: 'Course notes', size, type: 'PDF' });
+    }
+  }
+
   return { built: new Date().toISOString().slice(0, 10), ...(tier ? { tier } : {}), programs, courses, files };
 }
 
@@ -112,7 +128,8 @@ fs.writeFileSync(path.join(DOCS, 'data', 'plan.js'), header + 'window.PLAN = ' +
 const PLAN2 = buildPlan({ weekly: require('./tier2/weekly-plan-data'), daily: require('./tier2/daily-plan-data'), capCourses: require('./tier2/capstone-data').courses, docs: docs2, tier: 2 });
 fs.writeFileSync(path.join(DOCS, 'data', 'plan-tier2.js'), header + 'window.PLAN = ' + JSON.stringify(PLAN2) + ';\n');
 const T3 = require('./tier3/plan-data');
-const PLAN3 = buildPlan({ weekly: T3.weekly, daily: T3.daily, capCourses: require('./tier3/capstone-data').courses, docs: docs3, tier: 3, slides: require('./tier3/slides/manifest.json') });
+const PLAN3 = buildPlan({ weekly: T3.weekly, daily: T3.daily, capCourses: require('./tier3/capstone-data').courses, docs: docs3, tier: 3, slides: require('./tier3/slides/manifest.json'),
+  notes: { dsa4: 'Data Structures', linux4: 'Linux Administration', ml4: 'Machine Learning', advdsa6: 'Advanced Data Structures', mern6: 'Full Stack Engineering', asd6: 'Advanced System Design' } });
 fs.writeFileSync(path.join(DOCS, 'data', 'plan-tier3.js'), header + 'window.PLAN = ' + JSON.stringify(PLAN3) + ';\n');
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '');
 
