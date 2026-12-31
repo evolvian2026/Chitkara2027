@@ -496,6 +496,168 @@
     11,
     12
    ]
+  },
+  {
+   "key": "dsa4-w7",
+   "course": "dsa4",
+   "week": 7,
+   "title": "Doubly and circular lists",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 07 - Data Structures - Doubly and circular lists (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w07.pptx",
+   "sessions": [
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "key": "linux4-w7",
+   "course": "linux4",
+   "week": 7,
+   "title": "Regex, grep and sed",
+   "slides": 31,
+   "file": "Tier 3 slides/Week 07 - Linux Administration - Regex, grep and sed (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w07.pptx",
+   "sessions": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "key": "ml4-w7",
+   "course": "ml4",
+   "week": 7,
+   "title": "Cross-validation and KNN",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 07 - Machine Learning - Cross-validation and KNN (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w07.pptx",
+   "sessions": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "key": "advdsa6-w7",
+   "course": "advdsa6",
+   "week": 7,
+   "title": "Fenwick trees and binary lifting",
+   "slides": 35,
+   "file": "Tier 3 slides/Week 07 - Advanced Data Structures - Fenwick trees and binary lifting (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w07.pptx",
+   "sessions": [
+    13,
+    14
+   ]
+  },
+  {
+   "key": "mern6-w7",
+   "course": "mern6",
+   "week": 7,
+   "title": "JWT, refresh tokens and RBAC",
+   "slides": 35,
+   "file": "Tier 3 slides/Week 07 - Full Stack Engineering - JWT, refresh tokens and RBAC (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w07.pptx",
+   "sessions": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "key": "asd6-w7",
+   "course": "asd6",
+   "week": 7,
+   "title": "Design patterns and read replicas",
+   "slides": 35,
+   "file": "Tier 3 slides/Week 07 - Advanced System Design - Design patterns and read replicas (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w07.pptx",
+   "sessions": [
+    13,
+    14
+   ]
+  },
+  {
+   "key": "dsa4-w8",
+   "course": "dsa4",
+   "week": 8,
+   "title": "Polynomials and Module 1 review",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 08 - Data Structures - Polynomials and Module 1 review (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w08.pptx",
+   "sessions": [
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "key": "linux4-w8",
+   "course": "linux4",
+   "week": 8,
+   "title": "Assessment 7 and awk",
+   "slides": 30,
+   "file": "Tier 3 slides/Week 08 - Linux Administration - Assessment 7 and awk (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w08.pptx",
+   "sessions": [
+    21,
+    22
+   ]
+  },
+  {
+   "key": "ml4-w8",
+   "course": "ml4",
+   "week": 8,
+   "title": "Naive Bayes and SVM",
+   "slides": 32,
+   "file": "Tier 3 slides/Week 08 - Machine Learning - Naive Bayes and SVM (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w08.pptx",
+   "sessions": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "key": "advdsa6-w8",
+   "course": "advdsa6",
+   "week": 8,
+   "title": "Tree DP and graph modelling",
+   "slides": 34,
+   "file": "Tier 3 slides/Week 08 - Advanced Data Structures - Tree DP and graph modelling (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w08.pptx",
+   "sessions": [
+    15,
+    16
+   ]
+  },
+  {
+   "key": "mern6-w8",
+   "course": "mern6",
+   "week": 8,
+   "title": "API hardening and file uploads",
+   "slides": 34,
+   "file": "Tier 3 slides/Week 08 - Full Stack Engineering - API hardening and file uploads (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w08.pptx",
+   "sessions": [
+    21,
+    22
+   ]
+  },
+  {
+   "key": "asd6-w8",
+   "course": "asd6",
+   "week": 8,
+   "title": "Sharding, CAP and API design",
+   "slides": 36,
+   "file": "Tier 3 slides/Week 08 - Advanced System Design - Sharding, CAP and API design (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w08.pptx",
+   "sessions": [
+    15,
+    16
+   ]
   }
  ]
 }
