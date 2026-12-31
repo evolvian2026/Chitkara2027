@@ -4,13 +4,16 @@
  * Shared requests and reports are GitHub issues: read from data/issues.json (a snapshot the Pages workflow
  * refreshes) or, on Refresh, from the public GitHub API.
  * Trainer delivery tracking is stored in the browser (localStorage) and submitted as weekly report issues.
- * Two plan tiers: Tier 1 (data/plan.js) and the easier Tier 2 (data/plan-tier2.js). index.html loads the
- * chosen one before this script; the topbar toggle saves the choice and reloads. */
+ * Three plan tiers: Tier 1 (data/plan.js), the easier Tier 2 (data/plan-tier2.js) and Tier 3, built from the
+ * university's course handouts (data/plan-tier3.js). index.html loads the chosen one before this script; the topbar toggle saves the choice and reloads. */
 (() => {
   'use strict';
   const P = window.PLAN;
-  const TIER = P.tier === 2 ? 2 : 1;
+  const TIER = P.tier === 2 || P.tier === 3 ? P.tier : 1;
   const T2 = TIER === 2;
+  const T3 = TIER === 3; // Tier 3: the university's course handouts; no AI Literacy module
+  const TIER_LABEL = `Tier ${TIER} plan`;
+  const LN = T3 ? 'S' : 'L'; // sessions in Tier 3, lectures in Tiers 1 and 2
   const fileHref = name => (P.files.find(f => f.key === name || f.href.split('?')[0] === 'files/' + name) || { href: 'files/' + name }).href;
   const nCaps = P.courses.reduce((s, c) => s + (c.capstone ? c.capstone.projects.length : 0), 0);
   let HUB = null;
@@ -89,7 +92,7 @@
     ml4: { c: '#db2777', i: 'cpu' }, advdsa6: { c: '#7c3aed', i: 'graph' }, mern6: { c: '#059669', i: 'monitor' },
     asd6: { c: '#ea580c', i: 'network' }, ailit: { c: '#0d9488', i: 'sparkles' },
   };
-  const COURSE_ORDER = ['dsa4', 'backend4', 'linux4', 'ml4', 'advdsa6', 'mern6', 'asd6', 'ailit'];
+  const COURSE_ORDER = ['dsa4', 'backend4', 'linux4', 'ml4', 'advdsa6', 'mern6', 'asd6', 'ailit'].filter(id => C[id]);
   const cvar = id => `--c:${CM[id].c}`;
   const ctile = (id, size = '') => `<span class="ctile ${size}" style="${cvar(id)}">${icon(CM[id].i)}</span>`;
   const hoursOf = id => (id === 'ailit' ? 20 : C[id].lectures.length * 2);
@@ -98,9 +101,9 @@
   const WEEKS = 16;
   const phaseOf = w => (w <= 2 ? 0 : w <= 12 ? 1 : 2);
   const PHASE_WEEKS = ['Weeks 1–2', 'Weeks 3–12', 'Weeks 13–16'];
-  const CAP_MS = { 4: 'Team and project selection', 6: 'Proposal and design review', 9: 'First working version', 12: 'Feature complete', 14: T2 ? 'Testing and polish' : 'Measurement and hardening', 16: 'Final demo and viva' };
+  const CAP_MS = T3 ? { 5: 'Full Stack mini project 1 demo', 8: 'DSA Module 1 mini-project', 9: 'Proposals: ML, Adv DS and System Design', 13: 'Build and load-test phase', 15: 'Adv DS and ML mini projects', 16: 'Final demos, viva and defence' } : { 4: 'Team and project selection', 6: 'Proposal and design review', 9: 'First working version', 12: 'Feature complete', 14: T2 ? 'Testing and polish' : 'Measurement and hardening', 16: 'Final demo and viva' };
   const PLACEMENT_RE = /contest|mock|\bOA\b|interview|demo|end-term|mid-sem|defense|RHCSA|practice test|portfolio|readiness|diagnostic|capstone|presentation/i;
-  const SPECIAL_RE = /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews|Interview rubric; mock interviews|Product-company OAs|Feature freeze, bug bash)/;
+  const SPECIAL_RE = T3 ? /^(Lab assessment|Lab 18: End-to-end|Lab 19|Module [12] review|Course review|Capstone design|Machine coding)/ : /^(Contest|Diagnostic|Mid-semester|End-term|Mock OA|Full mock|Milestone|Project demos|Demo day|Services mock|Product mock|Mock interviews|Full practice|Practice test|Mock practical|RHCSA mock|Capstone milestone|Design defense|Machine coding round|Mock design interviews|Interview rubric; mock interviews|Product-company OAs|Feature freeze, bug bash)/;
   const ROLES = { all: 'Everyone', trainer: 'Trainer', ops: 'Operations manager', tpo: 'TPO' };
 
   const state = { role: LS.get('role', 'all'), week: null, prog: LS.get('homeProg', 'cse4') };
@@ -211,15 +214,15 @@
   // ---------- tracker (browser storage) ----------
   const TR = {
     // Each tier keeps its own ticks: the lectures differ between tiers.
-    get() { return LS.get(T2 ? 'tracker.t2' : 'tracker', { batches: [], active: null }); },
-    save(t) { LS.set(T2 ? 'tracker.t2' : 'tracker', t); },
+    get() { return LS.get(T3 ? 'tracker.t3' : T2 ? 'tracker.t2' : 'tracker', { batches: [], active: null }); },
+    save(t) { LS.set(T3 ? 'tracker.t3' : T2 ? 'tracker.t2' : 'tracker', t); },
     batch(t, id) { return t.batches.find(b => b.id === id); },
   };
   const plannedBy = (c, w) => c.lectures.filter(l => l.w <= w).length;
 
   // ---------- small components ----------
   const pill = (txt, cls = '', style = '') => `<span class="pill ${cls}" ${style ? `style="${style}"` : ''}>${esc(txt)}</span>`;
-  const LEVELS = T2 ? [['F', 'Foundation', 'brand'], ['I', 'Intermediate', 'green']] : [['I', 'Intermediate', 'green'], ['A', 'Advanced', 'amber']];
+  const LEVELS = T3 ? [['F', 'Foundation', 'brand'], ['I', 'Intermediate', 'green'], ['A', 'Advanced', 'amber']] : T2 ? [['F', 'Foundation', 'brand'], ['I', 'Intermediate', 'green']] : [['I', 'Intermediate', 'green'], ['A', 'Advanced', 'amber']];
   const levelPill = lv => { const l = LEVELS.find(x => x[0] === lv) || LEVELS[0]; return pill(l[1], l[2]); };
   const progPills = id => progsOf(id).map(p => pill(PSHORT[p], 'brand')).join(' ');
   const table = (head, rows, cls = '') => `<div class="table-wrap"><table class="${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
@@ -257,7 +260,7 @@
       ${link('#/team', 'Team and processes', route === 'team', icon('users'))}
       ${link('#/documents', 'Documents', route === 'documents', icon('file'))}
       <div class="side-foot"><div class="side-card"><div class="lbl"><span>Semester</span><span>${pct}%</span></div><b>${esc(status)}</b><div class="progress"><i style="width:${pct}%"></i></div><div class="lbl"><span>${esc(fmt(start()))}</span><span>${esc(fmt(addDays(weekStart(WEEKS), 5)))}</span></div></div>
-      <p class="small muted" style="margin:12px 4px 0">${T2 ? 'Tier 2 plan' : 'Tier 1 plan'} · data ${esc(P.built)} · <a href="https://github.com/${esc(repo())}" ${ext}>GitHub</a></p></div>`;
+      <p class="small muted" style="margin:12px 4px 0">${TIER_LABEL} · data ${esc(P.built)} · <a href="https://github.com/${esc(repo())}" ${ext}>GitHub</a></p></div>`;
   }
 
   // ---------- views ----------
@@ -268,14 +271,14 @@
     if (!wk && !lec.length) return '';
     return `<article class="ccard" style="${cvar(id)}">
       <div class="ccard-head">${ctile(id, 'sm')}<div style="min-width:0"><div class="nm">${esc(cname(id))}</div><h3><a href="#/course/${id}/lectures?week=${w}">${esc(wk ? wk.t : 'Sessions')}</a></h3></div></div>
-      <ol>${lec.map(l => `<li class="${SPECIAL_RE.test(l.t) ? 'special' : ''}"><span class="n">${id === 'ailit' ? esc(l.s2h) : 'L' + l.n}</span><span>${esc(l.t)}${opts.cov ? `<br><span class="small muted">${esc(l.cov)}</span>` : ''}</span></li>`).join('')}</ol>
+      <ol>${lec.map(l => `<li class="${SPECIAL_RE.test(l.t) ? 'special' : ''}"><span class="n">${id === 'ailit' ? esc(l.s2h) : LN + l.n}</span><span>${esc(l.t)}${opts.cov ? `<br><span class="small muted">${esc(l.cov)}</span>` : ''}</span></li>`).join('')}</ol>
       ${wk && wk.check ? `<div class="foot2"><span>${icon('flag', 'sm')} ${esc(wk.check)}</span></div>` : ''}
     </article>`;
   }
 
   function announcementsFeed(limit = 6) {
     const role = state.role;
-    const fit = a => (!a.tier || a.tier === TIER) && (role === 'all' || a.audience.includes('all') || a.audience.includes(role));
+    const fit = a => (!a.tier || a.tier === TIER || (Array.isArray(a.tier) && a.tier.includes(TIER))) && (role === 'all' || a.audience.includes('all') || a.audience.includes(role));
     const fromHub = (HUB.announcements || []).filter(fit);
     const audMap = { Everyone: 'all', Trainers: 'trainer', Operations: 'ops', TPOs: 'tpo' };
     const fromGh = (GH.data || []).filter(i => i.state === 'open' && i.labels.includes('announcement') && ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(i.assoc))
@@ -310,14 +313,14 @@
     if (n < 1) { const days = Math.round((s - today) / 864e5); status = `Semester starts ${DAYS[s.getDay()]} ${fmt(s, true)} · in ${days} day${days === 1 ? '' : 's'}`; }
     else if (n > WEEKS) status = `Semester ended ${fmt(addDays(weekStart(WEEKS), 5), true)}`;
     else status = `${DAYS[today.getDay()]} ${fmt(today, true)}`;
-    const phase = PROG.cse4.phases[phaseOf(w)] + (phaseOf(w) === 2 ? ' · CSE 6th interview sprint' : '');
+    const phase = PROG.cse4.phases[phaseOf(w)] + (phaseOf(w) === 2 && !T3 ? ' · CSE 6th interview sprint' : '');
     const bar = Array.from({ length: WEEKS }, (_, i) => { const x = i + 1; const cls = [x < n ? 'past' : '', x === n ? 'now' : '', x === w ? 'sel' : ''].join(' '); return `<button class="${cls}" data-week="${x}" aria-label="Week ${x}, ${esc(weekRange(x))}" title="Week ${x} · ${esc(weekRange(x))}">${x}</button>`; }).join('');
     const hero = `<section class="hero">
       <div class="hero-top"><span class="eyebrow">${icon('sparkles', 'sm')} ${esc(greeting())} · ${esc(ROLES[role])} view · ${esc(status)}</span>${weekPicker()}</div>
       <h1>Week ${w} <span>of 16</span></h1>
-      <div class="sub"><span>${esc(weekRange(w, true))}</span><span class="hpill">${esc(phase)}</span><span class="hpill">${T2 ? 'Tier 2 plan' : 'Tier 1 plan'}</span>${CAP_MS[w] ? `<span class="hpill">${icon('trophy', 'sm')} Capstone: ${esc(CAP_MS[w])}</span>` : ''}${w !== n && n >= 1 && n <= WEEKS ? `<span class="hpill">Previewing</span>` : ''}</div>
+      <div class="sub"><span>${esc(weekRange(w, true))}</span><span class="hpill">${esc(phase)}</span><span class="hpill">${TIER_LABEL}</span>${CAP_MS[w] ? `<span class="hpill">${icon('trophy', 'sm')} Capstone: ${esc(CAP_MS[w])}</span>` : ''}${w !== n && n >= 1 && n <= WEEKS ? `<span class="hpill">Previewing</span>` : ''}</div>
       <div class="weekbar" role="group" aria-label="Choose a week">${bar}</div>
-      <div class="weekbar-legend"><span>${esc(PROG.cse4.phases[0])}</span><span>${esc(PROG.cse4.phases[1])}</span><span>${esc(PROG.cse4.phases[2])} / interview sprint</span></div>
+      <div class="weekbar-legend"><span>${esc(PROG.cse4.phases[0])}</span><span>${esc(PROG.cse4.phases[1])}</span><span>${esc(PROG.cse4.phases[2])}${T3 ? '' : ' / interview sprint'}</span></div>
     </section>`;
     const events = (HUB.events || []).filter(e => weekOfDate(parseDate(e.date)) === w);
     const evHtml = events.map(e => `<div class="notice">${icon('calendar')}<div><b>${esc(fmt(parseDate(e.date)))}:</b> ${esc(e.title)}</div></div>`).join('');
@@ -329,8 +332,8 @@
     const open = GH.data ? openRequests() : null;
     const waiting = open ? open.filter(i => issueStatus(i)[0] === 'Awaiting response').length : 0;
     const kpis = `<div class="kpis">
-      <a class="kpi" href="#/schedule"><span class="ic">${icon('book')}</span><div><div class="num">${lecCount}</div><div class="lbl">lectures across all courses this week</div></div></a>
-      <a class="kpi" href="#/schedule" style="--c:#d97706"><span class="ic">${icon('target')}</span><div><div class="num">${assess}</div><div class="lbl">contests, tests and mocks this week</div></div></a>
+      <a class="kpi" href="#/schedule"><span class="ic">${icon('book')}</span><div><div class="num">${lecCount}</div><div class="lbl">${T3 ? 'sessions' : 'lectures'} across all courses this week</div></div></a>
+      <a class="kpi" href="#/schedule" style="--c:#d97706"><span class="ic">${icon('target')}</span><div><div class="num">${assess}</div><div class="lbl">${T3 ? 'lab assessments and reviews' : 'contests, tests and mocks'} this week</div></div></a>
       <a class="kpi" href="#/desk/board" style="--c:#0284c7"><span class="ic">${icon('inbox')}</span><div><div class="num">${open ? open.length : '–'}</div><div class="lbl">${open ? `open requests${waiting ? ` · ${waiting} awaiting response` : ''}` : 'open requests (loading)'}</div></div></a>
       <a class="kpi" href="#/capstones" style="--c:#059669"><span class="ic">${icon('trophy')}</span><div><div class="num">${nextMs ? 'Wk ' + nextMs : '–'}</div><div class="lbl">${nextMs ? `Next capstone milestone: ${esc(CAP_MS[nextMs].toLowerCase())}` : 'Capstones complete'}</div></div></a>
     </div>`;
@@ -388,11 +391,14 @@
     const cards = P.programs.map(p => {
       const total = p.courses.reduce((s, cid) => s + hoursOf(cid), 0);
       const split = `<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 14px">${p.courses.map(cid => `<span title="${esc(cname(cid))}: ${hoursOf(cid)} h" style="flex:${hoursOf(cid)};background:${CM[cid].c}"></span>`).join('')}</div>`;
-      const rows = p.courses.map(cid => { const c = C[cid]; return `<div class="listrow">${ctile(cid, 'sm')}<span class="t"><a href="#/course/${cid}">${esc(cname(cid))}</a><small>${cid === 'ailit' ? '10 sessions, weeks 3–12' : `${c.perWeek} lectures a week`}</small></span><b class="tnum">${hoursOf(cid)} h</b></div>`; }).join('');
+      const rows = p.courses.map(cid => { const c = C[cid]; return `<div class="listrow">${ctile(cid, 'sm')}<span class="t"><a href="#/course/${cid}">${esc(cname(cid))}</a><small>${cid === 'ailit' ? '10 sessions, weeks 3–12' : `${c.perWeek} ${T3 ? 'sessions' : 'lectures'} a week`}</small></span><b class="tnum">${hoursOf(cid)} h</b></div>`; }).join('');
       return `<section class="card"><div class="card-head"><h2>${icon('cap')} ${esc(p.name)}</h2>${pill(p.perWeek, 'brand')}</div>
-        <div class="row" style="align-items:baseline"><span style="font-size:30px;font-weight:700;letter-spacing:-.03em">${total} h</span><span class="muted">over 16 weeks · 2-hour lectures</span></div>${split}${rows}
+        <div class="row" style="align-items:baseline"><span style="font-size:30px;font-weight:700;letter-spacing:-.03em">${total} h</span><span class="muted">over 16 weeks · 2-hour ${T3 ? 'sessions' : 'lectures'}</span></div>${split}${rows}
         <div class="row" style="margin-top:14px"><a class="btn sm" href="#/schedule?p=${p.id}">${icon('calendar', 'sm')} Schedule</a></div></section>`;
     }).join('');
+    if (T3) return pageHead('Programs and tracks', 'Three programs, six courses from the university handouts', 'You are viewing <b>Tier 3</b>, built from Chitkara’s own course handouts: the same topics, labs, hours and sessional-test windows, with topics reordered only where one came before something it depends on, and thin topics expanded. Every session is 2 hours and every program runs 16 weeks. Data Structures and Linux Administration are shared by CSE 4th and CSE AIML 4th; Machine Learning is CSE AIML only. There is no AI Literacy module or Backend course in Tier 3, as they are not in these handouts.') +
+      `<div class="grid g3" style="margin-bottom:18px">${cards}</div>
+      <section class="card"><div class="card-head"><h2>${icon('target')} Course outcomes</h2></div>${COURSE_ORDER.map(id => `<div class="listrow">${ctile(id)}<span class="t"><a href="#/course/${id}"><b>${esc(C[id].name)}</b></a><small style="font-size:13px;color:var(--text-2);margin-top:2px">${esc(C[id].outcome)}</small></span><span class="pills" style="justify-content:flex-end">${progPills(id)}</span></div>`).join('')}</section>`;
     return pageHead('Programs and tracks', 'Three programs, seven courses, one AI Literacy module', (T2 ? 'You are viewing <b>Tier 2</b>, the easier plan for mass-recruiter and service-company hiring: same courses, hours and calendar as Tier 1, with foundation-level content. ' : 'You are viewing <b>Tier 1</b>, the plan for students aiming at offers of ₹10 lakh CTC or more. ') + 'Every lecture is 2 hours and every program runs 16 weeks. DSA, Linux and Backend Engineering are identical in CSE 4th and CSE AIML 4th: same lectures, same daily topics and the same optional stretch tasks.') +
       `<div class="grid g3" style="margin-bottom:18px">${cards}</div>
       <section class="card"><div class="card-head"><h2>${icon('target')} Course outcomes</h2></div>${COURSE_ORDER.map(id => `<div class="listrow">${ctile(id)}<span class="t"><a href="#/course/${id}"><b>${esc(C[id].name)}</b></a><small style="font-size:13px;color:var(--text-2);margin-top:2px">${esc(C[id].outcome)}</small></span><span class="pills" style="justify-content:flex-end">${progPills(id)}</span></div>`).join('')}</section>`;
@@ -405,8 +411,9 @@
     const cw = nowWeek();
     const banner = `<section class="banner" style="${cvar(id)}"><div class="banner-main">${ctile(id, 'lg')}<div style="flex:1;min-width:260px"><div class="pills" style="margin-bottom:6px">${progPills(id)}</div><h1>${esc(c.name)}</h1><p class="lead">${esc(c.outcome)}</p></div>
       <div class="banner-actions no-print"><a class="btn" href="${esc(ghNew('5-content-change.yml', { course: c.short, title: `[Content] ${c.short}: ` }))}" ${ext}>${icon('pen', 'sm')} Suggest a change</a><button class="btn" onclick="window.print()">${icon('printer', 'sm')} Print</button></div></div>
-      <div class="stats"><div class="stat"><div class="num">${id === 'ailit' ? 10 : c.lectures.length}</div><div class="lbl">${id === 'ailit' ? 'sessions' : 'lectures'} of 2 hours</div></div><div class="stat"><div class="num">${hoursOf(id)} h</div><div class="lbl">in each program</div></div><div class="stat"><div class="num">${id === 'ailit' ? '10' : c.perWeek}</div><div class="lbl">${id === 'ailit' ? 'weeks, 3 to 12' : 'lectures a week'}</div></div><div class="stat"><div class="num">${c.capstone ? c.capstone.projects.length : c.lectures.filter(l => SPECIAL_RE.test(l.t)).length}</div><div class="lbl">${c.capstone ? 'capstone projects' : 'assessed sessions'}</div></div></div></section>`;
-    const tabItems = [['weekly', 'Weekly plan', `#/course/${id}`], ['lectures', id === 'ailit' ? 'Sessions' : 'Daily lectures', `#/course/${id}/lectures`, c.lectures.length]];
+      <div class="stats"><div class="stat"><div class="num">${id === 'ailit' ? 10 : c.lectures.length}</div><div class="lbl">${id === 'ailit' || T3 ? 'sessions' : 'lectures'} of 2 hours</div></div><div class="stat"><div class="num">${hoursOf(id)} h</div><div class="lbl">in each program</div></div><div class="stat"><div class="num">${id === 'ailit' ? '10' : c.perWeek}</div><div class="lbl">${id === 'ailit' ? 'weeks, 3 to 12' : T3 ? 'sessions a week' : 'lectures a week'}</div></div><div class="stat"><div class="num">${c.capstone ? c.capstone.projects.length : c.lectures.filter(l => SPECIAL_RE.test(l.t)).length}</div><div class="lbl">${c.capstone ? 'capstone projects' : 'assessed sessions'}</div></div></div></section>`;
+    const tabItems = [['weekly', 'Weekly plan', `#/course/${id}`], ['lectures', id === 'ailit' ? 'Sessions' : T3 ? 'Daily sessions' : 'Daily lectures', `#/course/${id}/lectures`, c.lectures.length]];
+    if (c.handouts) tabItems.push(['handout', 'Handout and changes', `#/course/${id}/handout`, c.changes.length]);
     if (c.capstone) tabItems.push(['capstones', 'Capstone projects', `#/course/${id}/capstones`, c.capstone.projects.length]);
     if (id !== 'ailit') tabItems.push(['tracker', 'Delivery tracker', `#/tracker?course=${id}`]);
     let body = '';
@@ -416,18 +423,24 @@
       weeks.forEach(([w, wk]) => {
         if (id !== 'ailit' && (w === 1 || w === 3 || w === 13)) items.push(`<div class="phase-h">${PHASE_WEEKS[phaseOf(w)]} · ${esc(PROG[progsOf(id)[0]].phases[phaseOf(w)])}</div>`);
         items.push(`<article class="wk ${w === cw ? 'now' : ''}" id="w${w}"><div class="wk-num"><b>W${w}</b><span>${esc(weekRange(w))}</span>${w === cw ? pill('This week', 'brand') : ''}${id === 'ailit' ? `<span>${esc(wk.block)}</span>` : ''}</div>
-          <div><div class="wk-head"><h3><a href="#/course/${id}/lectures?week=${w}">${esc(wk.t)}</a></h3>${wk.check ? `<span class="pill c wrap" style="${cvar(id)}">${icon('flag', 'sm')} ${esc(wk.check)}</span>` : ''}</div><p>${esc(wk.topics)}</p><p class="prac"><b>Practice:</b> ${esc(wk.practice)}</p></div></article>`);
+          <div><div class="wk-head"><h3><a href="#/course/${id}/lectures?week=${w}">${esc(wk.t)}</a></h3>${wk.check ? `<span class="pill c wrap" style="${cvar(id)}">${icon('flag', 'sm')} ${esc(wk.check)}</span>` : ''}</div><p>${esc(wk.topics)}</p><p class="prac"><b>Practice:</b> ${esc(wk.practice)}</p>${wk.refs ? `<p class="small muted" style="margin-top:4px">Handout: ${esc(wk.refs)}</p>` : ''}</div></article>`);
       });
-      body = `<section class="card"><div class="card-head"><h2>${icon('info')} How the course runs</h2></div><ul style="margin:0">${c.rhythm.map(r => `<li style="margin-bottom:4px">${esc(r)}</li>`).join('')}</ul></section><div class="timeline">${items.join('')}</div>`;
+      body = `${c.handouts ? `<div class="notice info">${icon('info')}<div><b>From the university handout:</b> ${c.handouts.map(h => `${esc(h.title)}, ${esc(h.ltp)}, ${h.hours} h. ${esc(h.assess)}`).join(' · ')} <a href="#/course/${id}/handout">What changed</a></div></div>` : ''}<section class="card"><div class="card-head"><h2>${icon('info')} How the course runs</h2></div><ul style="margin:0">${c.rhythm.map(r => `<li style="margin-bottom:4px">${esc(r)}</li>`).join('')}</ul></section><div class="timeline">${items.join('')}</div>`;
     } else if (tab === 'lectures') {
       const wf = parseInt(q.get('week'), 10) || 0;
       const qs = (q.get('q') || '').toLowerCase();
-      const list = c.lectures.filter(l => (!wf || l.w === wf) && (!qs || `${l.t} ${l.cov} ${l.prac} ${l.str || ''}`.toLowerCase().includes(qs)));
+      const list = c.lectures.filter(l => (!wf || l.w === wf) && (!qs || `${l.t} ${l.cov} ${l.prac} ${l.str || ''} ${l.ref || ''}`.toLowerCase().includes(qs)));
       const hasStr = c.lectures.some(l => l.str);
       const weeksOpts = [...new Set(c.lectures.map(l => l.w))];
       const tools = `<div class="toolbar no-print"><select class="input" id="lecWeek" aria-label="Week"><option value="0">All weeks</option>${weeksOpts.map(w => `<option value="${w}" ${w === wf ? 'selected' : ''}>Week ${w} · ${esc(weekRange(w))}</option>`).join('')}</select><label class="field">${icon('search', 'sm')}<input type="search" id="lecQ" placeholder="Filter lectures" value="${esc(q.get('q') || '')}" aria-label="Filter lectures"></label><span class="muted small">${list.length} of ${c.lectures.length}</span></div>`;
-      const rows = list.map(l => `<tr class="${l.w === cw ? 'now' : ''}"><td class="nw"><span class="lnum">${id === 'ailit' ? esc(l.s2h) : 'L' + l.n}</span><span class="lsub">W${l.w}${id === 'ailit' ? '' : '·' + l.d}</span></td><td><b>${esc(l.t)}</b>${SPECIAL_RE.test(l.t) ? `<br><span class="pill amber" style="margin-top:4px">${icon('target', 'sm')} Assessed</span>` : ''}</td><td>${esc(l.cov)}</td><td class="small">${esc(l.prac)}</td>${hasStr ? `<td class="small">${esc(l.str || '')}</td>` : ''}<td class="no-print"><a class="btn sm ghost" href="${esc(ghNew('5-content-change.yml', { course: c.short, lecture: `L${l.n} · W${l.w}·${l.d} · ${l.t}`, title: `[Content] ${c.short} L${l.n}: ` }))}" ${ext} title="Suggest a change to this lecture" aria-label="Suggest a change to L${l.n}">${icon('pen', 'sm')}</a></td></tr>`);
-      body = tools + (list.length ? table(['Lecture', 'Topic', 'Coverage', 'Practice', ...(hasStr ? ['Stretch (optional)'] : []), '<span class="no-print"></span>'], rows) : emptyBox('No lectures match.', 'search'));
+      const rows = list.map(l => `<tr class="${l.w === cw ? 'now' : ''}"><td class="nw"><span class="lnum">${id === 'ailit' ? esc(l.s2h) : LN + l.n}</span><span class="lsub">W${l.w}${id === 'ailit' ? '' : '·' + l.d}</span></td><td><b>${esc(l.t)}</b>${l.ref ? `<br><span class="small muted">${esc(l.ref)}</span>` : ''}${SPECIAL_RE.test(l.t) ? `<br><span class="pill amber" style="margin-top:4px">${icon('target', 'sm')} Assessed</span>` : ''}</td><td>${esc(l.cov)}</td><td class="small">${esc(l.prac)}</td>${hasStr ? `<td class="small">${esc(l.str || '')}</td>` : ''}<td class="no-print"><a class="btn sm ghost" href="${esc(ghNew('5-content-change.yml', { course: c.short, lecture: `L${l.n} · W${l.w}·${l.d} · ${l.t}`, title: `[Content] ${c.short} L${l.n}: ` }))}" ${ext} title="Suggest a change to this lecture" aria-label="Suggest a change to L${l.n}">${icon('pen', 'sm')}</a></td></tr>`);
+      body = tools + (list.length ? table([T3 ? 'Session' : 'Lecture', T3 ? 'Topic and handout ref' : 'Topic', 'Coverage', 'Practice', ...(hasStr ? ['Stretch (optional)'] : []), '<span class="no-print"></span>'], rows) : emptyBox('No lectures match.', 'search'));
+    } else if (tab === 'handout' && c.handouts) {
+      const hrows = c.handouts.map(h => `<tr><td><b>${esc(h.title)}</b></td><td>${esc(h.ltp)}</td><td>${esc(h.theory)}</td><td>${esc(h.lab)}</td><td class="tnum">${h.hours} h</td><td>${esc(h.lang)}</td><td class="small">${esc(h.assess)}</td></tr>`);
+      const crows = c.changes.map(x => `<tr><td>${pill(x.kind, x.kind === 'Reorder' ? 'amber' : x.kind === 'Expansion' ? 'green' : x.kind === 'Note' ? '' : 'brand')}</td><td>${esc(x.text)}</td></tr>`);
+      body = `<section class="card"><div class="card-head"><h2>${icon('book')} University handout</h2></div>${table(['Handout', 'L-T-P', 'Theory', 'Lab', 'Hours', 'Language', 'Assessment'], hrows)}<p class="small muted" style="margin:10px 0 0">${c.lectures.length} sessions of 2 hours (${c.hours} h). Sessional-test and CAT dates are set by the university.</p></section>
+        <section class="card"><div class="card-head"><h2>${icon('pen')} Changes to the handout</h2></div><p class="muted" style="margin-top:0">Only two kinds of change were allowed: reordering topics that were out of order (inside one sessional-test window, so test syllabi stay valid) and expanding thin topics. Notes record points to confirm with the university.</p>${table(['Kind', 'What changed and why'], crows)}
+        <div class="row" style="margin-top:12px"><a class="btn" href="${esc(fileHref('handout-alignment-report-tier3.pdf'))}" ${ext}>${icon('file', 'sm')} Handout alignment report (PDF)</a></div></section>`;
     } else if (tab === 'capstones' && c.capstone) {
       body = `<div class="notice info">${icon('info')}<div><b>Team size:</b> ${esc(c.capstone.team)}. <b>Stack:</b> ${esc(c.capstone.stack)}. Every project covers at least ${c.capstone.min} of ${c.capstone.groups.length} concept groups: ${c.capstone.groups.map(([k, nm]) => `<b>${esc(k)}</b> ${esc(nm)}`).join(' · ')}.</div></div><div class="caps">${c.capstone.projects.map(p => capCard(c, p)).join('')}</div>`;
     }
@@ -441,7 +454,7 @@
       <div class="txt"><b>Problem.</b> ${esc(p.p)}</div>
       <div class="txt"><b>Build.</b> ${esc(p.s)}</div>
       <ul>${p.f.map(f => `<li>${icon('check', 'sm')}<span>${esc(f)}</span></li>`).join('')}</ul>
-      <div class="val">${icon('target', 'sm')}<span><b>Business value:</b> ${esc(p.v)}</span></div>
+      <div class="val">${icon('target', 'sm')}<span><b>${T3 ? 'Value' : 'Business value'}:</b> ${esc(p.v)}</span></div>
       <div class="cov" title="Concept groups covered">${c.capstone.groups.map(([k, n]) => `<span class="${cs.has(k) ? '' : 'off'}" title="${esc(n)}">${esc(k)}</span>`).join('')}<b>${cs.size}/${c.capstone.groups.length}</b></div></article>`;
   }
 
@@ -451,10 +464,12 @@
     const items = withCap.filter(c => !fc || c.id === fc).flatMap(c => c.capstone.projects.filter(p => (!fl || p.lv === fl) && (!fq || `${p.id} ${p.t} ${p.d} ${p.p} ${p.s} ${p.f.join(' ')} ${p.v}`.toLowerCase().includes(fq))).map(p => [c, p]));
     const setQ = upd => { const u = new URLSearchParams(q); for (const [k, v] of Object.entries(upd)) { if (v) u.set(k, v); else u.delete(k); } const s = u.toString(); return `#/capstones${s ? '?' + s : ''}`; };
     const courseSeg = `<nav class="seg no-print">${[['', 'All', nCaps], ...withCap.map(c => [c.id, c.short, c.capstone.projects.length])].map(([k, label]) => `<a class="${fc === k ? 'on' : ''}" href="${setQ({ course: k })}">${k ? `<span class="cdot" style="width:8px;height:8px;border-radius:3px;background:${CM[k].c}"></span>` : ''}${esc(label)}</a>`).join('')}</nav>`;
-    const tools = `<div class="toolbar no-print">${courseSeg}</div><div class="toolbar no-print"><nav class="seg">${[['', 'Both levels'], ...LEVELS.map(([k, l]) => [k, l])].map(([k, l]) => `<a class="${fl === k ? 'on' : ''}" href="${setQ({ level: k })}">${l}</a>`).join('')}</nav>
+    const tools = `<div class="toolbar no-print">${courseSeg}</div><div class="toolbar no-print"><nav class="seg">${[['', T3 ? 'All levels' : 'Both levels'], ...LEVELS.map(([k, l]) => [k, l])].map(([k, l]) => `<a class="${fl === k ? 'on' : ''}" href="${setQ({ level: k })}">${l}</a>`).join('')}</nav>
       <label class="field">${icon('search', 'sm')}<input type="search" id="capQ" placeholder="Domain, title or technology" value="${esc(q.get('q') || '')}" aria-label="Search projects"></label><span class="muted small">${items.length} projects</span><span class="spacer"></span>
       <a class="btn" href="${esc(fileHref('capstone-catalogue.pdf'))}" ${ext}>${icon('file', 'sm')} Catalogue PDF</a><a class="btn" href="${esc(fileHref('capstone-tracker.xlsx'))}" download>${icon('download', 'sm')} Allocation tracker</a></div>`;
-    return pageHead('Outcomes', 'Capstone projects', T2
+    return pageHead('Outcomes', 'Capstone projects', T3
+      ? 'Twenty projects for each course, built around the project each university handout already asks for: the Data Structures mini-projects, the Linux administration toolkit, the Machine Learning end-to-end mini project, the Advanced Data Structures mini project, the Full Stack end-term project and the System Design capstone. Milestones follow each handout and its sessional-test windows.'
+      : T2
       ? 'Twenty-five guided projects for each course, at foundation and intermediate level. Each starts from a familiar problem, has three key features tied to the course, and states the result a business would measure. Milestones: selection in week 4, design review in week 6, first version in week 9, feature complete in week 12, testing in week 14, final demo in week 16.'
       : 'Twenty-five projects for each course. Each starts from a real business problem, states the result a business would measure, and covers most of the course’s concept groups. Milestones: selection in week 4, design review in week 6, first version in week 9, feature complete in week 12, measurement in week 14, final demo in week 16.') +
       tools + (items.length ? `<div class="caps">${items.map(([c, p]) => capCard(c, p)).join('')}</div>` : emptyBox('No projects match these filters.', 'search'));
@@ -468,10 +483,10 @@
     const courses = p.courses.filter(id => id !== 'ailit');
     const rows = [];
     for (let w = 1; w <= WEEKS; w++) {
-      if (w === 1 || w === 3 || w === 13) rows.push(`<tr class="phase"><td colspan="${courses.length + 4}">${PHASE_WEEKS[phaseOf(w)]} · ${esc(p.phases[phaseOf(w)])}</td></tr>`);
-      const ai = C.ailit.weeks.find(x => x.w === w);
+      if (w === 1 || w === 3 || w === 13) rows.push(`<tr class="phase"><td colspan="${courses.length + (C.ailit ? 4 : 3)}">${PHASE_WEEKS[phaseOf(w)]} · ${esc(p.phases[phaseOf(w)])}</td></tr>`);
+      const ai = C.ailit && C.ailit.weeks.find(x => x.w === w);
       const ev = (HUB.events || []).filter(e => weekOfDate(parseDate(e.date)) === w && (!e.programs || e.programs.includes(pid)));
-      rows.push(`<tr class="${w === cw ? 'now' : ''}"><td class="nw"><span class="lnum">W${w}</span></td><td class="nw">${esc(weekRange(w))}${ev.map(e => `<br><span class="pill red" style="margin-top:4px">${esc(fmt(parseDate(e.date)))} · ${esc(e.type)}</span>`).join('')}</td>${courses.map(id => `<td><a href="#/course/${id}/lectures?week=${w}" style="color:var(--text)">${esc(C[id].weeks[w - 1].t)}</a></td>`).join('')}<td class="small">${ai ? esc(ai.t) : '<span class="muted">–</span>'}</td><td class="small"><b>${esc(p.checks[w - 1])}</b>${CAP_MS[w] ? `<br><span class="pill green" style="margin-top:4px">${icon('trophy', 'sm')} ${esc(CAP_MS[w])}</span>` : ''}</td></tr>`);
+      rows.push(`<tr class="${w === cw ? 'now' : ''}"><td class="nw"><span class="lnum">W${w}</span></td><td class="nw">${esc(weekRange(w))}${ev.map(e => `<br><span class="pill red" style="margin-top:4px">${esc(fmt(parseDate(e.date)))} · ${esc(e.type)}</span>`).join('')}</td>${courses.map(id => `<td><a href="#/course/${id}/lectures?week=${w}" style="color:var(--text)">${esc(C[id].weeks[w - 1].t)}</a></td>`).join('')}${C.ailit ? `<td class="small">${ai ? esc(ai.t) : '<span class="muted">–</span>'}</td>` : ''}<td class="small"><b>${esc(p.checks[w - 1])}</b>${CAP_MS[w] ? `<br><span class="pill green" style="margin-top:4px">${icon('trophy', 'sm')} ${esc(CAP_MS[w])}</span>` : ''}</td></tr>`);
     }
     const ptabs = seg(P.programs.map(x => [x.id, x.name, `#/schedule?p=${x.id}`]), pid);
     const th = id => `<span class="th-c"><span class="cdot" style="${cvar(id)}"></span>${esc(C[id].short)}</span>`;
@@ -479,7 +494,7 @@
       `${esc(p.perWeek)} · ${esc(p.total)}. Weeks start on ${esc(fmt(start(), true))}; the current week is highlighted.`,
       `<button class="btn primary" id="icsBtn" data-p="${pid}">${icon('calendar', 'sm')} Add to calendar</button><button class="btn" onclick="window.print()">${icon('printer', 'sm')} Print</button>`) +
       `<div class="tabbar">${ptabs}</div><div class="notice info">${icon('info')}<div>${esc(HUB.semesterStartNote || '')}</div></div>` +
-      table(['Week', 'Dates', ...courses.map(th), th('ailit'), 'Checks and milestones'], rows);
+      table(['Week', 'Dates', ...courses.map(th), ...(C.ailit ? [th('ailit')] : []), 'Checks and milestones'], rows);
   }
 
   function icsFor(pid) {
@@ -505,7 +520,12 @@
       <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${stats.map(([n, l]) => `<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join('')}</div></div>
       <div style="padding:20px"><h3>Readiness gate</h3><div class="feed" style="margin:8px 0 16px">${gate.map(([lvl, cls, txt]) => `<div class="listrow">${pill(lvl, cls)}<span class="t" style="color:var(--text-2)">${esc(txt)}</span></div>`).join('')}</div>
       <h3>In the plan</h3><div style="margin-top:6px">${rows}</div>
-      <div class="row" style="margin-top:16px"><a class="btn primary" href="${guide}" ${ext}>${icon('file', 'sm')} Full guide (PDF)</a><a class="btn" href="#/course/${id}">Course plan</a></div></div></section>`;
+      <div class="row" style="margin-top:16px">${guide ? `<a class="btn primary" href="${guide}" ${ext}>${icon('file', 'sm')} Full guide (PDF)</a>` : ''}<a class="btn" href="#/course/${id}">Course plan</a></div></div></section>`;
+    if (T3) return pageHead('Outcomes', 'Certification tracks', 'The Machine Learning handout includes a certification exam worth 10% of the grade, and its lab 19 covers the Microsoft Power BI Data Analyst (PL-300) topics. The university sets the exam; the readiness gate below is a suggestion for trainers. The optional Linux tracks of Tiers 1 and 2 (RHCSA and Linux Essentials) are not part of the Linux Administration handout. Exam facts change, so check the official pages before booking.') +
+      `<div class="grid">
+        ${card('ml4', 'Microsoft Power BI Data Analyst', 'CSE AIML 4th · Machine Learning · in the handout', [['10%', 'of the ML grade (handout)'], ['PL-300', 'exam the lab 19 topics follow'], ['W16', 'lab 19 and lab evaluation']],
+          [['Ready', 'green', '70% or more on a timed practice test after lab 19.'], ['Nearly ready', 'amber', '55–69%. Revise data modelling and DAX, then retest.'], ['Not yet', 'red', 'Below 55%. Repeat the lab 19 tasks with trainer support.']], certRows('ml4', /Lab 19|Power BI/i).replace(/>L(\d+):/g, '>S$1:'), '')}
+      </div>`;
     if (T2) return pageHead('Outcomes', 'Certification tracks', 'One industry certification is built into the Tier 2 plan: the optional LPI Linux Essentials exam after the 4th semester Linux course. RHCSA, the Tier 1 target, is the next step. Exam facts and prices change, so check the official pages before booking.') +
       `<div class="grid">
         ${card('linux4', 'LPI Linux Essentials 2.0', 'CSE 4th · CSE AIML 4th · Linux · optional', [['010-200', '40 questions in 60 minutes'], ['500/800', 'pass mark (scaled score)'], ['Jun–Jul', 'exam window after the semester']],
@@ -596,7 +616,7 @@
     const del = Object.keys(b.done).length;
     const thisweek = inWeek.length ? inWeek.map(l => `- L${l.n} ${l.t} (${b.done[l.n]})${(b.notes || {})[l.n] ? ': ' + b.notes[l.n] : ''}`).join('\n') : 'None recorded with a date in this week.';
     const notes = pending.length ? `Pending from plan: ${pending.slice(0, 12).map(l => 'L' + l.n).join(', ')}${pending.length > 12 ? ` and ${pending.length - 12} more` : ''}.` : 'On plan.';
-    return ghNew('6-weekly-report.yml', { title: `[Weekly report] ${c.short}${T2 ? ' (Tier 2)' : ''} · ${b.batch} · Week ${w}`, course: c.short + (T2 ? ' (Tier 2)' : ''), batch: b.batch, week: String(w), delivered: `${del} of ${c.lectures.length}`, planned: String(plannedBy(c, w)), thisweek, attendance: (b.att || {})[w] || '', notes });
+    return ghNew('6-weekly-report.yml', { title: `[Weekly report] ${c.short}${TIER > 1 ? ` (Tier ${TIER})` : ''} · ${b.batch} · Week ${w}`, course: c.short + (TIER > 1 ? ` (Tier ${TIER})` : ''), batch: b.batch, week: String(w), delivered: `${del} of ${c.lectures.length}`, planned: String(plannedBy(c, w)), thisweek, attendance: (b.att || {})[w] || '', notes });
   }
 
   function viewTeam() {
@@ -716,7 +736,7 @@
     bind(route);
     if (!keepScroll) window.scrollTo(0, 0);
     const titles = { '': 'Home', programs: 'Programs', course: C[a] ? C[a].short : 'Course', schedule: 'Schedule', capstones: 'Capstones', certifications: 'Certifications', desk: 'Coordination desk', tracker: 'Delivery tracker', team: 'Team and processes', documents: 'Documents', search: 'Search' };
-    document.title = `${titles[route] || 'Training Hub'} · ${T2 ? 'Tier 2 · ' : ''}Training Hub`;
+    document.title = `${titles[route] || 'Training Hub'} · ${TIER > 1 ? `Tier ${TIER} · ` : ''}Training Hub`;
   }
 
   function setHashQuery(updates) {

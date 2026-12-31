@@ -1,13 +1,29 @@
 {
-  "_readme": "Coordination content for the Training Hub. Operations can edit this file on GitHub (pencil icon); the site updates within a minute or two of the commit. Dates are YYYY-MM-DD. Audience values: all, trainer, ops, tpo. Optional field tier (1 or 2) shows an announcement only in that plan tier; leave it out to show it in both.",
+  "_readme": "Coordination content for the Training Hub. Operations can edit this file on GitHub (pencil icon); the site updates within a minute or two of the commit. Dates are YYYY-MM-DD. Audience values: all, trainer, ops, tpo. Optional field tier (1, 2 or 3, or a list such as [1, 2]) shows an announcement only in those plan tiers; leave it out to show it in every tier.",
   "repo": "evolvian2026/Chitkara2027",
   "branch": "claude/pensive-brahmagupta-o9udtz",
   "semesterStart": "2027-01-18",
   "semesterStartNote": "Assumed first Monday of the semester (the schedule says mid-January). Change it here once the university confirms; every week date on the site moves with it.",
   "announcements": [
     {
+      "date": "2026-12-31",
+      "title": "Tier 3: the plan built from the university handouts",
+      "body": "The hub now has a third plan. Tier 3 follows Chitkara’s own course handouts for January–May 2027: Data Structures Modules 1 and 2, Linux Administration and Machine Learning (CSE AIML) in the 4th semester; Advanced Data Structures, Full Stack Engineering and Advanced System Design in the 6th. Topics, labs, hours and sessional-test windows are the handouts’ own; topics are reordered only where one came before something it depends on, and thin topics are expanded. Use the Tier 3 button at the top to view it.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Tier 3: hours, sessions and what changed",
+      "tier": 3,
+      "body": "Every Tier 3 session is 2 hours and each course keeps its handout’s contact hours: CSE 4th 210 h, CSE AIML 4th 308 h, CSE 6th 210 h. Data Structures Module 1 runs in weeks 1–8 and Module 2 in weeks 9–16. There is no AI Literacy module or Backend course in Tier 3. Each course page has a ‘Handout and changes’ tab, and the Handout alignment report in Documents lists every reorder and expansion.",
+      "audience": ["all"],
+      "pinned": true
+    },
+    {
       "date": "2026-12-28",
       "title": "Two plan tiers: Tier 1 and Tier 2",
+      "tier": [1, 2],
       "body": "After feedback from the TPO, the hub now has two plans. Tier 1 is the original plan, for students aiming at offers of ₹10 lakh CTC or more. Tier 2 is an easier plan for mass-recruiter and service-company hiring: same courses, hours and calendar, with foundation-level content, guided projects and company-format tests. Switch between them with Tier 1 | Tier 2 at the top of the page; every Tier 2 document is in Documents.",
       "audience": ["all"],
       "pinned": true
@@ -69,6 +85,7 @@
     {
       "date": "2026-12-16",
       "title": "Capstone catalogue released",
+      "tier": [1, 2],
       "body": "25 capstone projects per course are in the Capstones section. Teams choose projects in week 4; trainers record allocations in the capstone tracker workbook.",
       "audience": ["trainer", "tpo"],
       "pinned": false
