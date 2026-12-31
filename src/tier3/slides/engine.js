@@ -1000,6 +1000,10 @@ class Deck {
     };
     if (v.type === 'line') Object.assign(base, { lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 6 });
     if (v.type === 'bar') Object.assign(base, { barDir: v.horizontal ? 'bar' : 'col', barGapWidthPct: 60, showValue: v.showValue !== false, dataLabelPosition: 'outEnd', dataLabelColor: this.HEX.text, dataLabelFontSize: 11, dataLabelFontFace: '+mn-lt', valAxisHidden: !!v.hideVal });
+    if (v.type === 'bar') { // label decimals as written, not rounded to whole numbers
+      const dp = Math.max(0, ...v.data.flatMap(d => d.values.map(n => ((String(n).split('.')[1]) || '').length)));
+      if (dp > 0) base.dataLabelFormatCode = '0.' + '0'.repeat(Math.min(dp, 3));
+    }
     if (v.type === 'scatter') Object.assign(base, { lineSize: 0, lineDataSymbol: 'circle', lineDataSymbolSize: 8, showLegend: !!v.legend });
     if (v.valMax !== undefined) base.valAxisMaxVal = v.valMax;
     if (v.valMin !== undefined) base.valAxisMinVal = v.valMin;
