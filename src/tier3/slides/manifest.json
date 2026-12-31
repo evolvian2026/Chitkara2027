@@ -824,6 +824,172 @@
     19,
     20
    ]
+  },
+  {
+   "key": "dsa4-w11",
+   "course": "dsa4",
+   "week": 11,
+   "title": "Binary trees and traversals",
+   "slides": 49,
+   "file": "Tier 3 slides/Week 11 - Data Structures - Binary trees and traversals (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w11.pptx",
+   "sessions": [
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "key": "linux4-w11",
+   "course": "linux4",
+   "week": 11,
+   "title": "Loops in shell scripts",
+   "slides": 39,
+   "file": "Tier 3 slides/Week 11 - Linux Administration - Loops in shell scripts (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w11.pptx",
+   "sessions": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "key": "ml4-w11",
+   "course": "ml4",
+   "week": 11,
+   "title": "Tuning models and engineering features",
+   "slides": 39,
+   "file": "Tier 3 slides/Week 11 - Machine Learning - Tuning models and engineering features (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w11.pptx",
+   "sessions": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "key": "advdsa6-w11",
+   "course": "advdsa6",
+   "week": 11,
+   "title": "Union-find and minimum spanning trees",
+   "slides": 38,
+   "file": "Tier 3 slides/Week 11 - Advanced Data Structures - Union-find and minimum spanning trees (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w11.pptx",
+   "sessions": [
+    21,
+    22
+   ]
+  },
+  {
+   "key": "mern6-w11",
+   "course": "mern6",
+   "week": 11,
+   "title": "Search, form UX and real-time basics",
+   "slides": 44,
+   "file": "Tier 3 slides/Week 11 - Full Stack Engineering - Search, form UX and real-time basics (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w11.pptx",
+   "sessions": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "key": "asd6-w11",
+   "course": "asd6",
+   "week": 11,
+   "title": "Auth, web security and machine coding",
+   "slides": 38,
+   "file": "Tier 3 slides/Week 11 - Advanced System Design - Auth, web security and machine coding (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w11.pptx",
+   "sessions": [
+    21,
+    22
+   ]
+  },
+  {
+   "key": "dsa4-w12",
+   "course": "dsa4",
+   "week": 12,
+   "title": "Tree problems and binary search trees",
+   "slides": 51,
+   "file": "Tier 3 slides/Week 12 - Data Structures - Tree problems and binary search trees (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w12.pptx",
+   "sessions": [
+    43,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "key": "linux4-w12",
+   "course": "linux4",
+   "week": 12,
+   "title": "Functions, arrays and strings",
+   "slides": 38,
+   "file": "Tier 3 slides/Week 12 - Linux Administration - Functions, arrays and strings (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w12.pptx",
+   "sessions": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "key": "ml4-w12",
+   "course": "ml4",
+   "week": 12,
+   "title": "Feature selection and imbalanced data",
+   "slides": 45,
+   "file": "Tier 3 slides/Week 12 - Machine Learning - Feature selection and imbalanced data (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w12.pptx",
+   "sessions": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "key": "advdsa6-w12",
+   "course": "advdsa6",
+   "week": 12,
+   "title": "Shortest paths: Dijkstra and 0-1 BFS",
+   "slides": 37,
+   "file": "Tier 3 slides/Week 12 - Advanced Data Structures - Shortest paths Dijkstra and 0-1 BFS (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w12.pptx",
+   "sessions": [
+    23,
+    24
+   ]
+  },
+  {
+   "key": "mern6-w12",
+   "course": "mern6",
+   "week": 12,
+   "title": "Real-time rooms and automated testing",
+   "slides": 43,
+   "file": "Tier 3 slides/Week 12 - Full Stack Engineering - Real-time rooms and automated testing (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w12.pptx",
+   "sessions": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "key": "asd6-w12",
+   "course": "asd6",
+   "week": 12,
+   "title": "State, concurrency and frontend design",
+   "slides": 37,
+   "file": "Tier 3 slides/Week 12 - Advanced System Design - State, concurrency and frontend design (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w12.pptx",
+   "sessions": [
+    23,
+    24
+   ]
   }
  ]
 }
