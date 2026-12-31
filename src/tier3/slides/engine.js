@@ -318,7 +318,7 @@ class Deck {
   async divider(se, o = {}) {
     const s = this.newSlide('T3_DARK', `Session ${se.n}: ${se.t}`.slice(0, 60));
     this.text(s, [{ t: `SESSION ${String(se.n).padStart(2, '0')}  ·  ${se.ref}`, b: true, color: this.C.accent1 }], M, 1.3, 7.6, 0.45, { size: 14, where: 'divider kicker' });
-    this.text(s, [{ t: se.t, b: true, color: 'FFFFFF' }], M, 1.85, 7.6, 1.75, { max: 44, min: 30, where: 'divider title', gap: 0.1 });
+    this.text(s, [{ t: se.t.replace(/ (Lab|Labs) (\d)/g, ' $1\u00A0$2'), b: true, color: 'FFFFFF' }], M, 1.85, 7.6, 1.75, { max: 44, min: 30, where: 'divider title', gap: 0.1 });
     const topics = o.topics || se.cov.replace(/\.$/, '').split(/;\s*/).slice(0, 5);
     this.text(s, [{ t: 'IN THIS SESSION', b: true, color: '94A3B8' }], M, 3.85, 7.6, 0.4, { size: 12, where: 'divider label' });
     this.text(s, topics.map(t => ({ t: t.charAt(0).toUpperCase() + t.slice(1), color: 'E2E8F0', bullet: true })), M, 4.3, 7.6, 2.5, { max: 18, min: 13, where: 'divider topics', gap: 0.25 });

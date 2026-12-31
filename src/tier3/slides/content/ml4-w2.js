@@ -12,7 +12,7 @@ module.exports = {
     { icon: 'LuBrain', k: 'Week 1', t: 'ML basics and Python', s: 'Vocabulary, the lifecycle, train/validation/test, NumPy and pandas.' },
     { icon: 'LuMapPin', k: 'This week', t: 'EDA and preprocessing', s: 'Explore data, fix quality problems, and build a leak-free pipeline.' },
     { icon: 'LuTrendingUp', k: 'Week 3', t: 'Linear regression', s: 'Best-fit lines, least squares, metrics and gradient descent.' },
-    { icon: 'LuGitBranch', k: 'Weeks 4–5', t: 'Classification', s: 'Logistic regression, KNN, metrics, and decision trees.' },
+    { icon: 'LuTrendingDown', k: 'Week 4', t: 'Gradient descent', s: 'SGD, multiple and polynomial regression, bias and variance.' },
   ],
   body: [
     // ---------------- Session 4 ----------------

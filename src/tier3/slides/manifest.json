@@ -164,6 +164,172 @@
     3,
     4
    ]
+  },
+  {
+   "key": "dsa4-w3",
+   "course": "dsa4",
+   "week": 3,
+   "title": "Matrices, strings and search",
+   "slides": 41,
+   "file": "Tier 3 slides/Week 03 - Data Structures - Matrices, strings and search (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w03.pptx",
+   "sessions": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "key": "linux4-w3",
+   "course": "linux4",
+   "week": 3,
+   "title": "Users, sudo and permissions",
+   "slides": 34,
+   "file": "Tier 3 slides/Week 03 - Linux Administration - Users, sudo and permissions (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w03.pptx",
+   "sessions": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "key": "ml4-w3",
+   "course": "ml4",
+   "week": 3,
+   "title": "Linear regression",
+   "slides": 30,
+   "file": "Tier 3 slides/Week 03 - Machine Learning - Linear regression (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w03.pptx",
+   "sessions": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "key": "advdsa6-w3",
+   "course": "advdsa6",
+   "week": 3,
+   "title": "Paths, LCA and BSTs",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 03 - Advanced Data Structures - Paths, LCA and BSTs (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w03.pptx",
+   "sessions": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "mern6-w3",
+   "course": "mern6",
+   "week": 3,
+   "title": "Lists, keys and styling",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 03 - Full Stack Engineering - Lists, keys and styling (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w03.pptx",
+   "sessions": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "key": "asd6-w3",
+   "course": "asd6",
+   "week": 3,
+   "title": "Caching and databases",
+   "slides": 31,
+   "file": "Tier 3 slides/Week 03 - Advanced System Design - Caching and databases (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w03.pptx",
+   "sessions": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "dsa4-w4",
+   "course": "dsa4",
+   "week": 4,
+   "title": "Search variants and sorting",
+   "slides": 42,
+   "file": "Tier 3 slides/Week 04 - Data Structures - Search variants and sorting (Tier 3).pptx",
+   "href": "files/slides/t3-dsa4-w04.pptx",
+   "sessions": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "key": "linux4-w4",
+   "course": "linux4",
+   "week": 4,
+   "title": "Special permissions, ACLs and packages",
+   "slides": 32,
+   "file": "Tier 3 slides/Week 04 - Linux Administration - Special permissions, ACLs and packages (Tier 3).pptx",
+   "href": "files/slides/t3-linux4-w04.pptx",
+   "sessions": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "key": "ml4-w4",
+   "course": "ml4",
+   "week": 4,
+   "title": "Gradient descent and model complexity",
+   "slides": 35,
+   "file": "Tier 3 slides/Week 04 - Machine Learning - Gradient descent and model complexity (Tier 3).pptx",
+   "href": "files/slides/t3-ml4-w04.pptx",
+   "sessions": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "key": "advdsa6-w4",
+   "course": "advdsa6",
+   "week": 4,
+   "title": "BSTs and balanced trees",
+   "slides": 33,
+   "file": "Tier 3 slides/Week 04 - Advanced Data Structures - BSTs and balanced trees (Tier 3).pptx",
+   "href": "files/slides/t3-advdsa6-w04.pptx",
+   "sessions": [
+    7,
+    8
+   ]
+  },
+  {
+   "key": "mern6-w4",
+   "course": "mern6",
+   "week": 4,
+   "title": "Context, reducers and custom hooks",
+   "slides": 32,
+   "file": "Tier 3 slides/Week 04 - Full Stack Engineering - Context, reducers and custom hooks (Tier 3).pptx",
+   "href": "files/slides/t3-mern6-w04.pptx",
+   "sessions": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "key": "asd6-w4",
+   "course": "asd6",
+   "week": 4,
+   "title": "Transactions and schemas",
+   "slides": 31,
+   "file": "Tier 3 slides/Week 04 - Advanced System Design - Transactions and schemas (Tier 3).pptx",
+   "href": "files/slides/t3-asd6-w04.pptx",
+   "sessions": [
+    7,
+    8
+   ]
   }
  ]
 }
