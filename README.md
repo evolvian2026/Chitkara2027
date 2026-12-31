@@ -24,7 +24,8 @@ A single place for trainers, operations managers and Training and Placement Offi
 | Coordination desk | Schedule changes, substitutions, lab issues, placement drives, content changes and escalations as GitHub issues, with a live board |
 | Delivery tracker | Trainers tick off lectures and submit a prefilled weekly report |
 | Team and processes | Contacts, RACI, service levels and meeting rhythm |
-| Documents | All PDFs and workbooks |
+| Documents | All PDFs and workbooks; in Tier 3 also the weekly slide decks (PowerPoint) |
+| Weekly slides (Tier 3) | Each Tier 3 week with a deck shows a download button on the course's weekly plan and on its daily sessions filtered to that week |
 
 ### How it works
 
@@ -95,3 +96,17 @@ Tier 3 starts from one file per course in `src/tier3/courses/` (`dsa4.js`, `linu
 | `build-alignment-report.js` | Handout alignment report PDF (Tier 3) |
 | `build-capstone-catalogue.js` | Capstone project catalogue PDF (Tier 3) |
 | `build_capstone_tracker_xlsx.py` | Capstone allocation tracker workbook (Tier 3) |
+
+### Tier 3 weekly slides in `src/tier3/slides/`
+
+One PowerPoint deck per course per week, each of at least 30 slides, written for the Tier 3 sessions of that week. Weeks 1 and 2 are done for all six courses. Each deck's text lives in `content/<course>-w<week>.js` (for example `content/dsa4-w2.js`); `engine.js` lays out the slides, and `illustrations.js` draws the original illustrations. Every slide is checked as it is built: text that would not fit at its minimum size, overlapping shapes, anything outside the safe area and decks under 30 slides stop the build with an error.
+
+```bash
+export NODE_PATH=<folder with pptxgenjs, react-icons, react, react-dom, sharp and jszip>/node_modules
+export PPTX_SKILL=<folder holding the pptx skill's scripts>
+node src/tier3/slides/build-slides.js dsa4-w2 mern6-w2   # or no arguments for every deck
+node src/build-site.js                                   # puts the new decks in the Training Hub
+```
+
+Decks are written to `Tier 3 slides/` and copied to `docs/files/slides/t3-<course>-w<week>.pptx`; `manifest.json` lists them for the web app.
+

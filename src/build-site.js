@@ -11,7 +11,7 @@ const DOCS = path.join(ROOT, 'docs');
 fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
 fs.mkdirSync(path.join(DOCS, 'files'), { recursive: true });
 
-function buildPlan({ weekly, daily, capCourses, docs, tier }) {
+function buildPlan({ weekly, daily, capCourses, docs, tier, slides }) {
   const short = { dsa4: 'DSA', backend4: 'Backend', linux4: 'Linux', ml4: 'ML', advdsa6: 'Adv DSA', mern6: 'Full Stack', asd6: 'System Design', ailit: 'AI Literacy' };
   const capByCourse = Object.fromEntries(capCourses.map(c => [c.id, c]));
   const allCourses = [...weekly.courses4, ...weekly.courses6];
@@ -54,6 +54,20 @@ function buildPlan({ weekly, daily, capCourses, docs, tier }) {
     // ?v=<content hash> makes browsers fetch a file again as soon as it changes.
     return { href: `files/${dst}?v=${hashOf(from)}`, title, desc, group, size: fs.statSync(from).size, type: dst.split('.').pop().toUpperCase(), ...(key ? { key } : {}) };
   });
+
+  // Tier 3 weekly slide decks (src/tier3/slides/): a "Slides" button on each week and a Documents group.
+  if (slides) {
+    const order = courses.map(c => c.id);
+    const decks = slides.decks.slice().sort((x, y) => order.indexOf(x.course) - order.indexOf(y.course) || x.week - y.week);
+    for (const d of decks) {
+      const from = path.join(DOCS, d.href);
+      if (!fs.existsSync(from)) throw new Error(`Missing slide deck ${d.href}; run src/tier3/slides/build-slides.js`);
+      const href = `${d.href}?v=${hashOf(from)}`, size = fs.statSync(from).size;
+      const c = courses.find(x => x.id === d.course);
+      (c.slides = c.slides || []).push({ w: d.week, t: d.title, n: d.slides, href, size });
+      files.push({ href, title: `${c.short} · Week ${d.week}: ${d.title}`, desc: `${d.slides} slides for sessions ${d.sessions.join(', ')}.`, group: 'Weekly slides', size, type: 'PPTX' });
+    }
+  }
 
   return { built: new Date().toISOString().slice(0, 10), ...(tier ? { tier } : {}), programs, courses, files };
 }
@@ -98,7 +112,7 @@ fs.writeFileSync(path.join(DOCS, 'data', 'plan.js'), header + 'window.PLAN = ' +
 const PLAN2 = buildPlan({ weekly: require('./tier2/weekly-plan-data'), daily: require('./tier2/daily-plan-data'), capCourses: require('./tier2/capstone-data').courses, docs: docs2, tier: 2 });
 fs.writeFileSync(path.join(DOCS, 'data', 'plan-tier2.js'), header + 'window.PLAN = ' + JSON.stringify(PLAN2) + ';\n');
 const T3 = require('./tier3/plan-data');
-const PLAN3 = buildPlan({ weekly: T3.weekly, daily: T3.daily, capCourses: require('./tier3/capstone-data').courses, docs: docs3, tier: 3 });
+const PLAN3 = buildPlan({ weekly: T3.weekly, daily: T3.daily, capCourses: require('./tier3/capstone-data').courses, docs: docs3, tier: 3, slides: require('./tier3/slides/manifest.json') });
 fs.writeFileSync(path.join(DOCS, 'data', 'plan-tier3.js'), header + 'window.PLAN = ' + JSON.stringify(PLAN3) + ';\n');
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '');
 

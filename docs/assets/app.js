@@ -423,7 +423,7 @@
       weeks.forEach(([w, wk]) => {
         if (id !== 'ailit' && (w === 1 || w === 3 || w === 13)) items.push(`<div class="phase-h">${PHASE_WEEKS[phaseOf(w)]} · ${esc(PROG[progsOf(id)[0]].phases[phaseOf(w)])}</div>`);
         items.push(`<article class="wk ${w === cw ? 'now' : ''}" id="w${w}"><div class="wk-num"><b>W${w}</b><span>${esc(weekRange(w))}</span>${w === cw ? pill('This week', 'brand') : ''}${id === 'ailit' ? `<span>${esc(wk.block)}</span>` : ''}</div>
-          <div><div class="wk-head"><h3><a href="#/course/${id}/lectures?week=${w}">${esc(wk.t)}</a></h3>${wk.check ? `<span class="pill c wrap" style="${cvar(id)}">${icon('flag', 'sm')} ${esc(wk.check)}</span>` : ''}</div><p>${esc(wk.topics)}</p><p class="prac"><b>Practice:</b> ${esc(wk.practice)}</p>${wk.refs ? `<p class="small muted" style="margin-top:4px">Handout: ${esc(wk.refs)}</p>` : ''}</div></article>`);
+          <div><div class="wk-head"><h3><a href="#/course/${id}/lectures?week=${w}">${esc(wk.t)}</a></h3>${wk.check ? `<span class="pill c wrap" style="${cvar(id)}">${icon('flag', 'sm')} ${esc(wk.check)}</span>` : ''}</div><p>${esc(wk.topics)}</p><p class="prac"><b>Practice:</b> ${esc(wk.practice)}</p>${wk.refs ? `<p class="small muted" style="margin-top:4px">Handout: ${esc(wk.refs)}</p>` : ''}${deckBtn(c, w)}</div></article>`);
       });
       body = `${c.handouts ? `<div class="notice info">${icon('info')}<div><b>From the university handout:</b> ${c.handouts.map(h => `${esc(h.title)}, ${esc(h.ltp)}, ${h.hours} h. ${esc(h.assess)}`).join(' · ')} <a href="#/course/${id}/handout">What changed</a></div></div>` : ''}<section class="card"><div class="card-head"><h2>${icon('info')} How the course runs</h2></div><ul style="margin:0">${c.rhythm.map(r => `<li style="margin-bottom:4px">${esc(r)}</li>`).join('')}</ul></section><div class="timeline">${items.join('')}</div>`;
     } else if (tab === 'lectures') {
@@ -434,7 +434,7 @@
       const weeksOpts = [...new Set(c.lectures.map(l => l.w))];
       const tools = `<div class="toolbar no-print"><select class="input" id="lecWeek" aria-label="Week"><option value="0">All weeks</option>${weeksOpts.map(w => `<option value="${w}" ${w === wf ? 'selected' : ''}>Week ${w} · ${esc(weekRange(w))}</option>`).join('')}</select><label class="field">${icon('search', 'sm')}<input type="search" id="lecQ" placeholder="Filter lectures" value="${esc(q.get('q') || '')}" aria-label="Filter lectures"></label><span class="muted small">${list.length} of ${c.lectures.length}</span></div>`;
       const rows = list.map(l => `<tr class="${l.w === cw ? 'now' : ''}"><td class="nw"><span class="lnum">${id === 'ailit' ? esc(l.s2h) : LN + l.n}</span><span class="lsub">W${l.w}${id === 'ailit' ? '' : '·' + l.d}</span></td><td><b>${esc(l.t)}</b>${l.ref ? `<br><span class="small muted">${esc(l.ref)}</span>` : ''}${SPECIAL_RE.test(l.t) ? `<br><span class="pill amber" style="margin-top:4px">${icon('target', 'sm')} Assessed</span>` : ''}</td><td>${esc(l.cov)}</td><td class="small">${esc(l.prac)}</td>${hasStr ? `<td class="small">${esc(l.str || '')}</td>` : ''}<td class="no-print"><a class="btn sm ghost" href="${esc(ghNew('5-content-change.yml', { course: c.short, lecture: `L${l.n} · W${l.w}·${l.d} · ${l.t}`, title: `[Content] ${c.short} L${l.n}: ` }))}" ${ext} title="Suggest a change to this lecture" aria-label="Suggest a change to L${l.n}">${icon('pen', 'sm')}</a></td></tr>`);
-      body = tools + (list.length ? table([T3 ? 'Session' : 'Lecture', T3 ? 'Topic and handout ref' : 'Topic', 'Coverage', 'Practice', ...(hasStr ? ['Stretch (optional)'] : []), '<span class="no-print"></span>'], rows) : emptyBox('No lectures match.', 'search'));
+      body = tools + (wf ? deckBtn(c, wf) : '') + (list.length ? table([T3 ? 'Session' : 'Lecture', T3 ? 'Topic and handout ref' : 'Topic', 'Coverage', 'Practice', ...(hasStr ? ['Stretch (optional)'] : []), '<span class="no-print"></span>'], rows) : emptyBox('No lectures match.', 'search'));
     } else if (tab === 'handout' && c.handouts) {
       const hrows = c.handouts.map(h => `<tr><td><b>${esc(h.title)}</b></td><td>${esc(h.ltp)}</td><td>${esc(h.theory)}</td><td>${esc(h.lab)}</td><td class="tnum">${h.hours} h</td><td>${esc(h.lang)}</td><td class="small">${esc(h.assess)}</td></tr>`);
       const crows = c.changes.map(x => `<tr><td>${pill(x.kind, x.kind === 'Reorder' ? 'amber' : x.kind === 'Expansion' ? 'green' : x.kind === 'Note' ? '' : 'brand')}</td><td>${esc(x.text)}</td></tr>`);
@@ -445,6 +445,12 @@
       body = `<div class="notice info">${icon('info')}<div><b>Team size:</b> ${esc(c.capstone.team)}. <b>Stack:</b> ${esc(c.capstone.stack)}. Every project covers at least ${c.capstone.min} of ${c.capstone.groups.length} concept groups: ${c.capstone.groups.map(([k, nm]) => `<b>${esc(k)}</b> ${esc(nm)}`).join(' · ')}.</div></div><div class="caps">${c.capstone.projects.map(p => capCard(c, p)).join('')}</div>`;
     }
     return banner + `<div class="tabbar">${seg(tabItems, tab)}</div>` + body;
+  }
+
+  // Tier 3: the week's slide deck (PowerPoint), when one has been built.
+  function deckBtn(c, w) {
+    const d = (c.slides || []).find(x => x.w === w);
+    return d ? `<div class="row no-print" style="margin-top:8px"><a class="btn sm" href="${esc(d.href)}" download>${icon('download', 'sm')} Week ${w} slides (PPT, ${d.n} slides)</a></div>` : '';
   }
 
   function capCard(c, p) {
@@ -638,7 +644,7 @@
   function viewDocuments() {
     const groups = [...new Set(P.files.map(f => f.group))];
     const kb = n => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1e3) + ' KB');
-    return pageHead('Library', 'Documents', 'Every plan, guide and workbook for the semester. The web pages and these files are built from the same data.') +
+    return pageHead('Library', 'Documents', T3 ? 'Every plan, workbook and weekly slide deck for the semester. The web pages and these files are built from the same data.' : 'Every plan, guide and workbook for the semester. The web pages and these files are built from the same data.') +
       groups.map(g => `<h2 style="margin-top:8px">${esc(g)}</h2><div class="grid g2" style="margin-bottom:22px">${P.files.filter(f => f.group === g).map(f => `<article class="card pad-sm"><div class="doc"><span class="ft ${f.type}">${f.type}</span><div class="meta"><b>${esc(f.title)}</b><span>${esc(f.desc)}</span><br><span>${kb(f.size)}</span></div><a class="btn" href="${esc(f.href)}" ${f.type === 'PDF' ? ext : 'download'}>${icon(f.type === 'PDF' ? 'external' : 'download', 'sm')} ${f.type === 'PDF' ? 'Open' : 'Download'}</a></div></article>`).join('')}</div>`).join('');
   }
 
