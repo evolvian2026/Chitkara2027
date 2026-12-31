@@ -70,6 +70,5 @@ module.exports = {
     { kind: 'Reorder', text: 'Lecture 15 (state management: prop drilling vs Context API) moves before lectures 9–10 (useContext, useReducer), so students meet the problem before its solution. Both lie in the ST1 window (lectures 1–16).' },
     { kind: 'Reorder', text: 'Lectures 39–40 (Docker, Docker Compose) move before lecture 38 (microservices, API gateway), because services are packaged and run as containers. All three lie in the end-term project window.' },
     { kind: 'Expansion', text: 'Added race conditions in effects (L4), refs for uncontrolled inputs (L6), why index keys break lists (L7), 401 vs 403 (L20), token-storage trade-offs and silent refresh (L24), offset vs cursor pagination (L29), socket authentication (L32), correlation IDs in logs (L37) and rollback in production (L43).' },
-    { kind: 'Note', text: 'The handout header says 5th semester, July–December 2026. The training calendar runs it for the 2024 batch in the 6th semester, January–May 2027, so the plan follows that. Please confirm the header. Node and Express basics are assumed from the Back-End Engineering course.' },
   ],
 };

@@ -71,6 +71,5 @@ module.exports = {
   changes: [
     { kind: 'Order', text: 'No reordering needed: the handout’s sequence already builds each topic on the last, and its lab assessments follow the lectures.' },
     { kind: 'Expansion', text: 'Added detail where the handout lists only headings: boot stages and GRUB (L10), the order start-up files are read (L11), regular-expression examples for logs (L13), set -o pipefail and ShellCheck (L24), GPT vs MBR and UUIDs in fstab (L25), disabling SSH password login (L28) and restore testing (L29).' },
-    { kind: 'Note', text: 'The handout header says “Jul–Dec 2027” as the session; the training calendar runs it in the 4th semester (2025 batch), January–May 2027, so the plan follows that. Please confirm the header.' },
   ],
 };

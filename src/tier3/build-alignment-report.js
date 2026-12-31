@@ -69,9 +69,9 @@ function coursePage(c) {
 
 const notes = ALL.flatMap(c => c.changes.filter(x => x.kind === 'Note').map(x => [c.short, x.text]));
 const closing = `<section class="page">
-  <div class="kicker">For the university’s review</div>
-  <h2>Points to confirm with Chitkara</h2>
-  <p class="lead">These do not change the plan’s content, but faculty may want to confirm them before the semester starts.</p>
+  <div class="kicker">Notes</div>
+  <h2>Notes for faculty</h2>
+  <p class="lead">Topics left where the handouts place them, and how the plan handles them.</p>
   <table><thead><tr><th style="width:14%">Course</th><th>Point</th></tr></thead><tbody>
   ${notes.map(([a, b]) => `<tr><td class="k">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}
   <tr><td class="k">All courses</td><td>Sessional-test and CAT dates: the plan marks when each syllabus is complete; the university sets the actual dates. If a test is scheduled earlier, the sessions before it can be compressed by moving the last lab of that window after the test.</td></tr>
